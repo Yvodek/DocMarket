@@ -1,26 +1,131 @@
 @import "tailwindcss";
 
+/* Pathwise — dark, green-accent knowledge platform.
+   Design is dark-first: the base :root palette is the dark theme. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand accent (green) */
+  --color-primary: #22c55e;
+  --color-primary-hover: #16a34a;
+  --color-primary-soft: #0e2b1b;
+  --color-accent: #34d399;
+  --color-accent-hover: #10b981;
+  --color-accent-soft: #0d2a22;
+  --color-success: #22c55e;
+  --color-success-soft: #0e2b1b;
+  --color-danger: #f87171;
+  --color-danger-soft: #2a1414;
+
+  /* Surfaces & text (dark) */
+  --color-background: #0a0d0c;
+  --color-surface: #111614;
+  --color-surface-raised: #161d1a;
+  --color-border: #232b27;
+  --color-border-strong: #313b36;
+  --color-ink: #e9efec;
+  --color-ink-muted: #9aa8a1;
+  --color-ink-subtle: #6b7a72;
+
+  /* Shape & elevation */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -16px rgba(0, 0, 0, 0.6);
+  --shadow-card-hover: 0 4px 10px rgba(0, 0, 0, 0.5), 0 20px 44px -18px rgba(0, 0, 0, 0.7);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-ink);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-soft: var(--color-primary-soft);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-success: var(--color-success);
+  --color-success-soft: var(--color-success-soft);
+  --color-danger: var(--color-danger);
+  --color-danger-soft: var(--color-danger-soft);
+
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-subtle: var(--color-ink-subtle);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-jakarta);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-primary) 30%, transparent);
+}
+
+/* Admin helpers */
+@layer components {
+  .btn-bulk {
+    border-radius: 0.375rem;
+    border: 1px solid var(--color-border-strong);
+    background: var(--color-surface);
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+  .btn-bulk:hover { background: var(--color-background); }
+  .btn-bulk:disabled { opacity: 0.5; pointer-events: none; }
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--color-ink);
+    text-align: left;
+  }
+  .menu-item:hover { background: rgba(255, 255, 255, 0.04); }
+
+  /* Long-form guide content */
+  .prose-guide { color: var(--color-ink-muted); line-height: 1.75; }
+  .prose-guide h2 { color: var(--color-ink); font-size: 1.35rem; margin: 2rem 0 0.75rem; }
+  .prose-guide h3 { color: var(--color-ink); font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+  .prose-guide p { margin: 0.85rem 0; }
+  .prose-guide ul, .prose-guide ol { margin: 0.85rem 0; padding-left: 1.35rem; }
+  .prose-guide li { margin: 0.35rem 0; }
+  .prose-guide ul { list-style: disc; }
+  .prose-guide ol { list-style: decimal; }
+  .prose-guide a { color: var(--color-primary); text-decoration: underline; }
+  .prose-guide strong { color: var(--color-ink); }
+  .prose-guide code {
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border);
+    border-radius: 0.3rem;
+    padding: 0.1rem 0.35rem;
+    font-size: 0.85em;
+  }
+  .prose-guide blockquote {
+    border-left: 3px solid var(--color-primary);
+    padding-left: 1rem;
+    color: var(--color-ink-muted);
+    margin: 1rem 0;
+  }
 }

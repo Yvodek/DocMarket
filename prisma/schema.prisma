@@ -1,0 +1,547 @@
+// Pathwise — online navigation, guides & training platform.
+// Reuses the proven admin-auth / storage / audit / payment infrastructure
+// from the previous product; the content model is new.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+// Content moderation lifecycle (spec section 27). Nothing is public until
+// an admin publishes it.
+enum ContentStatus {
+  DRAFT
+  PENDING_REVIEW
+  PUBLISHED
+  UNPUBLISHED
+  ARCHIVED
+}
+
+enum Difficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum BookingStatus {
+  PENDING
+  PAYMENT_INITIATED
+  PAID
+  FAILED
+  CANCELLED
+  REFUNDED
+  EXPIRED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  REFUNDED
+}
+
+enum AnalyticsEventType {
+  PAGE_VIEW
+  SECTION_VIEW
+  GUIDE_VIEW
+  PLATFORM_VIEW
+  CLASS_VIEW
+  SEARCH
+  RESOURCE_CLICK
+  BOOKING_START
+  BOOKING_SUCCESS
+}
+
+// ---------------------------------------------------------------------------
+// Admin / auth  (unchanged infrastructure)
+// ---------------------------------------------------------------------------
+
+model Admin {
+  id                 String    @id @default(uuid())
+  email              String    @unique
+  passwordHash       String
+  name               String
+  role               String    @default("SUPER_ADMIN")
+  isActive           Boolean   @default(true)
+  mustChangePassword Boolean   @default(false)
+  invitedByAdminId   String?
+  twoFactorSecret    String?
+  lastLoginAt        DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  auditLogs     AuditLog[]
+  sessions      AdminSession[]
+  uploadedMedia MediaAsset[]
+
+  @@map("admins")
+}
+
+model AdminSession {
+  id         String   @id @default(uuid())
+  token      String   @unique
+  adminId    String
+  admin      Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  ipAddress  String?
+  userAgent  String?
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+
+  @@index([adminId])
+  @@index([expiresAt])
+  @@map("admin_sessions")
+}
+
+// ---------------------------------------------------------------------------
+// Content: sections, guides, platforms, resources
+// ---------------------------------------------------------------------------
+
+// The primary navigation categories (FAFSA, MARKETPLACE, REMOTE WORK, ...).
+model Section {
+  id              String   @id @default(uuid())
+  slug            String   @unique
+  name            String
+  tagline         String?
+  description     String?
+  iconKey         String? // lucide icon name
+  heroSearchHints String[] // example searches shown in the section
+  displayOrder    Int      @default(0)
+  isActive        Boolean  @default(true)
+  showInMegaMenu  Boolean  @default(true)
+  seoTitle        String?
+  seoDescription  String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  categories GuideCategory[]
+  guides     Guide[]
+  platforms  Platform[]
+
+  @@index([slug])
+  @@map("sections")
+}
+
+// Sub-topics inside a section (FAFSA > "Application", "Schools", ...).
+model GuideCategory {
+  id             String   @id @default(uuid())
+  slug           String   @unique
+  name           String
+  description    String?
+  sectionId      String?
+  section        Section? @relation(fields: [sectionId], references: [id], onDelete: SetNull)
+  displayOrder   Int      @default(0)
+  isActive       Boolean  @default(true)
+  seoTitle       String?
+  seoDescription String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  guides Guide[]
+
+  @@index([slug])
+  @@index([sectionId])
+  @@map("guide_categories")
+}
+
+model Tag {
+  id     String  @id @default(uuid())
+  name   String
+  slug   String  @unique
+  guides Guide[] @relation("GuideTags")
+
+  @@map("tags")
+}
+
+// Reusable guide/article content type (spec section 16).
+model Guide {
+  id               String  @id @default(uuid())
+  slug             String  @unique
+  title            String
+  shortDescription String?
+  content          String  @db.Text
+  featuredImageKey String?
+  featuredImageUrl String?
+
+  sectionId  String
+  section    Section        @relation(fields: [sectionId], references: [id])
+  categoryId String?
+  category   GuideCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  platformId String?
+  platform   Platform?      @relation(fields: [platformId], references: [id], onDelete: SetNull)
+
+  authorName     String?
+  difficulty     Difficulty @default(BEGINNER)
+  readingMinutes Int?
+  isPaid         Boolean    @default(false)
+
+  status           ContentStatus @default(DRAFT)
+  featured         Boolean       @default(false)
+  publishedAt      DateTime?
+  scheduledFor     DateTime?
+  contentUpdatedAt DateTime?
+
+  viewCount Int @default(0)
+
+  seoTitle       String?
+  seoDescription String?
+  canonicalUrl   String?
+  ogImageKey     String?
+  keywords       String?
+  faq            Json? // [{ q, a }]
+
+  createdByAdminId String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  tags        Tag[]   @relation("GuideTags")
+  relatedTo   Guide[] @relation("RelatedGuides")
+  relatedFrom Guide[] @relation("RelatedGuides")
+
+  @@index([slug])
+  @@index([sectionId])
+  @@index([categoryId])
+  @@index([platformId])
+  @@index([status])
+  @@index([featured])
+  @@index([publishedAt])
+  @@map("guides")
+}
+
+// Remote-work / marketplace platforms that get their own landing page
+// (Outlier, Handshake, ...). Guides can attach to a platform.
+model Platform {
+  id          String  @id @default(uuid())
+  slug        String  @unique
+  name        String
+  tagline     String?
+  overview    String? @db.Text
+  logoKey     String?
+  logoUrl     String?
+  officialUrl String?
+
+  sectionId String
+  section   Section @relation(fields: [sectionId], references: [id])
+  kind      String  @default("REMOTE_WORK") // REMOTE_WORK | MARKETPLACE
+
+  workType        String?
+  requirements    String? @db.Text
+  geoAvailability String?
+  skillsNeeded    String?
+  earningInfo     String? @db.Text
+
+  status       ContentStatus @default(DRAFT)
+  featured     Boolean       @default(false)
+  displayOrder Int           @default(0)
+  publishedAt  DateTime?
+  viewCount    Int           @default(0)
+
+  seoTitle       String?
+  seoDescription String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  guides Guide[]
+
+  @@index([slug])
+  @@index([sectionId])
+  @@index([kind])
+  @@index([status])
+  @@map("platforms")
+}
+
+// Reusable directory (spec section 19): banks, payment processors, escrow
+// providers, proxy providers, marketplaces, educational resources...
+model Resource {
+  id          String  @id @default(uuid())
+  slug        String  @unique
+  name        String
+  description String? @db.Text
+  category    String // BANK | PAYMENT_PROCESSOR | ESCROW | PROXY | REMOTE_WORK | MARKETPLACE | EDUCATION
+
+  websiteUrl  String?
+  officialUrl String?
+  country     String?
+  region      String?
+
+  availability             String?
+  requirements             String? @db.Text
+  verificationRequirements String? @db.Text
+  fees                     String?
+  processingTime           String?
+  currencies               String?
+
+  rating         Float?
+  lastReviewedAt DateTime?
+
+  status       ContentStatus @default(DRAFT)
+  featured     Boolean       @default(false)
+  displayOrder Int           @default(0)
+  clickCount   Int           @default(0)
+
+  seoTitle       String?
+  seoDescription String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([category])
+  @@index([status])
+  @@index([slug])
+  @@index([featured])
+  @@map("resources")
+}
+
+// ---------------------------------------------------------------------------
+// Classes, sessions, bookings
+// ---------------------------------------------------------------------------
+
+model Instructor {
+  id        String   @id @default(uuid())
+  slug      String   @unique
+  name      String
+  bio       String?  @db.Text
+  avatarKey String?
+  avatarUrl String?
+  expertise String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  classes Class[]
+
+  @@map("instructors")
+}
+
+model Class {
+  id              String     @id @default(uuid())
+  slug            String     @unique
+  title           String
+  description     String     @db.Text
+  category        String // FAFSA | MARKETPLACE | REMOTE_WORK | VERIFICATION | ONLINE_BUSINESS | FREELANCING | AI_WORK | DIGITAL_SKILLS
+  level           Difficulty @default(BEGINNER)
+  durationMinutes Int
+  priceCents      Int        @default(0)
+  currency        String     @default("USD")
+  whatYouLearn    String?    @db.Text
+  requirements    String?    @db.Text
+  coverImageKey   String?
+  coverImageUrl   String?
+
+  instructorId String?
+  instructor   Instructor? @relation(fields: [instructorId], references: [id], onDelete: SetNull)
+
+  status      ContentStatus @default(DRAFT)
+  featured    Boolean       @default(false)
+  ratingAvg   Float         @default(0)
+  ratingCount Int           @default(0)
+
+  seoTitle       String?
+  seoDescription String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  sessions ClassSession[]
+  bookings Booking[]
+
+  @@index([slug])
+  @@index([category])
+  @@index([status])
+  @@map("classes")
+}
+
+model ClassSession {
+  id          String    @id @default(uuid())
+  classId     String
+  class       Class     @relation(fields: [classId], references: [id], onDelete: Cascade)
+  startsAt    DateTime
+  endsAt      DateTime?
+  seats       Int       @default(20)
+  seatsBooked Int       @default(0)
+  meetingUrl  String?
+  notes       String?
+  isCancelled Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+
+  bookings Booking[]
+
+  @@index([classId])
+  @@index([startsAt])
+  @@map("class_sessions")
+}
+
+// Guest booking (spec section 15) - no account required, identified by a
+// booking number + a magic-link access token.
+model Booking {
+  id            String @id @default(uuid())
+  bookingNumber String @unique
+
+  classId   String
+  class     Class        @relation(fields: [classId], references: [id])
+  sessionId String
+  session   ClassSession @relation(fields: [sessionId], references: [id])
+
+  name  String
+  email String
+  phone String?
+
+  status      BookingStatus @default(PENDING)
+  amountCents Int
+  currency    String        @default("USD")
+
+  accessToken String  @unique
+  ipAddress   String?
+  userAgent   String?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  paidAt    DateTime?
+  expiresAt DateTime?
+
+  payments Payment[]
+
+  @@index([email])
+  @@index([status])
+  @@index([bookingNumber])
+  @@map("bookings")
+}
+
+model Payment {
+  id        String  @id @default(uuid())
+  bookingId String
+  booking   Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  provider          String
+  providerReference String
+  status            PaymentStatus @default(PENDING)
+
+  amountCents Int
+  currency    String @default("USD")
+
+  rawPayload Json?
+
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  verifiedAt DateTime?
+
+  @@unique([provider, providerReference])
+  @@index([bookingId])
+  @@index([status])
+  @@map("payments")
+}
+
+// ---------------------------------------------------------------------------
+// Platform plumbing: media, settings, audit, analytics, notifications
+// ---------------------------------------------------------------------------
+
+model MediaAsset {
+  id                String   @id @default(uuid())
+  key               String   @unique
+  kind              String   @default("IMAGE")
+  originalName      String
+  mimeType          String
+  sizeBytes         Int
+  width             Int?
+  height            Int?
+  alt               String?
+  folder            String?
+  uploadedByAdminId String?
+  uploadedByAdmin   Admin?   @relation(fields: [uploadedByAdminId], references: [id], onDelete: SetNull)
+  createdAt         DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([folder])
+  @@map("media_assets")
+}
+
+// Single-row settings (id = "default").
+model Settings {
+  id String @id @default("default")
+
+  siteName     String  @default("Pathwise")
+  tagline      String?
+  logoUrl      String?
+  contactEmail String?
+  contactPhone String?
+  currency     String  @default("USD")
+  socialLinks  Json?
+
+  senderName  String?
+  senderEmail String?
+
+  seoTitle       String?
+  seoDescription String?
+  analyticsId    String?
+
+  reviewRequestEnabled        Boolean @default(false)
+  reviewRequestDelayDays      Int     @default(3)
+  abandonedCheckoutEnabled    Boolean @default(false)
+  abandonedCheckoutDelayHours Int     @default(2)
+  autoExpireStaleBookings     Boolean @default(true)
+  autoPublishScheduled        Boolean @default(true)
+
+  updatedAt DateTime @updatedAt
+
+  @@map("settings")
+}
+
+model AuditLog {
+  id String @id @default(uuid())
+
+  adminId String?
+  admin   Admin?  @relation(fields: [adminId], references: [id], onDelete: SetNull)
+
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+
+  createdAt DateTime @default(now())
+
+  @@index([adminId])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model AnalyticsEvent {
+  id         String             @id @default(uuid())
+  type       AnalyticsEventType
+  path       String?
+  entityType String?
+  entityId   String?
+  query      String?
+  visitorId  String?
+  referrer   String?
+  createdAt  DateTime           @default(now())
+
+  @@index([type])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@index([type, createdAt])
+  @@map("analytics_events")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  type      String
+  title     String
+  message   String
+  isRead    Boolean  @default(false)
+  relatedId String?
+  createdAt DateTime @default(now())
+
+  @@index([isRead])
+  @@index([createdAt])
+  @@map("notifications")
+}

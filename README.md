@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DocMarket
 
-## Getting Started
+A digital-document marketplace: guest checkout, verified payments, secure
+token-gated document delivery, and a no-code admin dashboard.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router) · React 19 · TypeScript · Tailwind CSS v4
+- **PostgreSQL** via **Prisma 7** (driver adapter)
+- **File storage** behind an abstraction: a local-disk driver for
+  development, an S3-compatible driver (AWS S3 / Cloudflare R2 / MinIO /
+  Supabase Storage) for production — `src/lib/storage/`
+- **Payments**: provider abstraction with M-Pesa (Daraja STK push) and a
+  dev "manual" provider — `src/lib/payments/`
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env          # then fill in DATABASE_URL etc.
+npm run db:start              # start local Postgres (Windows pg_ctl)
+npm run db:migrate            # apply migrations
+npm run db:seed               # categories + demo documents
+npm run demo:files            # give demo docs real placeholder files
+npm run admin:create          # create the first admin (reads ADMIN_BOOTSTRAP_* from .env)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Storefront: <http://localhost:3000>
+- Admin dashboard: <http://localhost:3000/admin>
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Admin dashboard
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`/admin` — sign in with the account from `npm run admin:create`.
 
-## Learn More
+- **Dashboard** — revenue, orders, customers, best sellers, downloads
+- **Documents** — add / edit / publish / hide / archive / delete /
+  duplicate, cover + download-file uploads, versioning with change notes,
+  pricing and sale price, access policy and download limits, SEO, bulk
+  actions, per-document performance stats, **CSV import**
+  - **Automatic previews** — preview page images are rendered from the
+    PDF on upload (`mupdf`); optionally upload a curated preview PDF
+  - **Watermarking** — turn it on per document and every buyer's PDF is
+    stamped with their name, order number and date (`pdf-lib`); the
+    master file is never modified
+- **Categories** — add / edit / reorder / subcategories / images / SEO
+- **Orders** — detail, resend access email, revoke / restore access,
+  reset download count, extend access, mark refunded
+- **Customers** — read-only profiles and purchase history (no customer
+  accounts — records are created automatically at checkout)
+- **Reviews** — moderate verified-purchase reviews (approve / hide / delete)
+- **Coupons** — discount codes applied at checkout (%/fixed, dates,
+  usage limits, min order, category scope)
+- **Promotions** — scheduled automatic sales, no code needed
+- **Homepage** — edit the hero and turn on/off, reorder and retitle the
+  storefront sections; hand-pick featured documents
+- **Analytics** — revenue trend, conversion funnel, top documents,
+  most-viewed and most-wishlisted, revenue by category
+- **Media** — image library: upload, reuse, alt text, delete
+- **Automations** — expire dead orders, chase abandoned checkouts, ask
+  for reviews (run by `/api/cron/[task]` on a schedule)
+- **Activity** — audit log of every consequential admin action
+- **Team** — invite staff, assign roles, reset passwords, force sign-out
+- **Settings** — store details and document defaults
 
-To learn more about Next.js, take a look at the following resources:
+Roles (`SUPER_ADMIN`, `PRODUCT_MANAGER`, `ORDER_MANAGER`,
+`MARKETING_MANAGER`, `SUPPORT`) are enforced on the server in every page,
+Server Action and Route Handler. Invited admins get a one-time password
+and must set their own on first sign-in.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Payments
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+A `PaymentProvider` abstraction with three implementations:
 
-## Deploy on Vercel
+- **manual** — dev only, simulate success/failure from the order page
+- **mpesa** — Safaricom Daraja STK push (`PAYMENT_PROVIDER=mpesa`)
+- **stripe** — card payments via Stripe Checkout (set `STRIPE_SECRET_KEY`
+  + `STRIPE_WEBHOOK_SECRET`; "Card" then appears at checkout)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Payment is only ever confirmed by a verified webhook / server-side check,
+never a success page. `fulfillPayment()` is the single idempotent path
+that marks an order paid and grants access.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scheduling automations
+
+Point any scheduler at the cron endpoint every 15–60 minutes:
+
+```
+curl -H "Authorization: Bearer $CRON_SECRET" https://your-site/api/cron/all
+```
+
+## Secure delivery
+
+Purchased files live under `private/` in storage and are never served by
+a public URL. Every read goes through `/api/access/[token]`, which
+re-verifies the token, order payment, expiry and download limit on each
+request, streams the file, and records the download. Guests re-find their
+purchases at `/my-purchases` via an emailed, expiring magic link.
+
+## Switching to cloud storage
+
+```
+STORAGE_DRIVER=s3
+S3_ENDPOINT=...      S3_BUCKET=...      S3_ACCESS_KEY_ID=...
+S3_SECRET_ACCESS_KEY=...   S3_PUBLIC_BASE_URL=...
+npm i @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
+```
+
+No application code changes — every call site goes through the
+`StorageDriver` interface.
