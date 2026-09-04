@@ -533,7 +533,7 @@ async function main() {
         sectionId: sectionIds[g.section],
         categoryId,
         platformId,
-        authorName: "Pathwise Team",
+        authorName: "DocMarket Team",
         difficulty: g.difficulty,
         readingMinutes: md(g.minutes),
         isPaid: false,
@@ -629,17 +629,17 @@ async function main() {
   console.log("Seeding settings…");
   await prisma.settings.upsert({
     where: { id: "default" },
-    update: {},
+    update: { siteName: "DocMarket" },
     create: {
       id: "default",
-      siteName: "Pathwise",
+      siteName: "DocMarket",
       tagline: "Navigate the online world with confidence.",
       currency: "USD",
-      contactEmail: "support@pathwise.example",
+      contactEmail: "support@docmarket.example",
     },
   });
 
-  const adminEmail = process.env.ADMIN_BOOTSTRAP_EMAIL || "admin@pathwise.local";
+  const adminEmail = process.env.ADMIN_BOOTSTRAP_EMAIL || "admin@docmarket.local";
   const adminPw = process.env.ADMIN_BOOTSTRAP_PASSWORD || "ChangeMe!2026";
   await prisma.admin.upsert({
     where: { email: adminEmail },

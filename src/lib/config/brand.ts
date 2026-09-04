@@ -1,13 +1,13 @@
-// Centralized brand configuration. Placeholder name — change it here and
-// it updates everywhere.
+// Centralized brand configuration — change it here and it updates
+// everywhere (header, footer, metadata, emails, JSON-LD, disclaimers).
 
 export const brand = {
-  name: "Pathwise",
+  name: "DocMarket",
   tagline: "Navigate the online world with confidence.",
   description:
     "Step-by-step guides, online work resources, marketplace tutorials, verification guidance, financial resources and practical training — all in one place.",
-  logoText: "Pathwise",
-  contactEmail: "support@pathwise.example",
+  logoText: "DocMarket",
+  contactEmail: "support@docmarket.example",
   contactPhone: "",
   currency: "USD",
   currencySymbol: "$",
@@ -19,7 +19,7 @@ export const brand = {
     linkedin: "",
   },
   company: {
-    legalName: "Pathwise",
+    legalName: "DocMarket",
     address: "",
   },
 } as const;

@@ -1,6 +1,6 @@
-// Pathwise — online navigation, guides & training platform.
-// Reuses the proven admin-auth / storage / audit / payment infrastructure
-// from the previous product; the content model is new.
+// DocMarket — online navigation, guides & training platform.
+// Reuses the proven admin-auth / storage / audit / payment infrastructure;
+// the content model (sections, guides, platforms, classes) is bespoke.
 
 generator client {
   provider = "prisma-client"
@@ -468,7 +468,7 @@ model MediaAsset {
 model Settings {
   id String @id @default("default")
 
-  siteName     String  @default("Pathwise")
+  siteName     String  @default("DocMarket")
   tagline      String?
   logoUrl      String?
   contactEmail String?
