@@ -9,7 +9,7 @@ import { brand } from "@/lib/config/brand";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
-import { GuideCard } from "@/components/site/cards";
+import { GuideCard, ResourceRow } from "@/components/site/cards";
 
 type Params = { section: string; platform: string };
 
@@ -20,6 +20,7 @@ type GuideItem = {
   difficulty: string;
   readingMinutes: number | null;
   isPaid: boolean;
+  category: { name: string; slug: string } | null;
 };
 
 function GuideBlock({ title, items }: { title: string; items: GuideItem[] }) {
@@ -60,7 +61,7 @@ export default async function PlatformPage({
   const { section, platform } = await params;
   const data = await getPlatformBySlug(section, platform);
   if (!data) notFound();
-  const { platform: p, guides } = data;
+  const { platform: p, guides, payoutResources, payoutGuide } = data;
 
   trackEvent({
     type: "PLATFORM_VIEW",
@@ -69,12 +70,30 @@ export default async function PlatformPage({
     entityId: p.id,
   });
 
-  const applyGuides = guides.filter((g) => /apply|start|onboard/i.test(g.title));
-  const assessGuides = guides.filter((g) => /assessment|test|prep|qualif/i.test(g.title));
-  const payGuides = guides.filter((g) => /pay|withdraw|bank/i.test(g.title));
-  const otherGuides = guides.filter(
-    (g) => !applyGuides.includes(g) && !assessGuides.includes(g) && !payGuides.includes(g)
-  );
+  const hasCategories = guides.some((g) => g.category);
+  let applyGuides: GuideItem[];
+  let assessGuides: GuideItem[];
+  let payGuides: GuideItem[];
+  let otherGuides: GuideItem[];
+  if (hasCategories) {
+    applyGuides = guides.filter((g) => g.category?.slug === "remote-applying");
+    assessGuides = guides.filter((g) => g.category?.slug === "remote-assessment-prep");
+    payGuides = guides.filter((g) => g.category?.slug === "remote-payouts");
+    otherGuides = guides.filter(
+      (g) =>
+        !g.category ||
+        !["remote-applying", "remote-assessment-prep", "remote-payouts"].includes(
+          g.category.slug
+        )
+    );
+  } else {
+    applyGuides = guides.filter((g) => /apply|start|onboard/i.test(g.title));
+    assessGuides = guides.filter((g) => /assessment|test|prep|qualif/i.test(g.title));
+    payGuides = guides.filter((g) => /pay|withdraw|bank/i.test(g.title));
+    otherGuides = guides.filter(
+      (g) => !applyGuides.includes(g) && !assessGuides.includes(g) && !payGuides.includes(g)
+    );
+  }
 
   return (
     <Container className="flex max-w-4xl flex-col gap-10 py-12">
@@ -145,9 +164,41 @@ export default async function PlatformPage({
       </dl>
 
       <GuideBlock title="How to apply" items={applyGuides} />
-      <GuideBlock title="Assessment preparation" items={assessGuides} />
-      <GuideBlock title="Withdrawal & payment" items={payGuides} />
-      <GuideBlock title="More guides" items={otherGuides} />
+      <GuideBlock title="Assessment prep" items={assessGuides} />
+
+      {assessGuides.length > 0 && (
+        <p className="rounded-lg border border-border bg-surface p-4 text-xs text-ink-subtle">
+          Assessment prep here covers what each test evaluates and how to practise
+          for it. It does not provide answers — submitting work that isn&apos;t your
+          own breaks platform rules and usually ends in a permanent ban.
+        </p>
+      )}
+
+      <GuideBlock title="More guides" items={[...payGuides, ...otherGuides]} />
+
+      <section className="flex flex-col gap-4">
+        <h2 className="text-xl font-semibold text-ink">Getting paid</h2>
+        <p className="text-sm text-ink-muted">
+          How {p.name} pays, and legitimate accounts to receive it.
+          {payoutGuide && (
+            <>
+              {" "}
+              Start with{" "}
+              <Link href={`/guides/${payoutGuide.slug}`} className="font-medium text-primary hover:underline">
+                {payoutGuide.title}
+              </Link>
+              .
+            </>
+          )}
+        </p>
+        {payoutResources.length > 0 && (
+          <div className="flex flex-col gap-3">
+            {payoutResources.map((r) => (
+              <ResourceRow key={r.slug} resource={r} />
+            ))}
+          </div>
+        )}
+      </section>
 
       {p.earningInfo && (
         <section className="flex flex-col gap-3">
@@ -165,7 +216,7 @@ export default async function PlatformPage({
           Get a live walkthrough of applying to {p.name} and preparing for its assessments.
         </p>
         <Link
-          href="/classes"
+          href="/classes?category=REMOTE_WORK"
           className="mt-3 inline-flex rounded-full bg-primary px-4 py-2 text-sm font-semibold text-black hover:bg-primary-hover"
         >
           Browse classes

@@ -1,5 +1,9 @@
 import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
+import {
+  SECTION_CLASS_CATEGORY,
+  SECTION_RESOURCE_CATEGORIES,
+} from "@/lib/section-layout";
 
 const PUB = { status: "PUBLISHED" as const };
 
@@ -64,40 +68,50 @@ export async function getSectionPageData(slug: string) {
   });
   if (!section) return null;
 
-  const [categories, guides, platforms, relatedResources] = await Promise.all([
-    prisma.guideCategory.findMany({
-      where: { sectionId: section.id, isActive: true },
-      orderBy: { displayOrder: "asc" },
-    }),
-    prisma.guide.findMany({
-      where: { ...PUB, sectionId: section.id },
-      orderBy: [{ featured: "desc" }, { publishedAt: "desc" }],
-      take: 24,
-      include: { category: { select: { name: true, slug: true } } },
-    }),
-    prisma.platform.findMany({
-      where: { ...PUB, sectionId: section.id },
-      orderBy: [{ featured: "desc" }, { displayOrder: "asc" }],
-    }),
-    prisma.resource.findMany({
-      where: { ...PUB, category: sectionResourceCategory(slug) },
-      orderBy: [{ featured: "desc" }, { displayOrder: "asc" }],
-      take: 12,
-    }),
-  ]);
+  const resourceCategories = SECTION_RESOURCE_CATEGORIES[slug] ?? [];
+  const classCategory = SECTION_CLASS_CATEGORY[slug];
 
-  return { section, categories, guides, platforms, relatedResources };
-}
+  const [categories, guides, platforms, relatedResources, classes] =
+    await Promise.all([
+      prisma.guideCategory.findMany({
+        where: { sectionId: section.id, isActive: true },
+        orderBy: { displayOrder: "asc" },
+      }),
+      prisma.guide.findMany({
+        where: { ...PUB, sectionId: section.id },
+        orderBy: [{ featured: "desc" }, { publishedAt: "desc" }],
+        take: 48,
+        include: { category: { select: { name: true, slug: true } } },
+      }),
+      prisma.platform.findMany({
+        where: { ...PUB, sectionId: section.id },
+        orderBy: [{ featured: "desc" }, { displayOrder: "asc" }],
+      }),
+      resourceCategories.length
+        ? prisma.resource.findMany({
+            where: { ...PUB, category: { in: resourceCategories } },
+            orderBy: [{ featured: "desc" }, { displayOrder: "asc" }],
+            take: 16,
+          })
+        : Promise.resolve([]),
+      classCategory
+        ? prisma.class.findMany({
+            where: { ...PUB, category: classCategory },
+            orderBy: [{ featured: "desc" }, { ratingAvg: "desc" }],
+            take: 3,
+            include: {
+              instructor: { select: { name: true } },
+              sessions: {
+                where: { isCancelled: false, startsAt: { gte: new Date() } },
+                orderBy: { startsAt: "asc" },
+                take: 1,
+              },
+            },
+          })
+        : Promise.resolve([]),
+    ]);
 
-function sectionResourceCategory(slug: string): string | undefined {
-  const map: Record<string, string> = {
-    withdrawals: "BANK",
-    escrow: "ESCROW",
-    proxies: "PROXY",
-    marketplace: "MARKETPLACE",
-    "remote-work": "REMOTE_WORK",
-  };
-  return map[slug];
+  return { section, categories, guides, platforms, relatedResources, classes };
 }
 
 export async function getGuideBySlug(slug: string) {
@@ -172,12 +186,23 @@ export async function getPlatformBySlug(sectionSlug: string, slug: string) {
     include: { section: true },
   });
   if (!platform) return null;
-  const guides = await prisma.guide.findMany({
-    where: { status: "PUBLISHED", platformId: platform.id },
-    orderBy: [{ difficulty: "asc" }, { title: "asc" }],
-    include: { category: { select: { name: true } } },
-  });
-  return { platform, guides };
+  const [guides, payoutResources, payoutGuide] = await Promise.all([
+    prisma.guide.findMany({
+      where: { status: "PUBLISHED", platformId: platform.id },
+      orderBy: [{ difficulty: "asc" }, { title: "asc" }],
+      include: { category: { select: { name: true, slug: true } } },
+    }),
+    prisma.resource.findMany({
+      where: { ...PUB, category: { in: ["PAYMENT_PROCESSOR", "BANK"] } },
+      orderBy: [{ featured: "desc" }, { displayOrder: "asc" }],
+      take: 6,
+    }),
+    prisma.guide.findFirst({
+      where: { ...PUB, category: { slug: "remote-payouts" }, platformId: null },
+      select: { slug: true, title: true },
+    }),
+  ]);
+  return { platform, guides, payoutResources, payoutGuide };
 }
 
 export async function getPublishedClasses(filters: {
