@@ -190,7 +190,9 @@ export async function getPlatformBySlug(sectionSlug: string, slug: string) {
     prisma.guide.findMany({
       where: { status: "PUBLISHED", platformId: platform.id },
       orderBy: [{ difficulty: "asc" }, { title: "asc" }],
-      include: { category: { select: { name: true, slug: true } } },
+      include: {
+        category: { select: { name: true, slug: true, displayOrder: true } },
+      },
     }),
     prisma.resource.findMany({
       where: { ...PUB, category: { in: ["PAYMENT_PROCESSOR", "BANK"] } },

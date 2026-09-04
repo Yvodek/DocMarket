@@ -24,6 +24,8 @@ export default async function SettingsPage() {
               tagline: s(row?.tagline),
               contactEmail: s(row?.contactEmail),
               contactPhone: s(row?.contactPhone),
+              telegramUrl: s(row?.telegramUrl),
+              whatsappUrl: s(row?.whatsappUrl),
               currency: s(row?.currency) || "USD",
               senderName: s(row?.senderName),
               senderEmail: s(row?.senderEmail),

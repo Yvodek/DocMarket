@@ -26,6 +26,8 @@ const settingsSchema = z.object({
   tagline: optStr(200),
   contactEmail: optStr(160),
   contactPhone: optStr(40),
+  telegramUrl: optStr(200),
+  whatsappUrl: optStr(200),
   currency: z.string().trim().min(3).max(3).toUpperCase().default("USD"),
   senderName: optStr(80),
   senderEmail: optStr(160),

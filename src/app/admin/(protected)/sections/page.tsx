@@ -72,6 +72,7 @@ export default async function AdminSectionsPage() {
             id: c.id,
             name: c.name,
             sectionId: c.sectionId,
+            description: c.description ?? "",
             displayOrder: c.displayOrder,
             isActive: c.isActive,
             guideCount: c._count.guides,

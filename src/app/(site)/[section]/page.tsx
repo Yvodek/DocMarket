@@ -36,7 +36,7 @@ export default async function SectionPage({
   const data = await getSectionPageData(section);
   if (!data) notFound();
 
-  const { section: s, guides, platforms, relatedResources, classes } = data;
+  const { section: s, guides, platforms, relatedResources, classes, categories } = data;
 
   trackEvent({ type: "SECTION_VIEW", path: `/${s.slug}`, entityType: "Section", entityId: s.id });
 
@@ -65,6 +65,11 @@ export default async function SectionPage({
       <SectionBlocks
         sectionSlug={s.slug}
         sectionName={s.name}
+        categories={categories.map((c) => ({
+          slug: c.slug,
+          name: c.name,
+          description: c.description,
+        }))}
         guides={guides}
         platforms={platforms}
         resources={relatedResources}

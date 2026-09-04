@@ -20,8 +20,10 @@ type GuideItem = {
   difficulty: string;
   readingMinutes: number | null;
   isPaid: boolean;
-  category: { name: string; slug: string } | null;
+  category: { name: string; slug: string; displayOrder: number } | null;
 };
+
+const ASSESSMENT_SLUG = "remote-assessment-prep";
 
 function GuideBlock({ title, items }: { title: string; items: GuideItem[] }) {
   if (items.length === 0) return null;
@@ -70,30 +72,24 @@ export default async function PlatformPage({
     entityId: p.id,
   });
 
-  const hasCategories = guides.some((g) => g.category);
-  let applyGuides: GuideItem[];
-  let assessGuides: GuideItem[];
-  let payGuides: GuideItem[];
-  let otherGuides: GuideItem[];
-  if (hasCategories) {
-    applyGuides = guides.filter((g) => g.category?.slug === "remote-applying");
-    assessGuides = guides.filter((g) => g.category?.slug === "remote-assessment-prep");
-    payGuides = guides.filter((g) => g.category?.slug === "remote-payouts");
-    otherGuides = guides.filter(
-      (g) =>
-        !g.category ||
-        !["remote-applying", "remote-assessment-prep", "remote-payouts"].includes(
-          g.category.slug
-        )
-    );
-  } else {
-    applyGuides = guides.filter((g) => /apply|start|onboard/i.test(g.title));
-    assessGuides = guides.filter((g) => /assessment|test|prep|qualif/i.test(g.title));
-    payGuides = guides.filter((g) => /pay|withdraw|bank/i.test(g.title));
-    otherGuides = guides.filter(
-      (g) => !applyGuides.includes(g) && !assessGuides.includes(g) && !payGuides.includes(g)
-    );
+  // Group the platform's guides by their subcategory, ordered the same
+  // way the admin ordered them. Uncategorised guides fall to "More guides".
+  const groups: { slug: string; name: string; items: GuideItem[] }[] = [];
+  const seen = new Map<string, number>();
+  for (const g of guides) {
+    if (!g.category) continue;
+    let idx = seen.get(g.category.slug);
+    if (idx === undefined) {
+      idx = groups.length;
+      seen.set(g.category.slug, idx);
+      groups.push({ slug: g.category.slug, name: g.category.name, items: [] });
+    }
+    groups[idx].items.push(g);
   }
+  const orderOf = (slug: string) =>
+    guides.find((g) => g.category?.slug === slug)?.category?.displayOrder ?? 0;
+  groups.sort((a, b) => orderOf(a.slug) - orderOf(b.slug));
+  const otherGuides = guides.filter((g) => !g.category);
 
   return (
     <Container className="flex max-w-4xl flex-col gap-10 py-12">
@@ -163,18 +159,21 @@ export default async function PlatformPage({
         )}
       </dl>
 
-      <GuideBlock title="How to apply" items={applyGuides} />
-      <GuideBlock title="Assessment prep" items={assessGuides} />
+      {groups.map((grp) => (
+        <div key={grp.slug} className="flex flex-col gap-4">
+          <GuideBlock title={grp.name} items={grp.items} />
+          {grp.slug === ASSESSMENT_SLUG && (
+            <p className="rounded-lg border border-border bg-surface p-4 text-xs text-ink-subtle">
+              Assessment prep here covers what each test evaluates and how to
+              practise for it. It does not provide answers — submitting work that
+              isn&apos;t your own breaks platform rules and usually ends in a
+              permanent ban.
+            </p>
+          )}
+        </div>
+      ))}
 
-      {assessGuides.length > 0 && (
-        <p className="rounded-lg border border-border bg-surface p-4 text-xs text-ink-subtle">
-          Assessment prep here covers what each test evaluates and how to practise
-          for it. It does not provide answers — submitting work that isn&apos;t your
-          own breaks platform rules and usually ends in a permanent ban.
-        </p>
-      )}
-
-      <GuideBlock title="More guides" items={[...payGuides, ...otherGuides]} />
+      <GuideBlock title="More guides" items={otherGuides} />
 
       <section className="flex flex-col gap-4">
         <h2 className="text-xl font-semibold text-ink">Getting paid</h2>

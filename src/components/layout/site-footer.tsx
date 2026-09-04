@@ -2,11 +2,17 @@ import Link from "next/link";
 import { Compass, Mail } from "lucide-react";
 import { brand } from "@/lib/config/brand";
 import { getMegaMenuSections } from "@/lib/sections";
+import { getSiteSettings } from "@/lib/site-settings";
 import { Container } from "@/components/ui/container";
+import { ContactButtons } from "@/components/layout/contact-buttons";
 
 export async function SiteFooter() {
-  const sections = await getMegaMenuSections();
+  const [sections, settings] = await Promise.all([
+    getMegaMenuSections(),
+    getSiteSettings(),
+  ]);
   const year = new Date().getFullYear();
+  const contactEmail = settings.contactEmail;
 
   return (
     <footer className="border-t border-border bg-surface">
@@ -19,14 +25,18 @@ export async function SiteFooter() {
             <span className="text-lg">{brand.logoText}</span>
           </Link>
           <p className="max-w-sm text-sm text-ink-muted">{brand.description}</p>
-          {brand.contactEmail && (
+          {contactEmail && (
             <a
-              href={`mailto:${brand.contactEmail}`}
+              href={`mailto:${contactEmail}`}
               className="flex items-center gap-2 text-sm text-ink-muted hover:text-ink"
             >
-              <Mail className="h-4 w-4" /> {brand.contactEmail}
+              <Mail className="h-4 w-4" /> {contactEmail}
             </a>
           )}
+          <ContactButtons
+            telegramUrl={settings.telegramUrl}
+            whatsappUrl={settings.whatsappUrl}
+          />
         </div>
 
         <div>

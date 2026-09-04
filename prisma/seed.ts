@@ -35,19 +35,27 @@ const SECTIONS = [
   { slug: "resources", name: "Resources", tagline: "Reviewed directory of tools and platforms.", iconKey: "Library", hints: ["banks", "payment processors", "escrow providers"] },
 ];
 
-const GUIDE_CATEGORIES: { slug: string; name: string; section: string }[] = [
-  { slug: "fafsa-how-to-apply", name: "How to apply", section: "fafsa" },
-  { slug: "fafsa-choosing-a-school", name: "Choosing a school", section: "fafsa" },
-  { slug: "fafsa-refunds", name: "Aid refunds", section: "fafsa" },
-  { slug: "marketplace-getting-started", name: "Getting started", section: "marketplace" },
-  { slug: "marketplace-product-research", name: "Product research", section: "marketplace" },
-  { slug: "marketplace-payouts", name: "Payouts", section: "marketplace" },
-  { slug: "remote-applying", name: "How to apply", section: "remote-work" },
-  { slug: "remote-assessment-prep", name: "Assessment prep", section: "remote-work" },
-  { slug: "remote-payouts", name: "Getting paid", section: "remote-work" },
-  { slug: "verification-how-it-works", name: "How it works", section: "verification" },
-  { slug: "verification-documents", name: "Your documents", section: "verification" },
-  { slug: "verification-troubleshooting", name: "Troubleshooting", section: "verification" },
+const GUIDE_CATEGORIES: {
+  slug: string;
+  name: string;
+  section: string;
+  description: string;
+}[] = [
+  { slug: "fafsa-how-to-apply", name: "How to apply", section: "fafsa", description: "Create your StudentAid.gov account and complete every section of the FAFSA correctly." },
+  { slug: "fafsa-choosing-a-school", name: "Choosing a school", section: "fafsa", description: "How admission and aid eligibility work, using public College Scorecard and IPEDS data." },
+  { slug: "fafsa-deadlines", name: "Deadlines & timeline", section: "fafsa", description: "Federal, state and school deadlines, and what happens after you submit." },
+  { slug: "fafsa-refunds", name: "Aid refunds", section: "fafsa", description: "How disbursement works, setting up direct deposit, and typical timelines." },
+  { slug: "marketplace-getting-started", name: "Getting started", section: "marketplace", description: "Open a compliant seller account and get your first listings live." },
+  { slug: "marketplace-product-research", name: "Product research", section: "marketplace", description: "Reading category demand, pricing, seasonality and competition — the legitimate way." },
+  { slug: "marketplace-fulfilment", name: "Listings & fulfilment", section: "marketplace", description: "Listing quality, shipping options, returns and keeping account health green." },
+  { slug: "marketplace-payouts", name: "Payouts", section: "marketplace", description: "Payout methods, holds and reserves, fees and tax basics for sellers." },
+  { slug: "remote-applying", name: "How to apply", section: "remote-work", description: "Build a strong application for online work platforms." },
+  { slug: "remote-assessment-prep", name: "Assessment prep", section: "remote-work", description: "What platform assessments test and how to prepare — preparation, not answer keys." },
+  { slug: "remote-payouts", name: "Getting paid", section: "remote-work", description: "Payout methods, schedules and fees for online work." },
+  { slug: "verification-how-it-works", name: "How it works", section: "verification", description: "What identity (KYC) checks run, and why platforms require them." },
+  { slug: "verification-documents", name: "Your documents", section: "verification", description: "Valid, unexpired ID; a clear photo with no glare; matching name and address." },
+  { slug: "verification-liveness", name: "Liveness & selfie checks", section: "verification", description: "Passing the selfie / liveness step with your own face and good lighting." },
+  { slug: "verification-troubleshooting", name: "Troubleshooting", section: "verification", description: "Common rejection reasons, how to appeal and how to reach support." },
 ];
 
 const GUIDES: {
@@ -353,6 +361,36 @@ const GUIDES: {
     minutes: 5,
     content: `## 1. Sign in through your school\n\nHandshake accounts are tied to a university. Use your student email to activate yours.\n\n## 2. Complete your profile\n\nAdd your major, graduation year, skills, coursework and any work or project experience. A complete profile unlocks more employer visibility and better recommendations.\n\n## 3. Upload a tailored resume\n\nKeep it to one page, quantify results, and match keywords to the roles you want. Upload separate versions for different role types.\n\n## 4. Search and apply\n\nFilter by job type, location (including remote) and work authorisation. Apply directly; some roles route to an external site.\n\n## 5. Events and messaging\n\nJoin virtual fairs and employer sessions, and reply promptly to recruiter messages.\n\n> Everything on your profile should be accurate — employers and your career centre can see it.`,
   },
+  {
+    slug: "fafsa-deadlines-and-timeline",
+    title: "FAFSA deadlines and what happens next",
+    section: "fafsa",
+    category: "fafsa-deadlines",
+    short: "Federal, state and school deadlines, and the timeline after you submit.",
+    difficulty: "BEGINNER",
+    minutes: 5,
+    content: `## Three deadlines, not one\n\n- **Federal** — the FAFSA for a given school year is accepted until late June of that year, plus a short correction window\n- **State** — many states award aid first-come, first-served and close months earlier; check your state's date on studentaid.gov\n- **School** — each college sets its own priority date for institutional aid, often in the winter\n\nApply as soon as the form opens for the year. The earliest deadline that applies to you is the one that matters.\n\n## After you submit\n\n1. You get a confirmation and, a few days later, your **FAFSA Submission Summary**\n2. Schools you listed receive your data and may ask for verification documents\n3. Each school sends an aid offer once admission and aid are processed\n4. You compare offers and accept the aid you want through each school's portal\n\n## If you miss a date\n\nSubmit anyway — some federal aid (like Pell) isn't first-come, and schools can still use a late FAFSA for federal loans. Contact the aid office to ask what's still available.`,
+  },
+  {
+    slug: "marketplace-listings-and-fulfilment",
+    title: "Listings and fulfilment that keep your account healthy",
+    section: "marketplace",
+    category: "marketplace-fulfilment",
+    short: "Listing quality, shipping choices, returns and account-health metrics.",
+    difficulty: "BEGINNER",
+    minutes: 8,
+    content: `## Listings that convert and stay compliant\n\n- Accurate title and category — no keyword stuffing or misleading terms\n- Your own clear photos on a plain background; follow the marketplace's image rules\n- Complete item specifics (size, material, condition) so buyers aren't surprised\n- Only list items you're authorised to sell, with genuine brand information\n\n## Choosing fulfilment\n\n- **Self-ship** — most control, you buy tracked labels and hit your stated handling time\n- **Platform fulfilment** (e.g. FBA-style) — the marketplace stores and ships; fees are higher but delivery speed and buyer trust improve\n- Set realistic handling and delivery estimates and beat them\n\n## Returns\n\nPublish a clear policy within marketplace rules. Process valid returns quickly; a smooth return often keeps the customer.\n\n## Account health\n\nMarketplaces score you on late shipments, cancellations, defect rate, and policy violations. Watch the dashboard weekly and fix the metric that's slipping before it limits your account.`,
+  },
+  {
+    slug: "passing-the-liveness-selfie-check",
+    title: "Passing the liveness / selfie check",
+    section: "verification",
+    category: "verification-liveness",
+    short: "How the selfie step works and how to pass it with your own face.",
+    difficulty: "BEGINNER",
+    minutes: 5,
+    content: `## What the check does\n\nA liveness check confirms a real, present person — not a photo, screen or mask — and that your face matches the photo on your ID.\n\n## Get it right first time\n\n- Even, front-on lighting; no strong backlight or shadow\n- Plain background, phone steady at eye level\n- Remove hat, sunglasses and mask; move hair off your face\n- Follow the prompts fully — turn your head slowly, blink, or read the on-screen phrase\n- Use your own device camera; a dirty or cracked lens fails\n\n## If it keeps failing\n\nTry better light and a clean lens, then use the platform's retry or manual-review option. Repeated genuine failures go to a human reviewer — that's normal.\n\n> Only ever verify with your own face and your own valid ID. Using someone else's likeness or a spoof is fraud and a permanent ban.`,
+  },
 ];
 
 const PLATFORMS: {
@@ -432,6 +470,7 @@ async function main() {
       where: { slug: c.slug },
       update: {
         name: c.name,
+        description: c.description,
         sectionId: sectionIds[c.section],
         displayOrder: i + 1,
         isActive: true,
@@ -439,6 +478,7 @@ async function main() {
       create: {
         slug: c.slug,
         name: c.name,
+        description: c.description,
         sectionId: sectionIds[c.section],
         displayOrder: i + 1,
       },

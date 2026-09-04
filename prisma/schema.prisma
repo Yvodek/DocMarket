@@ -473,6 +473,8 @@ model Settings {
   logoUrl      String?
   contactEmail String?
   contactPhone String?
+  telegramUrl  String? // full https://t.me/… link or @handle
+  whatsappUrl  String? // full https://wa.me/… link or a phone number
   currency     String  @default("USD")
   socialLinks  Json?
 
