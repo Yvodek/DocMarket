@@ -38,17 +38,21 @@ export default async function EditGuidePage({
   if (!guide) notFound();
 
   const initial: GuideInitial = {
+    guideTypeId:guide.guideTypeId, preparationTips:guide.preparationTips||"", videoUrl:guide.videoUrl||"", relatedLinks:guide.relatedLinks,
     title: guide.title,
     slug: guide.slug,
     sectionId: guide.sectionId,
     categoryId: guide.categoryId,
     platformId: guide.platformId,
+    platformIds: guide.platforms.map((p) => p.id),
+    categoryIds: guide.categories.map((c) => c.id),
     shortDescription: guide.shortDescription ?? "",
     content: guide.content,
     featuredImageUrl: guide.featuredImageUrl ?? "",
     authorName: guide.authorName ?? "",
     difficulty: guide.difficulty,
     readingMinutes: guide.readingMinutes?.toString() ?? "",
+    displayOrder: String(guide.displayOrder),
     isPaid: guide.isPaid,
     featured: guide.featured,
     tags: guide.tags.map((t) => t.name).join(", "),
@@ -92,8 +96,10 @@ export default async function EditGuidePage({
             remove: deleteGuide.bind(null, guide.id),
           }}
         />
+        {guide.platformId && <Link href={`/admin/platforms/${guide.platformId}#platform-guides`} className="text-sm text-primary">Back to platform guides</Link>}
         <GuideForm
           mode="edit"
+          guideTypes={ref.guideTypes}
           action={boundUpdate}
           initial={initial}
           sections={ref.sections}

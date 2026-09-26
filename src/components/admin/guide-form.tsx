@@ -13,24 +13,31 @@ import {
 } from "@/components/admin/ui";
 import { ImageField } from "@/components/admin/image-field";
 import { MarkdownField } from "@/components/admin/markdown-field";
+import { FaqField } from "@/components/admin/faq-field";
 import { useToast } from "@/components/admin/toast";
 import type { ActionResult } from "@/lib/admin/form";
 
+import { GuideExtras } from "./guide-extras";
+
 type Ref = { id: string; name: string };
-type ScopedRef = { id: string; name: string; sectionId: string | null };
+type ScopedRef = { id: string; name: string; sectionId: string | null; categories?: { sectionId: string | null }[] };
 
 export type GuideInitial = {
+  guideTypeId?: string | null; preparationTips?: string; videoUrl?: string; relatedLinks?: unknown;
   title: string;
   slug: string;
   sectionId: string;
   categoryId: string | null;
   platformId: string | null;
+  platformIds?: string[];
+  categoryIds?: string[];
   shortDescription: string;
   content: string;
   featuredImageUrl: string;
   authorName: string;
   difficulty: string;
   readingMinutes: string;
+  displayOrder: string;
   isPaid: boolean;
   featured: boolean;
   tags: string;
@@ -57,6 +64,7 @@ const EMPTY: GuideInitial = {
   authorName: "",
   difficulty: "BEGINNER",
   readingMinutes: "",
+  displayOrder: "0",
   isPaid: false,
   featured: false,
   tags: "",
@@ -76,7 +84,7 @@ export function GuideForm({
   sections,
   categories,
   platforms,
-  allGuides,
+  allGuides, guideTypes = [], defaultPlatformId, defaultSectionId,
 }: {
   mode: "create" | "edit";
   action: (
@@ -84,6 +92,7 @@ export function GuideForm({
     formData: FormData
   ) => Promise<ActionResult>;
   initial?: GuideInitial;
+  guideTypes?: {id:string;name:string}[]; defaultPlatformId?:string; defaultSectionId?:string;
   sections: Ref[];
   categories: ScopedRef[];
   platforms: ScopedRef[];
@@ -91,7 +100,7 @@ export function GuideForm({
 }) {
   const router = useRouter();
   const toast = useToast();
-  const data = initial ?? EMPTY;
+  const data = initial ?? {...EMPTY, platformId:defaultPlatformId||null, sectionId:defaultSectionId||""};
   const [state, formAction] = useActionState(action, undefined);
   const handled = useRef<unknown>(null);
 
@@ -117,6 +126,7 @@ export function GuideForm({
     () => platforms.filter((p) => p.sectionId === sectionId),
     [platforms, sectionId]
   );
+  const additionalPlatforms = platforms.filter((p) => p.sectionId === sectionId || p.categories?.some((c) => c.sectionId === sectionId));
 
   const relatedIds = new Set(data.related.map((r) => r.id));
 
@@ -236,6 +246,15 @@ export function GuideForm({
 
       <Card className="flex flex-col gap-4">
         <h2 className="text-sm font-semibold text-ink">Content</h2>
+        <Field label="Display order" htmlFor="displayOrder" hint="Lower numbers appear first on attached platform pages. Shared guides use the same order across platforms." error={fe?.displayOrder}><Input id="displayOrder" name="displayOrder" type="number" min={0} max={100000} defaultValue={data.displayOrder} /></Field>
+        <details className="rounded-md border border-border p-4">
+          <summary className="cursor-pointer text-sm font-medium">Additional platforms & categories</summary>
+          <p className="my-3 text-xs text-ink-subtle">Share this guide across multiple platforms and categories without duplicating it.</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <fieldset><legend className="mb-2 text-sm">Platforms</legend><div className="max-h-60 space-y-2 overflow-auto">{additionalPlatforms.map((p) => <label key={p.id} className="flex items-start gap-2 text-sm"><input type="checkbox" name="platformIds" value={p.id} defaultChecked={data.platformIds?.includes(p.id)} className="mt-1" />{p.name}</label>)}</div></fieldset>
+            <fieldset><legend className="mb-2 text-sm">Categories</legend><div className="max-h-60 space-y-2 overflow-auto">{visibleCategories.map((c) => <label key={c.id} className="flex items-start gap-2 text-sm"><input type="checkbox" name="categoryIds" value={c.id} defaultChecked={data.categoryIds?.includes(c.id)} className="mt-1" />{c.name}</label>)}</div></fieldset>
+          </div>
+        </details>
         <MarkdownField
           name="content"
           label="Body"
@@ -251,23 +270,11 @@ export function GuideForm({
         />
       </Card>
 
+      <GuideExtras types={guideTypes} initial={data} errors={fe} />
+
       <Card className="flex flex-col gap-4">
         <h2 className="text-sm font-semibold text-ink">FAQ{mode === "edit" ? " & related" : ""}</h2>
-        <Field
-          label="FAQ"
-          htmlFor="faq"
-          hint='JSON array, e.g. [{"q": "Is this official?", "a": "No — always confirm on the provider’s site."}]'
-          error={fe?.faq}
-        >
-          <Textarea
-            id="faq"
-            name="faq"
-            defaultValue={data.faq}
-            rows={5}
-            className="font-mono text-[13px]"
-            placeholder="[]"
-          />
-        </Field>
+        <FaqField defaultValue={data.faq} error={fe?.faq} />
         {mode === "edit" ? (
           <Field
             label="Related guides"

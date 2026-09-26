@@ -15,8 +15,10 @@ import {
 import { slugify, uniqueSlug } from "@/lib/admin/slug";
 import { guideSchema } from "@/lib/admin/content-schema";
 import { revalidateGuide } from "@/lib/admin/revalidate";
+import { guideRelations } from "@/lib/admin/guide-relations";
 
 const FIELDS = [
+  "guideTypeId", "preparationTips", "videoUrl", "relatedLinks",
   "title",
   "slug",
   "sectionId",
@@ -28,6 +30,7 @@ const FIELDS = [
   "authorName",
   "difficulty",
   "readingMinutes",
+  "displayOrder",
   "isPaid",
   "featured",
   "tags",
@@ -62,8 +65,11 @@ export async function createGuide(
   try {
     const d = parsed.data;
     const slug = await uniqueSlug("guide", d.slug || d.title);
+    const relations = await guideRelations(formData, d.sectionId);
     const guide = await prisma.guide.create({
       data: {
+        platforms: { connect: relations.platforms },
+        categories: { connect: relations.categories },
         slug,
         title: d.title,
         sectionId: d.sectionId,
@@ -71,10 +77,12 @@ export async function createGuide(
         platformId: d.platformId,
         shortDescription: d.shortDescription,
         content: d.content,
+        guideTypeId: d.guideTypeId, preparationTips: d.preparationTips, videoUrl: d.videoUrl, relatedLinks: d.relatedLinks,
         featuredImageUrl: d.featuredImageUrl,
         authorName: d.authorName,
         difficulty: d.difficulty,
         readingMinutes: d.readingMinutes,
+        displayOrder: d.displayOrder,
         isPaid: d.isPaid,
         featured: d.featured,
         keywords: d.keywords,
@@ -127,10 +135,13 @@ export async function updateGuide(
     }
 
     const relatedIds = formData.getAll("relatedIds").map(String).filter(Boolean);
+    const relations = await guideRelations(formData, d.sectionId);
 
     const updated = await prisma.guide.update({
       where: { id },
       data: {
+        platforms: { set: relations.platforms },
+        categories: { set: relations.categories },
         title: d.title,
         slug,
         sectionId: d.sectionId,
@@ -138,10 +149,12 @@ export async function updateGuide(
         platformId: d.platformId,
         shortDescription: d.shortDescription,
         content: d.content,
+        guideTypeId: d.guideTypeId, preparationTips: d.preparationTips, videoUrl: d.videoUrl, relatedLinks: d.relatedLinks,
         featuredImageUrl: d.featuredImageUrl,
         authorName: d.authorName,
         difficulty: d.difficulty,
         readingMinutes: d.readingMinutes,
+        displayOrder: d.displayOrder,
         isPaid: d.isPaid,
         featured: d.featured,
         keywords: d.keywords,
@@ -258,10 +271,12 @@ export async function duplicateGuide(id: string): Promise<ActionResult> {
         platformId: src.platformId,
         shortDescription: src.shortDescription,
         content: src.content,
+        guideTypeId: src.guideTypeId, preparationTips: src.preparationTips, videoUrl: src.videoUrl, relatedLinks: src.relatedLinks ?? undefined,
         featuredImageUrl: src.featuredImageUrl,
         authorName: src.authorName,
         difficulty: src.difficulty,
         readingMinutes: src.readingMinutes,
+        displayOrder: src.displayOrder,
         isPaid: src.isPaid,
         keywords: src.keywords,
         seoTitle: src.seoTitle,

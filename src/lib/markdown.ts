@@ -1,6 +1,6 @@
 // Tiny, safe Markdown subset -> HTML. No raw HTML passthrough, everything
 // escaped first. Supports: ## / ### headings, - and 1. lists, **bold**,
-// *italic*, `code`, [links](url), > quotes, paragraphs.
+// *italic*, `code`, [links](url), standalone images, > quotes, paragraphs.
 
 function escapeHtml(s: string): string {
   return s
@@ -51,6 +51,21 @@ export function renderMarkdown(md: string): string {
       flushPara();
       flushList();
       continue;
+    }
+    const image = /^!\[([^\]]*)\]\(([^\s)]+)\)$/.exec(line.trim());
+    if (image) {
+      const [, alt, src] = image;
+      let safe = /^\/api\/media\/[A-Za-z0-9/_%.\-]+$/.test(src);
+      try {
+        const url = new URL(src);
+        safe = ["https:", "http:"].includes(url.protocol) && !url.username && !url.password;
+      } catch { /* Local media paths are checked above. */ }
+      if (safe) {
+        flushPara();
+        flushList();
+        html.push(`<figure><img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" loading="lazy" decoding="async" style="max-width:100%;height:auto" /></figure>`);
+        continue;
+      }
     }
     const h = /^(#{2,4})\s+(.*)$/.exec(line);
     if (h) {

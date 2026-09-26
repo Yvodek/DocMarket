@@ -13,6 +13,9 @@ import {
 import { useToast } from "@/components/admin/toast";
 import { updateSettings } from "./actions";
 
+import { ContactEditor } from "./contact-editor";
+import type { ContactConfig } from "@/lib/contact-config";
+
 type Settings = {
   siteName: string;
   tagline: string;
@@ -28,7 +31,7 @@ type Settings = {
   analyticsId: string;
 };
 
-export function SettingsForm({ settings }: { settings: Settings }) {
+export function SettingsForm({ settings, contact }: { settings: Settings; contact: ContactConfig }) {
   const router = useRouter();
   const toast = useToast();
   const [state, action] = useActionState(updateSettings, undefined);
@@ -68,20 +71,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           <Field label="Contact phone" htmlFor="contactPhone">
             <Input id="contactPhone" name="contactPhone" defaultValue={settings.contactPhone} />
           </Field>
-          <Field
-            label="Telegram"
-            htmlFor="telegramUrl"
-            hint="A t.me link or @handle. Shows a “Text us on Telegram” button on the site."
-          >
-            <Input id="telegramUrl" name="telegramUrl" defaultValue={settings.telegramUrl} placeholder="https://t.me/yourhandle" />
-          </Field>
-          <Field
-            label="WhatsApp"
-            htmlFor="whatsappUrl"
-            hint="A wa.me link or a phone number with country code."
-          >
-            <Input id="whatsappUrl" name="whatsappUrl" defaultValue={settings.whatsappUrl} placeholder="https://wa.me/15551234567" />
-          </Field>
+
         </div>
       </Card>
 
@@ -105,6 +95,8 @@ export function SettingsForm({ settings }: { settings: Settings }) {
           <Input id="analyticsId" name="analyticsId" defaultValue={settings.analyticsId} />
         </Field>
       </Card>
+
+      <ContactEditor config={contact} urls={settings} errors={fe} />
 
       <div className="flex justify-end">
         <SubmitButton pendingText="Saving…">Save settings</SubmitButton>

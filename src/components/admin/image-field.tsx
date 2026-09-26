@@ -14,11 +14,13 @@ export function ImageField({
   label,
   initialUrl,
   hint,
+  onChange,
 }: {
   name: string;
   label: string;
   initialUrl?: string | null;
   hint?: string;
+  onChange?: (url: string) => void;
 }) {
   const toast = useToast();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -37,6 +39,9 @@ export function ImageField({
         return;
       }
       setUrl(data.url);
+      onChange?.(data.url);
+    } catch {
+      toast.show("Upload failed. Please try again.", "error");
     } finally {
       setBusy(false);
       if (inputRef.current) inputRef.current.value = "";
@@ -78,7 +83,7 @@ export function ImageField({
             )}
           </Button>
           {url && (
-            <Button type="button" variant="ghost" size="sm" onClick={() => setUrl("")}>
+            <Button type="button" variant="ghost" size="sm" onClick={() => { setUrl(""); onChange?.(""); }}>
               <X className="h-4 w-4" /> Remove
             </Button>
           )}

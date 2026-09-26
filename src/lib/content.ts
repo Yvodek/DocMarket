@@ -1,5 +1,9 @@
+import {getPlatformGuides} from "@/lib/platform-guides";
+import { PROXY_PUBLIC } from "@/lib/proxies";
 import type { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
+import { MARKETPLACE_PUBLIC } from "@/lib/marketplace";
+import { REMOTE_PUBLIC } from "@/lib/remote-work";
 import {
   SECTION_CLASS_CATEGORY,
   SECTION_RESOURCE_CATEGORIES,
@@ -11,7 +15,7 @@ export async function getHomeData() {
   const [sections, trendingGuides, latestGuides, remoteWork, popularClasses] =
     await Promise.all([
       prisma.section.findMany({
-        where: { isActive: true },
+        where: { isActive: true, parentId: null },
         orderBy: { displayOrder: "asc" },
         select: {
           slug: true,
@@ -38,7 +42,7 @@ export async function getHomeData() {
         include: { section: { select: { slug: true, name: true } } },
       }),
       prisma.platform.findMany({
-        where: { ...PUB, kind: "REMOTE_WORK" },
+        where: REMOTE_PUBLIC,
         orderBy: [{ featured: "desc" }, { displayOrder: "asc" }],
         take: 8,
       }),
@@ -65,6 +69,7 @@ export type SectionPageData = Awaited<ReturnType<typeof getSectionPageData>>;
 export async function getSectionPageData(slug: string) {
   const section = await prisma.section.findFirst({
     where: { slug, isActive: true },
+    include: { parent: true, children: { where: { isActive: true }, orderBy: [{ displayOrder: "asc" }, { name: "asc" }] } },
   });
   if (!section) return null;
 
@@ -74,7 +79,7 @@ export async function getSectionPageData(slug: string) {
   const [categories, guides, platforms, relatedResources, classes] =
     await Promise.all([
       prisma.guideCategory.findMany({
-        where: { sectionId: section.id, isActive: true },
+        where: { sectionId: section.id, isActive: true, isDirectory: false },
         orderBy: { displayOrder: "asc" },
       }),
       prisma.guide.findMany({
@@ -116,12 +121,15 @@ export async function getSectionPageData(slug: string) {
 
 export async function getGuideBySlug(slug: string) {
   return prisma.guide.findFirst({
-    where: { slug, status: "PUBLISHED" },
+    where: { slug, status: "PUBLISHED", section: {isActive:true,OR:[{parentId:null},{parent:{isActive:true}}]} },
     include: {
-      section: true,
+      section: { include: { parent: true } },
       category: true,
-      platform: { select: { slug: true, name: true, sectionId: true } },
+      guideType: true,
+      platform: { select: { id: true, slug: true, name: true, sectionId: true, status:true, section:{select:{slug:true,isActive:true}} } },
       tags: true,
+      platforms: { where: { OR: [{ status: "PUBLISHED", section: { slug: { notIn: ["remote-work", "marketplace", "proxies"] }, isActive: true } }, REMOTE_PUBLIC, MARKETPLACE_PUBLIC, PROXY_PUBLIC] }, select: { id:true, name: true, slug: true, section: { select: { slug: true } }, categories: { where: { isDirectory: true, isActive: true, section: { isActive: true } }, select: { section: { select: { slug: true } } } } } },
+      categories: { where: { isActive: true }, select: { name: true, slug: true, isDirectory: true, directoryType: true, section: { select: { slug: true } } } },
       relatedTo: {
         where: PUB,
         select: { slug: true, title: true, shortDescription: true },
@@ -133,6 +141,7 @@ export async function getGuideBySlug(slug: string) {
 
 export async function getPublishedGuides(filters: {
   q?: string;
+  platform?:string; guideType?:string;
   section?: string;
   difficulty?: string;
   paid?: string;
@@ -141,8 +150,10 @@ export async function getPublishedGuides(filters: {
 }) {
   const pageSize = 12;
   const page = Math.max(1, filters.page ?? 1);
-  const where: Prisma.GuideWhereInput = { status: "PUBLISHED" };
-  if (filters.section) where.section = { slug: filters.section };
+  const where: Prisma.GuideWhereInput = { status: "PUBLISHED", section:{isActive:true,OR:[{parentId:null},{parent:{isActive:true}}]} };
+  if(filters.platform)where.AND=[{OR:[{platformId:filters.platform},{platforms:{some:{id:filters.platform}}}]}];
+  if(filters.guideType)where.guideTypeId=filters.guideType;
+  if (filters.section) where.section = { OR: [{ slug: filters.section }, { parent: { slug: filters.section } }] };
   if (filters.difficulty)
     where.difficulty = filters.difficulty as Prisma.GuideWhereInput["difficulty"];
   if (filters.paid === "free") where.isPaid = false;
@@ -187,13 +198,7 @@ export async function getPlatformBySlug(sectionSlug: string, slug: string) {
   });
   if (!platform) return null;
   const [guides, payoutResources, payoutGuide] = await Promise.all([
-    prisma.guide.findMany({
-      where: { status: "PUBLISHED", platformId: platform.id },
-      orderBy: [{ difficulty: "asc" }, { title: "asc" }],
-      include: {
-        category: { select: { name: true, slug: true, displayOrder: true } },
-      },
-    }),
+    getPlatformGuides(platform.id),
     prisma.resource.findMany({
       where: { ...PUB, category: { in: ["PAYMENT_PROCESSOR", "BANK"] } },
       orderBy: [{ featured: "desc" }, { displayOrder: "asc" }],
@@ -297,49 +302,4 @@ export async function getResources(filters: {
   };
 }
 
-export type GlobalSearchResults = Awaited<ReturnType<typeof globalSearch>>;
-
-export async function globalSearch(q: string) {
-  const term = q.trim();
-  if (!term) {
-    return { guides: [], platforms: [], classes: [], resources: [], sections: [] };
-  }
-  const like = { contains: term, mode: "insensitive" as const };
-  const [guides, platforms, classes, resources, sections] = await Promise.all([
-    prisma.guide.findMany({
-      where: {
-        status: "PUBLISHED",
-        OR: [{ title: like }, { shortDescription: like }, { keywords: like }],
-      },
-      take: 10,
-      include: { section: { select: { slug: true, name: true } } },
-    }),
-    prisma.platform.findMany({
-      where: {
-        status: "PUBLISHED",
-        OR: [{ name: like }, { tagline: like }, { overview: like }],
-      },
-      take: 6,
-      include: { section: { select: { slug: true } } },
-    }),
-    prisma.class.findMany({
-      where: {
-        status: "PUBLISHED",
-        OR: [{ title: like }, { description: like }],
-      },
-      take: 6,
-    }),
-    prisma.resource.findMany({
-      where: {
-        status: "PUBLISHED",
-        OR: [{ name: like }, { description: like }],
-      },
-      take: 8,
-    }),
-    prisma.section.findMany({
-      where: { isActive: true, OR: [{ name: like }, { description: like }] },
-      take: 5,
-    }),
-  ]);
-  return { guides, platforms, classes, resources, sections };
-}
+export { globalSearch } from "@/lib/search";

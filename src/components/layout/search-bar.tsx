@@ -30,6 +30,7 @@ export function SearchBar({
       <input
         type="search"
         name="q"
+        maxLength={150}
         defaultValue={defaultValue}
         autoFocus={autoFocus}
         placeholder={placeholder}

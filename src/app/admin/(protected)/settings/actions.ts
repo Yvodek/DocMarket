@@ -13,6 +13,8 @@ import {
 } from "@/lib/admin/form";
 import { revalidateHome } from "@/lib/admin/revalidate";
 
+import { channelUrlSchema, contactConfigSchema, CONTACT_SWITCHES } from "@/lib/contact-config";
+
 const optStr = (max: number) =>
   z
     .string()
@@ -26,8 +28,8 @@ const settingsSchema = z.object({
   tagline: optStr(200),
   contactEmail: optStr(160),
   contactPhone: optStr(40),
-  telegramUrl: optStr(200),
-  whatsappUrl: optStr(200),
+  telegramUrl: channelUrlSchema("telegram"),
+  whatsappUrl: channelUrlSchema("whatsapp"),
   currency: z.string().trim().min(3).max(3).toUpperCase().default("USD"),
   senderName: optStr(80),
   senderEmail: optStr(160),
@@ -48,11 +50,15 @@ export async function updateSettings(
       fieldErrorsFromZod(parsed.error.issues)
     );
   }
+  const contact: Record<string, unknown> = Object.fromEntries(Object.keys(contactConfigSchema.shape).map(key => [key, formData.get(`contact.${key}`)]));
+  for (const key of CONTACT_SWITCHES) contact[key] = formData.get(`contact.${key}`) === "on";
+  const config = contactConfigSchema.safeParse(contact);
+  if (!config.success) return actionError("Please fix the highlighted fields.", fieldErrorsFromZod(config.error.issues));
   try {
     await prisma.settings.upsert({
       where: { id: "default" },
-      update: { ...parsed.data },
-      create: { id: "default", ...parsed.data },
+      update: { ...parsed.data, contactConfig: config.data },
+      create: { id: "default", ...parsed.data, contactConfig: config.data },
     });
     await logActivity({
       adminId: admin.id,

@@ -1,3 +1,9 @@
+import {guideNeighbours} from "@/lib/platform-guides";
+import {readRelatedLinks} from "@/lib/platform-guide-config";
+import {GuideVideo} from "@/components/site/guide-video";
+import { proxyTopicPath } from "@/lib/proxy-config";
+import { directoryPlatformPath } from "@/lib/directory-platform-path";
+import { marketplaceCategoryPath } from "@/lib/marketplace-config";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -47,13 +53,20 @@ const DIFF: Record<string, string> = {
 };
 
 export default async function GuidePage({
-  params,
+  params, searchParams,
 }: {
-  params: Promise<Params>;
+  params: Promise<Params>; searchParams:Promise<{platform?:string}>;
 }) {
   const { slug } = await params;
   const guide = await getGuideBySlug(slug);
   if (!guide) notFound();
+  const contextId=(await searchParams).platform;
+  const primary=guide.platform?.status==="PUBLISHED"&&guide.platform.section.isActive?guide.platform:null;
+  const contexts=[...(primary?[primary]:[]),...guide.platforms];
+  const context=contexts.find(p=>p.id===contextId)||primary||guide.platforms[0];
+  const contextPath=context?`/${context.section.slug}/${context.slug}`:null;
+  const neighbours=context?await guideNeighbours(guide.id,context.id):{previous:null,next:null};
+  const relatedLinks=readRelatedLinks(guide.relatedLinks);
 
   trackEvent({
     type: "GUIDE_VIEW",
@@ -74,7 +87,9 @@ export default async function GuidePage({
   const graph = [
     breadcrumbJsonLd([
       { name: "Home", path: "/" },
-      { name: guide.section.name, path: sectionPath(guide.section.slug) },
+      ...(guide.section.parent ? [{name:guide.section.parent.name,path:sectionPath(guide.section.parent.slug)}] : []),
+            { name: guide.section.name, path: sectionPath(guide.section.slug) },
+      ...(context&&contextPath?[{name:context.name,path:contextPath}]:[]),
       { name: guide.title, path: `/guides/${guide.slug}` },
     ]),
     articleJsonLd({
@@ -92,10 +107,13 @@ export default async function GuidePage({
   return (
     <Container className="flex max-w-3xl flex-col gap-8 py-12">
       <JsonLd data={graph} />
+      {(guide.platforms.length > 0 || guide.categories.length > 0) && <nav aria-label="Related platforms and categories" className="flex flex-wrap gap-2">{guide.platforms.map((p) => <Link key={p.slug} href={directoryPlatformPath(p)} className="rounded-full border border-border px-3 py-1 text-xs text-primary">{p.name}</Link>)}{guide.categories.filter((c) => c.isDirectory).map((c) => <Link key={c.slug} href={c.section?.slug === "proxies" ? proxyTopicPath(c) : c.section?.slug === "marketplace" ? marketplaceCategoryPath(c) : `/remote-work/categories/${c.slug}`} className="rounded-full border border-border px-3 py-1 text-xs text-primary">{c.name}</Link>)}</nav>}
       <Breadcrumbs
         items={[
           { label: "Home", href: "/" },
-          { label: guide.section.name, href: sectionPath(guide.section.slug) },
+          ...(guide.section.parent ? [{label:guide.section.parent.name,href:sectionPath(guide.section.parent.slug)}] : []),
+            { label: guide.section.name, href: sectionPath(guide.section.slug) },
+          ...(context&&contextPath?[{label:context.name,href:contextPath}]:[]),
           { label: guide.title },
         ]}
       />
@@ -133,19 +151,24 @@ export default async function GuidePage({
         </div>
       </header>
 
+      {guide.guideType&&<p className="text-sm text-primary">{guide.guideType.name}</p>}
+      {guide.featuredImageUrl&&<GuideImage src={guide.featuredImageUrl} title={guide.title}/>}
       <article
         className="prose-guide max-w-none"
         dangerouslySetInnerHTML={{ __html: renderMarkdown(guide.content) }}
       />
 
-      {guide.platform && (
+      {guide.preparationTips&&<section className="space-y-3"><h2 className="text-xl font-semibold">Preparation tips</h2><div className="prose-guide" dangerouslySetInnerHTML={{__html:renderMarkdown(guide.preparationTips)}}/></section>}
+      {guide.videoUrl&&<GuideVideo url={guide.videoUrl} title={guide.title}/>}
+      {relatedLinks.length>0&&<section className="space-y-3"><h2 className="text-xl font-semibold">Related resources</h2><ul className="space-y-2">{relatedLinks.map((link,i)=><li key={i}><a href={link.url} className="text-sm text-primary hover:underline" rel="noopener noreferrer">{link.title}</a></li>)}</ul></section>}
+      {context && (
         <div className="rounded-xl border border-border bg-surface p-5 text-sm">
           Part of{" "}
           <Link
-            href={`/${guide.section.slug}/${guide.platform.slug}`}
+            href={contextPath!}
             className="font-medium text-primary hover:underline"
           >
-            {guide.platform.name}
+            {context.name}
           </Link>
         </div>
       )}
@@ -185,10 +208,16 @@ export default async function GuidePage({
         </section>
       )}
 
+      {(neighbours.previous||neighbours.next)&&<nav aria-label="Platform guide navigation" className="grid gap-4 sm:grid-cols-2">{([["Previous",neighbours.previous],["Next",neighbours.next]] as const).map(([label,g])=>g?<Link key={label} href={`/guides/${g.slug}?platform=${context!.id}`} className="rounded-xl border border-border p-4 text-sm text-primary"><span className="block text-xs text-ink-muted">{label} guide</span>{g.title}</Link>:<span key={label}/>)}</nav>}
       <p className="rounded-lg border border-border bg-surface p-4 text-xs text-ink-subtle">
         This guide is educational. Always follow the official process and contact
         the provider&apos;s support for account-specific problems.
       </p>
     </Container>
   );
+}
+
+function GuideImage({src,title}:{src:string;title:string}) {
+ // eslint-disable-next-line @next/next/no-img-element
+ return <img src={src} alt={title} className="max-h-96 w-full rounded-xl object-cover"/>;
 }

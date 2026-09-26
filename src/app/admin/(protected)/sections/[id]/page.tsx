@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { PageHeader, PageBody } from "@/components/admin/page-header";
 import { SectionForm, type SectionInitial } from "@/components/admin/section-form";
 import { updateSection } from "../actions";
+import { DeleteSection } from "../delete-section";
 
 export const metadata: Metadata = { title: "Edit section" };
 
@@ -20,7 +21,9 @@ export default async function EditSectionPage({
   const section = await prisma.section.findUnique({ where: { id } });
   if (!section) notFound();
 
+  const parents = await prisma.section.findMany({where:{parentId:null,id:{not:id}},select:{id:true,name:true},orderBy:{name:"asc"}});
   const initial: SectionInitial = {
+    parentId: section.parentId || "",
     name: section.name,
     slug: section.slug,
     tagline: section.tagline ?? "",
@@ -46,7 +49,8 @@ export default async function EditSectionPage({
         }
       />
       <PageBody className="mx-auto max-w-3xl">
-        <SectionForm action={updateSection.bind(null, section.id)} initial={initial} />
+        <SectionForm action={updateSection.bind(null, section.id)} initial={initial} parents={parents} />
+        <DeleteSection id={section.id} name={section.name} />
       </PageBody>
     </>
   );

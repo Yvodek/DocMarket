@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma";
 // points; content sections use /[slug], the three index sections have
 // their own routes.
 export const PRIMARY_SECTIONS = [
-  { slug: "fafsa", name: "FAFSA", path: "/fafsa" },
+  { slug: "study-in-usa", name: "Study in USA", path: "/study-in-usa" },
   { slug: "marketplace", name: "Marketplace", path: "/marketplace" },
   { slug: "remote-work", name: "Remote Work", path: "/remote-work" },
   { slug: "verification", name: "Verification & Compliance", path: "/verification" },
@@ -22,7 +22,7 @@ export function sectionPath(slug: string): string {
 
 export async function getMegaMenuSections() {
   const rows = await prisma.section.findMany({
-    where: { isActive: true, showInMegaMenu: true },
+    where: { isActive: true, showInMegaMenu: true, parentId: null },
     orderBy: { displayOrder: "asc" },
     select: {
       id: true,
@@ -53,3 +53,5 @@ export async function getMegaMenuSections() {
 export async function getSectionBySlug(slug: string) {
   return prisma.section.findFirst({ where: { slug, isActive: true } });
 }
+
+export async function getGuideSections() { return prisma.section.findMany({where:{isActive:true},select:{slug:true,name:true,parent:{select:{name:true}}},orderBy:[{displayOrder:"asc"},{name:"asc"}]}).then(rows=>rows.map(s=>({slug:s.slug,name:s.parent ? `${s.parent.name} / ${s.name}` : s.name}))); }

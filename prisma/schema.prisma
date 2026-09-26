@@ -107,6 +107,9 @@ model AdminSession {
 
 // The primary navigation categories (FAFSA, MARKETPLACE, REMOTE WORK, ...).
 model Section {
+  parentId        String?
+  parent          Section? @relation("SectionHierarchy", fields: [parentId], references: [id], onDelete: Restrict)
+  children        Section[] @relation("SectionHierarchy")
   id              String   @id @default(uuid())
   slug            String   @unique
   name            String
@@ -119,6 +122,7 @@ model Section {
   showInMegaMenu  Boolean  @default(true)
   seoTitle        String?
   seoDescription  String?
+  directorySettings Json?
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
 
@@ -142,13 +146,28 @@ model GuideCategory {
   isActive       Boolean  @default(true)
   seoTitle       String?
   seoDescription String?
+  isDirectory    Boolean @default(false)
+  directoryType  String @default("PLATFORM") // PLATFORM | NICHE | ADVERTISING | RESEARCH
+  details        Json?
+  shortDescription String?
+  imageUrl       String?
+  bannerImageUrl String?
+  iconKey        String?
+  featured       Boolean @default(false)
+  canonicalUrl   String?
+  ogTitle        String?
+  ogDescription  String?
+  socialImageUrl String?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
   guides Guide[]
+  platforms Platform[] @relation("PlatformCategories")
+  relatedGuides Guide[] @relation("GuideCategories")
 
   @@index([slug])
   @@index([sectionId])
+  @@index([sectionId, isDirectory, isActive, displayOrder])
   @@map("guide_categories")
 }
 
@@ -163,6 +182,12 @@ model Tag {
 
 // Reusable guide/article content type (spec section 16).
 model Guide {
+  guideTypeId String?
+  guideType GuideType? @relation(fields: [guideTypeId], references: [id], onDelete: SetNull)
+  preparationTips String? @db.Text
+  videoUrl String?
+  relatedLinks Json?
+  homeFeatures HomeFeature[]
   id               String  @id @default(uuid())
   slug             String  @unique
   title            String
@@ -190,6 +215,7 @@ model Guide {
   contentUpdatedAt DateTime?
 
   viewCount Int @default(0)
+  displayOrder Int @default(0)
 
   seoTitle       String?
   seoDescription String?
@@ -205,6 +231,8 @@ model Guide {
   tags        Tag[]   @relation("GuideTags")
   relatedTo   Guide[] @relation("RelatedGuides")
   relatedFrom Guide[] @relation("RelatedGuides")
+  platforms Platform[] @relation("GuidePlatforms")
+  categories GuideCategory[] @relation("GuideCategories")
 
   @@index([slug])
   @@index([sectionId])
@@ -219,6 +247,8 @@ model Guide {
 // Remote-work / marketplace platforms that get their own landing page
 // (Outlier, Handshake, ...). Guides can attach to a platform.
 model Platform {
+  preparationHeading String @default("Assessment & Test Guides")
+  homeFeatures HomeFeature[]
   id          String  @id @default(uuid())
   slug        String  @unique
   name        String
@@ -237,6 +267,30 @@ model Platform {
   geoAvailability String?
   skillsNeeded    String?
   earningInfo     String? @db.Text
+  applicationUrl String?
+  coverImageUrl String?
+  countries String[] @default([])
+  eligibility String? @db.Text
+  equipment String?
+  applicationProcess String? @db.Text
+  assessmentInformation String? @db.Text
+  projectTypes String? @db.Text
+  marketplaceDetails Json?
+  proxyDetails Json?
+  availabilityStatus String @default("CHECK_OFFICIAL")
+  paymentMethods String[] @default([])
+  minimumPayout String?
+  paymentFrequency String?
+  withdrawalInformation String? @db.Text
+  verificationRequirements String? @db.Text
+  commonIssues String? @db.Text
+  tips String? @db.Text
+  faq Json?
+  lastReviewedAt DateTime?
+  canonicalUrl String?
+  ogTitle String?
+  ogDescription String?
+  socialImageUrl String?
 
   status       ContentStatus @default(DRAFT)
   featured     Boolean       @default(false)
@@ -251,17 +305,24 @@ model Platform {
   updatedAt DateTime @updatedAt
 
   guides Guide[]
+  categories GuideCategory[] @relation("PlatformCategories")
+  relatedGuides Guide[] @relation("GuidePlatforms")
 
   @@index([slug])
   @@index([sectionId])
   @@index([kind])
   @@index([status])
+  @@index([sectionId, status, displayOrder])
+  @@index([sectionId, status, featured])
+  @@index([countries], type: Gin)
+  @@index([paymentMethods], type: Gin)
   @@map("platforms")
 }
 
 // Reusable directory (spec section 19): banks, payment processors, escrow
 // providers, proxy providers, marketplaces, educational resources...
 model Resource {
+  homeFeatures HomeFeature[]
   id          String  @id @default(uuid())
   slug        String  @unique
   name        String
@@ -323,6 +384,7 @@ model Instructor {
 }
 
 model Class {
+  homeFeatures HomeFeature[]
   id              String     @id @default(uuid())
   slug            String     @unique
   title           String
@@ -476,7 +538,9 @@ model Settings {
   telegramUrl  String? // full https://t.me/… link or @handle
   whatsappUrl  String? // full https://wa.me/… link or a phone number
   currency     String  @default("USD")
-  socialLinks  Json?
+    socialLinks  Json?
+    contactConfig Json?
+    homepageConfig Json?
 
   senderName  String?
   senderEmail String?
@@ -546,4 +610,43 @@ model Notification {
   @@index([isRead])
   @@index([createdAt])
   @@map("notifications")
+}
+
+// Presentation-only pins. Deleting source content removes its pins.
+model HomeFeature {
+  id String @id @default(uuid())
+  blockKey String @default("featured")
+  sourceType String @default("CUSTOM")
+  guideId String?
+  guide Guide? @relation(fields: [guideId], references: [id], onDelete: Cascade)
+  platformId String?
+  platform Platform? @relation(fields: [platformId], references: [id], onDelete: Cascade)
+  resourceId String?
+  resource Resource? @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  classId String?
+  class Class? @relation(fields: [classId], references: [id], onDelete: Cascade)
+  title String?
+  description String?
+  imageUrl String?
+  ctaText String @default("Explore")
+  ctaUrl String?
+  priority Int @default(1)
+  isActive Boolean @default(true)
+  isPublished Boolean @default(false)
+  startsAt DateTime?
+  endsAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([blockKey, isPublished, isActive, priority])
+  @@map("home_features")
+}
+
+model GuideType {
+  id String @id @default(uuid())
+  name String @unique
+  slug String @unique
+  group String @default("OTHER")
+  displayOrder Int @default(0)
+  guides Guide[]
+  @@map("guide_types")
 }

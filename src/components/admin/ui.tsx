@@ -54,7 +54,7 @@ export function Field({
     <div className={cn("flex flex-col gap-1.5", className)}>
       <Label htmlFor={htmlFor}>
         {label}
-        {required && <span className="ml-0.5 text-danger">*</span>}
+        {required && <span aria-hidden="true" className="ml-0.5 text-danger">*</span>}
       </Label>
       {hint && <p className="text-xs text-ink-subtle">{hint}</p>}
       {children}
@@ -76,7 +76,7 @@ export function Input({
 export function Textarea({
   className,
   ...props
-}: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+}: React.ComponentPropsWithRef<"textarea">) {
   return (
     <textarea
       className={cn(controlStyles, "min-h-24 resize-y", className)}

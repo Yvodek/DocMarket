@@ -9,8 +9,9 @@ const DIFF_LABEL: Record<string, string> = {
 };
 
 export function GuideCard({
-  guide,
+  guide, platformContext,
 }: {
+  platformContext?: string;
   guide: {
     slug: string;
     title: string;
@@ -23,7 +24,7 @@ export function GuideCard({
 }) {
   return (
     <Link
-      href={`/guides/${guide.slug}`}
+      href={`/guides/${guide.slug}${platformContext?`?platform=${platformContext}`:""}`}
       className="group flex flex-col gap-3 rounded-xl border border-border bg-surface p-5 transition-colors hover:border-primary/40"
     >
       <div className="flex items-center gap-2 text-xs">

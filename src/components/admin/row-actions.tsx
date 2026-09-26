@@ -37,7 +37,7 @@ export function RowActions({ actions }: { actions: RowAction[] }) {
 
   return (
     <details className="group relative">
-      <summary className="flex cursor-pointer list-none items-center justify-center rounded-md p-1.5 text-ink-muted hover:bg-white/[.06]">
+      <summary aria-label="Actions" className="flex cursor-pointer list-none items-center justify-center rounded-md p-1.5 text-ink-muted hover:bg-white/[.06]">
         <MoreHorizontal className="h-4 w-4" />
       </summary>
       <div className="absolute right-0 z-30 mt-1 w-48 rounded-md border border-border bg-surface py-1 shadow-card-hover">

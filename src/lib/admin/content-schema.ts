@@ -1,4 +1,6 @@
+import {guideExtrasSchema} from "@/lib/platform-guide-config";
 import { z } from "zod";
+import { platformDirectoryShape, httpUrl, imageUrl } from "@/lib/remote-work-config";
 
 const DIFF = ["BEGINNER", "INTERMEDIATE", "ADVANCED"] as const;
 const STATUS = ["DRAFT", "PENDING_REVIEW", "PUBLISHED", "UNPUBLISHED", "ARCHIVED"] as const;
@@ -52,6 +54,7 @@ const seo = {
 };
 
 export const guideSchema = z.object({
+  ...guideExtrasSchema,
   title: z.string().trim().min(4, "Give the guide a title.").max(180),
   slug: slugField,
   sectionId: z.string().min(1, "Choose a section."),
@@ -69,6 +72,7 @@ export const guideSchema = z.object({
   authorName: opt(120),
   difficulty: z.enum(DIFF).default("BEGINNER"),
   readingMinutes: optInt,
+  displayOrder: z.coerce.number().int().min(0).max(100000).default(0),
   isPaid: z.coerce.boolean().default(false),
   featured: z.coerce.boolean().default(false),
   tags: z
@@ -85,14 +89,19 @@ export const guideSchema = z.object({
   faq: z
     .string()
     .optional()
-    .transform((v) => {
+    .transform((v, ctx) => {
       if (!v?.trim()) return null;
       try {
-        const parsed = JSON.parse(v);
-        return Array.isArray(parsed) ? parsed : null;
+        const parsed = z.array(z.object({
+          q: z.string().trim().min(1).max(300),
+          a: z.string().trim().min(1).max(5000),
+        })).max(30).safeParse(JSON.parse(v));
+        if (parsed.success) return parsed.data;
       } catch {
-        return null;
+        // Return a validation error instead of silently discarding FAQs.
       }
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Each FAQ needs a question and an answer (maximum 30)." });
+      return z.NEVER;
     }),
   canonicalUrl: opt(300),
   scheduledFor: z
@@ -103,14 +112,15 @@ export const guideSchema = z.object({
 });
 
 export const platformSchema = z.object({
+  ...platformDirectoryShape,
   name: z.string().trim().min(2).max(120),
   slug: slugField,
   sectionId: z.string().min(1, "Choose a section."),
-  kind: z.enum(["REMOTE_WORK", "MARKETPLACE"]).default("REMOTE_WORK"),
+  kind: z.enum(["REMOTE_WORK", "MARKETPLACE", "PROXY"]).default("REMOTE_WORK"),
   tagline: opt(200),
   overview: opt(20000),
-  logoUrl: opt(500),
-  officialUrl: opt(500),
+  logoUrl: imageUrl,
+  officialUrl: httpUrl,
   workType: opt(120),
   requirements: opt(10000),
   geoAvailability: opt(200),
@@ -183,7 +193,9 @@ export const instructorSchema = z.object({
 });
 
 export const sectionSchema = z.object({
+  parentId: z.string().uuid().or(z.literal("")).optional().transform(v => v || null),
   name: z.string().trim().min(2).max(80),
+  slug: slugField,
   tagline: opt(200),
   description: opt(2000),
   iconKey: opt(40),
@@ -198,8 +210,8 @@ export const sectionSchema = z.object({
         .slice(0, 12)
     ),
   displayOrder: optInt,
-  isActive: z.coerce.boolean().default(true),
-  showInMegaMenu: z.coerce.boolean().default(true),
+  isActive: z.coerce.boolean().default(false),
+  showInMegaMenu: z.coerce.boolean().default(false),
   ...seo,
 });
 
@@ -211,7 +223,7 @@ export const guideCategorySchema = z.object({
     .transform((v) => (v ? v : null)),
   description: opt(500),
   displayOrder: optInt,
-  isActive: z.coerce.boolean().default(true),
+  isActive: z.coerce.boolean().default(false),
 });
 
 export const sessionSchema = z.object({

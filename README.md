@@ -1,7 +1,14 @@
 # DocMarket
 
-A digital-document marketplace: guest checkout, verified payments, secure
-token-gated document delivery, and a no-code admin dashboard.
+A digital navigation and training platform with guides, resource directories,
+guest class bookings, and a no-code content dashboard. The existing document
+marketplace and secure delivery features are retained.
+
+See [Remote Work CMS](docs/REMOTE-WORK-CMS.md) for its directory architecture,
+admin workflow, migration, seed catalog and verification results, and
+[Marketplace CMS](docs/MARKETPLACE-CMS.md) for marketplace platforms, product
+niches and advertising resources, and [Admin content management](docs/ADMIN-CONTENT.md)
+for site-wide editing limits.
 
 ## Stack
 
@@ -108,3 +115,5 @@ npm i @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
 
 No application code changes — every call site goes through the
 `StorageDriver` interface.
+
+Proxy content administration: [Proxies CMS](docs/PROXIES-CMS.md).

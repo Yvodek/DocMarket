@@ -1,3 +1,4 @@
+import {FeaturedPlatformGuides,PlatformGuideSections} from "@/components/site/platform-guides";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -9,35 +10,9 @@ import { brand } from "@/lib/config/brand";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
-import { GuideCard, ResourceRow } from "@/components/site/cards";
+import { ResourceRow } from "@/components/site/cards";
 
 type Params = { section: string; platform: string };
-
-type GuideItem = {
-  slug: string;
-  title: string;
-  shortDescription: string | null;
-  difficulty: string;
-  readingMinutes: number | null;
-  isPaid: boolean;
-  category: { name: string; slug: string; displayOrder: number } | null;
-};
-
-const ASSESSMENT_SLUG = "remote-assessment-prep";
-
-function GuideBlock({ title, items }: { title: string; items: GuideItem[] }) {
-  if (items.length === 0) return null;
-  return (
-    <section className="flex flex-col gap-4">
-      <h2 className="text-xl font-semibold text-ink">{title}</h2>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {items.map((g) => (
-          <GuideCard key={g.slug} guide={{ ...g, section: null }} />
-        ))}
-      </div>
-    </section>
-  );
-}
 
 export async function generateMetadata({
   params,
@@ -71,25 +46,6 @@ export default async function PlatformPage({
     entityType: "Platform",
     entityId: p.id,
   });
-
-  // Group the platform's guides by their subcategory, ordered the same
-  // way the admin ordered them. Uncategorised guides fall to "More guides".
-  const groups: { slug: string; name: string; items: GuideItem[] }[] = [];
-  const seen = new Map<string, number>();
-  for (const g of guides) {
-    if (!g.category) continue;
-    let idx = seen.get(g.category.slug);
-    if (idx === undefined) {
-      idx = groups.length;
-      seen.set(g.category.slug, idx);
-      groups.push({ slug: g.category.slug, name: g.category.name, items: [] });
-    }
-    groups[idx].items.push(g);
-  }
-  const orderOf = (slug: string) =>
-    guides.find((g) => g.category?.slug === slug)?.category?.displayOrder ?? 0;
-  groups.sort((a, b) => orderOf(a.slug) - orderOf(b.slug));
-  const otherGuides = guides.filter((g) => !g.category);
 
   return (
     <Container className="flex max-w-4xl flex-col gap-10 py-12">
@@ -125,6 +81,7 @@ export default async function PlatformPage({
         )}
       </header>
 
+      <FeaturedPlatformGuides guides={guides} platformId={p.id} />
       {p.overview && (
         <section className="flex flex-col gap-3">
           <h2 className="text-xl font-semibold text-ink">Overview</h2>
@@ -159,21 +116,7 @@ export default async function PlatformPage({
         )}
       </dl>
 
-      {groups.map((grp) => (
-        <div key={grp.slug} className="flex flex-col gap-4">
-          <GuideBlock title={grp.name} items={grp.items} />
-          {grp.slug === ASSESSMENT_SLUG && (
-            <p className="rounded-lg border border-border bg-surface p-4 text-xs text-ink-subtle">
-              Assessment prep here covers what each test evaluates and how to
-              practise for it. It does not provide answers — submitting work that
-              isn&apos;t your own breaks platform rules and usually ends in a
-              permanent ban.
-            </p>
-          )}
-        </div>
-      ))}
-
-      <GuideBlock title="More guides" items={otherGuides} />
+      <PlatformGuideSections guides={guides} heading={p.preparationHeading} platformId={p.id} />
 
       <section className="flex flex-col gap-4">
         <h2 className="text-xl font-semibold text-ink">Getting paid</h2>

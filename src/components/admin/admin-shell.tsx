@@ -46,8 +46,13 @@ type NavItem = {
 
 const NAV: NavItem[] = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, permission: "dashboard.view", exact: true },
+  { href: "/admin/homepage", label: "Homepage Manager", icon: LayoutDashboard, permission: "settings.manage" },
   { href: "/admin/guides", label: "Guides", icon: BookOpen, permission: "content.view" },
+  { href: "/admin/guide-types", label: "Guide types", icon: BookOpen, permission: "taxonomy.manage" },
   { href: "/admin/platforms", label: "Platforms", icon: Building2, permission: "content.view" },
+  { href: "/admin/remote-work", label: "Remote Work", icon: Compass, permission: "content.view" },
+  { href: "/admin/proxies", label: "Proxies", icon: Compass, permission: "content.view" },
+  { href: "/admin/marketplace", label: "Marketplace", icon: Compass, permission: "content.view" },
   { href: "/admin/resources", label: "Resources", icon: Library, permission: "resources.view" },
   { href: "/admin/sections", label: "Sections & tags", icon: FolderTree, permission: "taxonomy.manage" },
   { href: "/admin/classes", label: "Classes", icon: GraduationCap, permission: "classes.view" },
@@ -139,7 +144,7 @@ export function AdminShell({
   return (
     <div className="min-h-screen bg-background lg:grid lg:grid-cols-[16rem_1fr]">
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-screen border-r border-border bg-surface lg:block">
+      <aside className="sticky top-0 hidden h-screen overflow-y-auto border-r border-border bg-surface lg:block">
         {sidebarInner}
       </aside>
 

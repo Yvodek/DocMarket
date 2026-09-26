@@ -16,9 +16,10 @@ export default async function AdminSectionsPage() {
   const [sections, categories, tags] = await Promise.all([
     prisma.section.findMany({
       orderBy: { displayOrder: "asc" },
-      include: { _count: { select: { guides: true, platforms: true, categories: true } } },
+      include: { parent: { select: { name: true } }, _count: { select: { guides: true, platforms: true, categories: true } } },
     }),
     prisma.guideCategory.findMany({
+      where: { isDirectory: false },
       orderBy: [{ section: { displayOrder: "asc" } }, { displayOrder: "asc" }],
       include: { _count: { select: { guides: true } } },
     }),
@@ -34,7 +35,8 @@ export default async function AdminSectionsPage() {
     <>
       <PageHeader
         title="Sections & tags"
-        description="The 10 top-level sections, their guide categories and tags."
+        description="Add, rename, reorder or hide categories. Manage their subcategories and guide tags here."
+        actions={<Link href="/admin/sections/new" className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-black">Add category</Link>}
       />
       <PageBody className="flex flex-col gap-6">
         <Card className="flex flex-col gap-1 p-0">
@@ -50,7 +52,7 @@ export default async function AdminSectionsPage() {
                 >
                   <div>
                     <p className="text-sm font-medium text-ink">
-                      {s.name}
+                      {s.parent && <span className="text-ink-subtle">{s.parent.name} / </span>}{s.name}
                       {!s.isActive && <span className="ml-2 text-xs text-ink-subtle">(hidden)</span>}
                       {!s.showInMegaMenu && <span className="ml-2 text-xs text-ink-subtle">· not in menu</span>}
                     </p>

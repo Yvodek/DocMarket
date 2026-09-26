@@ -9,10 +9,12 @@ import { createGuide } from "../actions";
 
 export const metadata: Metadata = { title: "New guide" };
 
-export default async function NewGuidePage() {
+export default async function NewGuidePage({searchParams}:{searchParams:Promise<{platformId?:string}>}) {
   await requireAdmin("content.create");
-  const { sections, categories, platforms, guides } = await getGuideFormData();
+  const { sections, categories, platforms, guides, guideTypes } = await getGuideFormData();
 
+  const {platformId}=await searchParams;
+  const linked=platforms.find(p=>p.id===platformId);
   return (
     <>
       <PageHeader
@@ -30,6 +32,7 @@ export default async function NewGuidePage() {
       <PageBody className="mx-auto max-w-3xl">
         <GuideForm
           mode="create"
+          defaultPlatformId={linked?.id} defaultSectionId={linked?.sectionId||undefined} guideTypes={guideTypes}
           action={createGuide}
           sections={sections}
           categories={categories}

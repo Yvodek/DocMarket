@@ -1,6 +1,7 @@
+import { ContactHelpTrigger } from "./contact-buttons";
 import Link from "next/link";
 import { Compass } from "lucide-react";
-import { brand } from "@/lib/config/brand";
+import { getSiteSettings } from "@/lib/site-settings";
 import { getMegaMenuSections } from "@/lib/sections";
 import { SectionIcon } from "@/lib/section-icons";
 import { Container } from "@/components/ui/container";
@@ -8,7 +9,7 @@ import { SearchBar } from "@/components/layout/search-bar";
 import { MobileNav } from "@/components/layout/mobile-nav";
 
 export async function SiteHeader() {
-  const sections = await getMegaMenuSections();
+  const [sections, settings] = await Promise.all([getMegaMenuSections(), getSiteSettings()]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur">
@@ -20,7 +21,7 @@ export async function SiteHeader() {
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-black">
             <Compass className="h-5 w-5" />
           </span>
-          {brand.logoText}
+          {settings.siteName}
         </Link>
 
         {/* Desktop: mega-menu trigger + quick links */}
@@ -61,6 +62,7 @@ export async function SiteHeader() {
           <Link href="/guides" className="rounded-md px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink">Guides</Link>
           <Link href="/classes" className="rounded-md px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink">Classes</Link>
           <Link href="/resources" className="rounded-md px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink">Resources</Link>
+          <ContactHelpTrigger />
         </nav>
 
         <div className="hidden max-w-xs flex-1 md:flex lg:max-w-sm">

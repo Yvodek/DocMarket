@@ -1,0 +1,4 @@
+"use client";
+import {useState} from "react";
+import {videoEmbed} from "@/lib/platform-guide-config";
+export function GuideVideo({url,title}:{url:string;title:string}){const [playing,setPlaying]=useState(false);const src=videoEmbed(url);if(!src)return null;return <section className="space-y-3"><h2 className="text-xl font-semibold">Video walkthrough</h2>{playing?<iframe title={title+" video"} src={src} className="aspect-video w-full rounded-xl border border-border" allow="fullscreen; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen/>:<div className="rounded-xl border border-border bg-surface p-6"><button type="button" onClick={()=>setPlaying(true)} className="rounded-full bg-primary px-5 py-3 text-sm font-semibold text-black">Load video</button><p className="mt-3 text-xs text-ink-muted">Loads the video from {src.includes("vimeo")?"Vimeo":"YouTube"}. The provider receives your connection information.</p></div>}</section>;}

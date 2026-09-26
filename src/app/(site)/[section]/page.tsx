@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getSectionPageData } from "@/lib/content";
@@ -45,10 +46,11 @@ export default async function SectionPage({
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
+          ...(s.parent ? [{name:s.parent.name,path:`/${s.parent.slug}`}] : []),
           { name: s.name, path: `/${s.slug}` },
         ])}
       />
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: s.name }]} />
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, ...(s.parent ? [{label:s.parent.name,href:`/${s.parent.slug}`}] : []), { label: s.name }]} />
 
       <div className="flex flex-col gap-4">
         <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft text-primary">
@@ -61,6 +63,8 @@ export default async function SectionPage({
           <p className="max-w-2xl text-ink-muted">{s.description ?? s.tagline}</p>
         )}
       </div>
+
+      {s.children.length > 0 && <section className="space-y-5" aria-label="Subcategories"><h2 className="text-2xl font-semibold">Choose your next step</h2><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{s.children.map(child => <Link key={child.id} href={`/${child.slug}`} className="rounded-xl border border-border bg-surface p-6 transition-colors hover:border-primary/50"><span className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-primary-soft text-primary"><SectionIcon slug={child.slug} className="h-5 w-5" /></span><h3 className="text-lg font-semibold">{child.name}</h3><p className="mt-2 text-sm text-ink-muted">{child.tagline || child.description}</p><span className="mt-4 block text-sm text-primary">Explore resources</span></Link>)}</div></section>}
 
       <SectionBlocks
         sectionSlug={s.slug}

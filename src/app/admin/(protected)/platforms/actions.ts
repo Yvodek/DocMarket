@@ -15,8 +15,11 @@ import {
 import { slugify, uniqueSlug } from "@/lib/admin/slug";
 import { platformSchema } from "@/lib/admin/content-schema";
 import { revalidatePlatform } from "@/lib/admin/revalidate";
+import { PLATFORM_DIRECTORY_FIELDS } from "@/lib/remote-work-config";
+import { platformData } from "@/lib/admin/platform-data";
 
 const FIELDS = [
+  ...PLATFORM_DIRECTORY_FIELDS,
   "name",
   "slug",
   "sectionId",
@@ -52,8 +55,13 @@ export async function createPlatform(
   try {
     const d = parsed.data;
     const slug = await uniqueSlug("platform", d.slug || d.name);
+    if (["categories", "niches", "advertising", "research", "types", "use-cases", "topics", "compare", "providers"].includes(slug)) throw new UserFacingError("That URL name is reserved. Choose a more specific platform slug.");
+    const values = await platformData(d, formData);
     const p = await prisma.platform.create({
       data: {
+        ...values,
+        categories: { connect: values.categories.set },
+        relatedGuides: { connect: values.relatedGuides.set },
         slug,
         name: d.name,
         sectionId: d.sectionId,
@@ -112,9 +120,11 @@ export async function updatePlatform(
       slug = await uniqueSlug("platform", desired, id);
     }
 
+    if (["categories", "niches", "advertising", "research", "types", "use-cases", "topics", "compare", "providers"].includes(slug)) throw new UserFacingError("That URL name is reserved. Choose a more specific platform slug.");
     const updated = await prisma.platform.update({
       where: { id },
       data: {
+        ...await platformData(d, formData),
         slug,
         name: d.name,
         sectionId: d.sectionId,
@@ -156,8 +166,8 @@ async function transition(
   action: string,
   msg: string
 ): Promise<ActionResult> {
-  const admin = await assertAdmin(perm);
   try {
+    const admin = await assertAdmin(perm);
     const p = await prisma.platform.update({
       where: { id },
       data: {
@@ -201,12 +211,12 @@ export async function deletePlatform(id: string): Promise<ActionResult> {
   try {
     const p = await prisma.platform.findUnique({
       where: { id },
-      include: { _count: { select: { guides: true } } },
+      include: { section: true, _count: { select: { guides: true, relatedGuides: true } } },
     });
     if (!p) throw new UserFacingError("Platform not found.");
-    if (p._count.guides > 0) {
+    if (p._count.guides + p._count.relatedGuides > 0) {
       throw new UserFacingError(
-        `${p._count.guides} guide(s) link to this platform. Reassign them first.`
+        `${p._count.guides + p._count.relatedGuides} guide association(s) link to this platform. Reassign them first.`
       );
     }
     await prisma.platform.delete({ where: { id } });
@@ -217,9 +227,30 @@ export async function deletePlatform(id: string): Promise<ActionResult> {
       entityId: id,
       metadata: { name: p.name },
     });
-    revalidatePlatform("", p.slug);
+    revalidatePlatform(p.section.slug, p.slug);
     return actionOk("Platform deleted.");
   } catch (err) {
     return actionError(toUserMessage(err));
   }
+}
+
+export async function duplicatePlatform(id: string): Promise<ActionResult> {
+  const admin = await assertAdmin("content.create");
+  try {
+    const source = await prisma.platform.findUniqueOrThrow({ where: { id }, include: { categories: true, relatedGuides: true } });
+    const { id: oldId, createdAt, updatedAt, categories, relatedGuides, faq, marketplaceDetails, proxyDetails, ...copy } = source;
+    void oldId; void createdAt; void updatedAt;
+    const row = await prisma.platform.create({ data: {
+      ...copy, name: `${copy.name} (copy)`.slice(0, 120), slug: await uniqueSlug("platform", `${copy.slug}-copy`),
+      status: "DRAFT", publishedAt: null, featured: false, viewCount: 0,
+      faq: faq === null ? undefined : faq,
+      marketplaceDetails: marketplaceDetails === null ? undefined : marketplaceDetails,
+      proxyDetails: proxyDetails === null ? undefined : proxyDetails,
+      categories: { connect: categories.map((c) => ({ id: c.id })) },
+      relatedGuides: { connect: relatedGuides.map((g) => ({ id: g.id })) },
+    } });
+    await logActivity({ adminId: admin.id, action: "platform.duplicate", entityType: "Platform", entityId: row.id });
+    revalidatePlatform("remote-work");
+    return actionOk(`Draft copy created: ${row.name}`);
+  } catch (error) { return actionError(toUserMessage(error)); }
 }

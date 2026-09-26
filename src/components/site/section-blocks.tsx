@@ -39,18 +39,27 @@ function GuideGrid({
   blurb,
   guides,
   sectionName,
+  showEmpty = false,
+  id,
 }: {
   eyebrow: string;
   title: string;
   blurb?: string | null;
   guides: GuideLite[];
   sectionName: string;
+  showEmpty?: boolean;
+  id?: string;
 }) {
-  if (guides.length === 0) return null;
+  if (guides.length === 0 && !showEmpty) return null;
   return (
-    <section className="flex flex-col gap-5">
+    <section id={id} className="flex scroll-mt-24 flex-col gap-5">
       <SectionHeading eyebrow={eyebrow} title={title} />
       {blurb && <p className="-mt-2 max-w-2xl text-sm text-ink-muted">{blurb}</p>}
+      {guides.length === 0 && (
+        <p className="rounded-xl border border-dashed border-border bg-surface p-5 text-sm text-ink-subtle">
+          Guides coming soon. Published resources for this topic will appear here.
+        </p>
+      )}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {guides.map((g) => (
           <GuideCard key={g.slug} guide={{ ...g, section: { name: sectionName } }} />
@@ -100,6 +109,8 @@ export function SectionBlocks({
       {categories.map((c) => (
         <GuideGrid
           key={c.slug}
+          id={c.slug}
+          showEmpty
           eyebrow="Guides"
           title={c.name}
           blurb={c.description}

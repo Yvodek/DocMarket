@@ -1,3 +1,6 @@
+import {PlatformGuideManager} from "@/components/admin/platform-guide-manager";
+import {getPlatformGuides} from "@/lib/platform-guides";
+import {roleCan,normalizeRole} from "@/lib/auth/roles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,6 +11,9 @@ import { prisma } from "@/lib/prisma";
 import { PageHeader, PageBody } from "@/components/admin/page-header";
 import { PlatformForm, type PlatformInitial } from "@/components/admin/platform-form";
 import { ContentStatusActions } from "@/components/admin/content-status-actions";
+import { getPlatformDirectoryOptions } from "@/lib/admin/content";
+import { readDetails } from "@/lib/marketplace-config";
+import { PLATFORM_DIRECTORY_FIELDS } from "@/lib/remote-work-config";
 import {
   updatePlatform,
   submitPlatformForReview,
@@ -25,13 +31,25 @@ export default async function EditPlatformPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  await requireAdmin("content.view");
+  const admin=await requireAdmin("content.view");
+  const role=normalizeRole(admin.role);
   const { id } = await params;
   const [platform, sections] = await Promise.all([
     getPlatformForEdit(id),
     getSectionOptions(),
   ]);
   if (!platform) notFound();
+  const directory = await getPlatformDirectoryOptions();
+  const platformGuides=await getPlatformGuides(id,true);
+  const directoryValues: Record<string, string> = {};
+  for (const key of PLATFORM_DIRECTORY_FIELDS) {
+    const value = platform[key as keyof typeof platform];
+    directoryValues[key] = key === "faq" ? JSON.stringify(value || []) : value instanceof Date ? value.toISOString().slice(0, 10) : Array.isArray(value) ? value.join(", ") : String(value ?? "");
+  }
+
+  for (const [key, value] of Object.entries(readDetails(platform.marketplaceDetails))) directoryValues[`seller.${key}`] = value;
+
+  for (const [key, value] of Object.entries(readDetails(platform.proxyDetails))) directoryValues[`proxy.${key}`] = value;
 
   const section = await prisma.section.findUnique({
     where: { id: platform.sectionId },
@@ -84,11 +102,16 @@ export default async function EditPlatformPage({
             remove: deletePlatform.bind(null, platform.id),
           }}
         />
+        <PlatformGuideManager key={platform.preparationHeading+platformGuides.map(g=>g.id+g.updatedAt.toISOString()).join()} platformId={id} heading={platform.preparationHeading} guides={platformGuides.map(g=>({id:g.id,title:g.title,status:g.status,featured:g.featured,type:g.guideType?.name||"General guide",displayOrder:g.displayOrder}))} canEdit={roleCan(role,"content.edit")} canCreate={roleCan(role,"content.create")} canPublish={roleCan(role,"content.publish")} canDelete={roleCan(role,"content.delete")} />
         <PlatformForm
           mode="edit"
           action={updatePlatform.bind(null, platform.id)}
           initial={initial}
           sections={sections}
+          {...directory}
+          directoryValues={directoryValues}
+          categoryIds={platform.categories.map((c) => c.id)}
+          guideIds={platform.relatedGuides.map((g) => g.id)}
         />
       </PageBody>
     </>

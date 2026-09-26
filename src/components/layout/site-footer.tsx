@@ -22,9 +22,9 @@ export async function SiteFooter() {
             <span className="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-black">
               <Compass className="h-5 w-5" />
             </span>
-            <span className="text-lg">{brand.logoText}</span>
+            <span className="text-lg">{settings.siteName}</span>
           </Link>
-          <p className="max-w-sm text-sm text-ink-muted">{brand.description}</p>
+          <p className="max-w-sm text-sm text-ink-muted">{settings.tagline || brand.description}</p>
           {contactEmail && (
             <a
               href={`mailto:${contactEmail}`}
@@ -33,16 +33,13 @@ export async function SiteFooter() {
               <Mail className="h-4 w-4" /> {contactEmail}
             </a>
           )}
-          <ContactButtons
-            telegramUrl={settings.telegramUrl}
-            whatsappUrl={settings.whatsappUrl}
-          />
+          {settings.contact.showFooter && <ContactButtons settings={settings.contact} />}
         </div>
 
         <div>
           <h3 className="text-sm font-semibold text-ink">Sections</h3>
           <ul className="mt-4 flex flex-col gap-2.5">
-            {sections.slice(0, 7).map((s) => (
+            {sections.map((s) => (
               <li key={s.slug}>
                 <Link href={s.path} className="text-sm text-ink-muted hover:text-ink">
                   {s.name}
@@ -66,7 +63,7 @@ export async function SiteFooter() {
 
       <div className="border-t border-border py-6">
         <Container className="flex flex-col items-center justify-between gap-2 text-xs text-ink-subtle sm:flex-row">
-          <p>© {year} {brand.company.legalName}. All rights reserved.</p>
+          <p>© {year} {settings.siteName}. All rights reserved.</p>
           <p>Educational guidance only — always verify with official sources.</p>
         </Container>
       </div>

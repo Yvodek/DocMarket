@@ -7,6 +7,7 @@ import {
   Card,
   Field,
   Input,
+  Select,
   Textarea,
   SubmitButton,
 } from "@/components/admin/ui";
@@ -14,6 +15,7 @@ import { useToast } from "@/components/admin/toast";
 import type { ActionResult } from "@/lib/admin/form";
 
 export type SectionInitial = {
+  parentId?: string;
   name: string;
   slug: string;
   tagline: string;
@@ -30,12 +32,16 @@ export type SectionInitial = {
 export function SectionForm({
   action,
   initial,
+  isNew = false,
+  parents = [],
 }: {
   action: (
     prev: ActionResult | undefined,
     formData: FormData
   ) => Promise<ActionResult>;
   initial: SectionInitial;
+  isNew?: boolean;
+  parents?: { id: string; name: string }[];
 }) {
   const router = useRouter();
   const toast = useToast();
@@ -61,10 +67,11 @@ export function SectionForm({
           <Field label="Name" htmlFor="name" required error={fe?.name}>
             <Input id="name" name="name" defaultValue={initial.name} required maxLength={80} />
           </Field>
-          <Field label="Slug" hint="Fixed — set at seed time.">
-            <Input value={initial.slug} disabled />
+          <Field label="URL name" htmlFor="slug" error={fe?.slug} hint={isNew ? "Optional. Generated from the name if left blank." : "The URL stays stable when you rename this category, preserving existing links."}>
+            <Input id="slug" name="slug" defaultValue={initial.slug} readOnly={!isNew} maxLength={80} />
           </Field>
         </div>
+        <Field label="Parent category" htmlFor="parentId" error={fe?.parentId} hint="Choose a main category to nest this page beneath it. Its existing URL stays unchanged."><Select id="parentId" name="parentId" defaultValue={initial.parentId || ""}><option value="">None - main category</option>{parents.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}</Select></Field>
         <Field label="Tagline" htmlFor="tagline" error={fe?.tagline}>
           <Input id="tagline" name="tagline" defaultValue={initial.tagline} maxLength={200} />
         </Field>
@@ -114,7 +121,7 @@ export function SectionForm({
       </Card>
 
       <div className="flex justify-end">
-        <SubmitButton pendingText="Saving…">Save section</SubmitButton>
+        <SubmitButton pendingText="Saving…">{isNew ? "Create category" : "Save category"}</SubmitButton>
       </div>
     </form>
   );

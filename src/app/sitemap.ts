@@ -1,11 +1,16 @@
+import { PROXY_PUBLIC } from "@/lib/proxies";
+import { proxyTopicPath } from "@/lib/proxy-config";
+import { MARKETPLACE_PUBLIC } from "@/lib/marketplace";
+import { marketplaceCategoryPath } from "@/lib/marketplace-config";
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { SITE_URL } from "@/lib/config/site";
+import { REMOTE_PUBLIC } from "@/lib/remote-work";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [sections, guides, platforms, classes] = await Promise.all([
+  const [sections, guides, platforms, classes, remoteCategories, sharedRemotePlatforms, marketplaceCategories, marketplacePlatforms, proxyTopics, proxyProviders] = await Promise.all([
     prisma.section.findMany({
       where: { isActive: true },
       select: { slug: true, updatedAt: true },
@@ -15,13 +20,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       select: { slug: true, updatedAt: true, contentUpdatedAt: true },
     }),
     prisma.platform.findMany({
-      where: { status: "PUBLISHED" },
+      where: { OR: [{ status: "PUBLISHED", section: { slug: { notIn: ["remote-work", "marketplace", "proxies"] }, isActive: true } }, { AND: [REMOTE_PUBLIC, { section: { slug: "remote-work" } }] }] },
       select: { slug: true, updatedAt: true, section: { select: { slug: true } } },
     }),
     prisma.class.findMany({
       where: { status: "PUBLISHED" },
       select: { slug: true, updatedAt: true },
     }),
+    prisma.guideCategory.findMany({ where: { isDirectory: true, isActive: true, section: { slug: "remote-work", isActive: true } }, select: { slug: true, updatedAt: true } }),
+    prisma.platform.findMany({ where: { AND: [REMOTE_PUBLIC, { section: { slug: { not: "remote-work" } } }] }, select: { slug: true, updatedAt: true } }),
+    prisma.guideCategory.findMany({ where: { isDirectory: true, isActive: true, section: { slug: "marketplace", isActive: true } }, select: { slug: true, directoryType: true, updatedAt: true } }),
+    prisma.platform.findMany({ where: MARKETPLACE_PUBLIC, select: { slug: true, updatedAt: true } }),
+    prisma.guideCategory.findMany({where:{isDirectory:true,isActive:true,section:{slug:"proxies",isActive:true}},select:{slug:true,directoryType:true,updatedAt:true}}),
+    prisma.platform.findMany({where:PROXY_PUBLIC,select:{slug:true,updatedAt:true}}),
   ]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -33,6 +44,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticRoutes,
+    ...proxyTopics.map(c=>({url:`${SITE_URL}${proxyTopicPath(c)}`,lastModified:c.updatedAt})),
+    ...proxyProviders.map(p=>({url:`${SITE_URL}/proxies/${p.slug}`,lastModified:p.updatedAt})),
+    ...marketplaceCategories.map((c) => ({ url: `${SITE_URL}${marketplaceCategoryPath(c)}`, lastModified: c.updatedAt, changeFrequency: "weekly" as const, priority: 0.6 })),
+    ...marketplacePlatforms.map((p) => ({ url: `${SITE_URL}/marketplace/${p.slug}`, lastModified: p.updatedAt, changeFrequency: "monthly" as const, priority: 0.6 })),
+    ...sharedRemotePlatforms.map((p) => ({ url: `${SITE_URL}/remote-work/${p.slug}`, lastModified: p.updatedAt, changeFrequency: "monthly" as const, priority: 0.6 })),
+    ...remoteCategories.map((c) => ({ url: `${SITE_URL}/remote-work/categories/${c.slug}`, lastModified: c.updatedAt, changeFrequency: "weekly" as const, priority: 0.6 })),
     ...sections.map((s) => ({
       url: `${SITE_URL}/${s.slug}`,
       lastModified: s.updatedAt,

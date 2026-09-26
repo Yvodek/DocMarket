@@ -14,8 +14,19 @@
     "db:studio": "prisma studio",
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
+    "db:seed:remote": "tsx scripts/seed-remote-work.ts",
+    "test:remote:unit": "node --import tsx --test scripts/remote-work.test.ts",
+    "test:remote:e2e": "playwright test tests/remote-work.spec.ts",
     "admin:create": "tsx scripts/create-admin.ts",
-    "demo:files": "tsx scripts/seed-demo-files.ts"
+    "demo:files": "tsx scripts/seed-demo-files.ts",
+    "db:seed:marketplace": "tsx scripts/seed-marketplace.ts",
+    "test:marketplace:e2e": "playwright test tests/marketplace.spec.ts",
+    "test:marketplace:unit": "node --import tsx --test scripts/marketplace.test.ts",
+    "db:seed:proxies": "tsx scripts/seed-proxies.ts",
+    "test:proxies:e2e": "playwright test tests/proxies.spec.ts",
+    "db:seed:study": "tsx scripts/seed-study-usa.ts",
+    "test:study:e2e": "playwright test tests/study-usa.spec.ts",
+    "test:search:e2e": "playwright test tests/search.spec.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.9.1",
@@ -35,6 +46,7 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@playwright/test": "^1.63.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

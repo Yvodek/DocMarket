@@ -1,4 +1,8 @@
+import { seedStudyUSA } from "./study-usa-seed.js";
+import { seedMarketplace } from "./marketplace-seed.js";
 import "dotenv/config";
+import { FAFSA_ADDITIONAL_CATEGORIES } from "./fafsa-categories.js";
+import { seedRemoteWork } from "./remote-work-seed.js";
 import { randomBytes, scrypt } from "node:crypto";
 import pg from "pg";
 import { PrismaPg } from "@prisma/adapter-pg";
@@ -45,6 +49,7 @@ const GUIDE_CATEGORIES: {
   { slug: "fafsa-choosing-a-school", name: "Choosing a school", section: "fafsa", description: "How admission and aid eligibility work, using public College Scorecard and IPEDS data." },
   { slug: "fafsa-deadlines", name: "Deadlines & timeline", section: "fafsa", description: "Federal, state and school deadlines, and what happens after you submit." },
   { slug: "fafsa-refunds", name: "Aid refunds", section: "fafsa", description: "How disbursement works, setting up direct deposit, and typical timelines." },
+  ...FAFSA_ADDITIONAL_CATEGORIES.map((category) => ({ ...category, section: "fafsa" })),
   { slug: "marketplace-getting-started", name: "Getting started", section: "marketplace", description: "Open a compliant seller account and get your first listings live." },
   { slug: "marketplace-product-research", name: "Product research", section: "marketplace", description: "Reading category demand, pricing, seasonality and competition — the legitimate way." },
   { slug: "marketplace-fulfilment", name: "Listings & fulfilment", section: "marketplace", description: "Listing quality, shipping options, returns and keeping account health green." },
@@ -442,9 +447,10 @@ async function main() {
   console.log("Seeding sections…");
   const sectionIds: Record<string, string> = {};
   for (const [i, s] of SECTIONS.entries()) {
+    const preserveStudyChild = s.slug === "fafsa" && (await prisma.section.findUnique({where:{slug:s.slug},select:{parentId:true}}))?.parentId;
     const row = await prisma.section.upsert({
       where: { slug: s.slug },
-      update: {
+      update: preserveStudyChild ? {} : {
         name: s.name,
         tagline: s.tagline,
         iconKey: s.iconKey,
@@ -468,13 +474,8 @@ async function main() {
   for (const [i, c] of GUIDE_CATEGORIES.entries()) {
     const row = await prisma.guideCategory.upsert({
       where: { slug: c.slug },
-      update: {
-        name: c.name,
-        description: c.description,
-        sectionId: sectionIds[c.section],
-        displayOrder: i + 1,
-        isActive: true,
-      },
+      // Preserve taxonomy edits made in the admin when seeds run again.
+      update: {},
       create: {
         slug: c.slug,
         name: c.name,
@@ -639,8 +640,9 @@ async function main() {
     },
   });
 
-  const adminEmail = process.env.ADMIN_BOOTSTRAP_EMAIL || "admin@docmarket.local";
-  const adminPw = process.env.ADMIN_BOOTSTRAP_PASSWORD || "ChangeMe!2026";
+  const adminEmail = process.env.ADMIN_BOOTSTRAP_EMAIL?.trim();
+  const adminPw = process.env.ADMIN_BOOTSTRAP_PASSWORD;
+  if (adminEmail && adminPw) {
   await prisma.admin.upsert({
     where: { email: adminEmail },
     update: {},
@@ -652,7 +654,13 @@ async function main() {
       isActive: true,
     },
   });
-  console.log(`Admin: ${adminEmail} / ${adminPw}`);
+  console.log("Admin bootstrap complete.");
+  } else {
+    console.log("Admin bootstrap skipped: set ADMIN_BOOTSTRAP_EMAIL and ADMIN_BOOTSTRAP_PASSWORD to create an administrator.");
+  }
+  await seedRemoteWork(prisma);
+  await seedMarketplace(prisma);
+  await seedStudyUSA(prisma);
   console.log("Seed complete.");
 }
 

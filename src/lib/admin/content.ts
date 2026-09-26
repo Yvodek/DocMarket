@@ -68,7 +68,7 @@ export async function listGuidesForAdmin(f: AdminGuideFilters) {
 export function getGuideForEdit(id: string) {
   return prisma.guide.findUnique({
     where: { id },
-    include: { tags: true, relatedTo: { select: { id: true, title: true } } },
+    include: { tags: true, platforms: { select: { id: true } }, categories: { select: { id: true } }, relatedTo: { select: { id: true, title: true } } },
   });
 }
 
@@ -77,19 +77,18 @@ export function getGuideForEdit(id: string) {
  * pickers plus a shortlist of guides to link as "related".
  */
 export async function getGuideFormData(excludeId?: string) {
-  const [sections, categories, platforms, guides] = await Promise.all([
+  const [sections, categories, platforms, guides, guideTypes] = await Promise.all([
     prisma.section.findMany({
       orderBy: { displayOrder: "asc" },
       select: { id: true, name: true },
     }),
     prisma.guideCategory.findMany({
-      where: { isActive: true },
       orderBy: { name: "asc" },
       select: { id: true, name: true, sectionId: true },
     }),
     prisma.platform.findMany({
       orderBy: { name: "asc" },
-      select: { id: true, name: true, sectionId: true },
+      select: { id: true, name: true, sectionId: true, categories: { select: { sectionId: true } } },
     }),
     prisma.guide.findMany({
       where: excludeId ? { id: { not: excludeId } } : undefined,
@@ -97,14 +96,15 @@ export async function getGuideFormData(excludeId?: string) {
       select: { id: true, title: true },
       take: 500,
     }),
+    prisma.guideType.findMany({orderBy:[{displayOrder:"asc"},{name:"asc"}]}),
   ]);
-  return { sections, categories, platforms, guides };
+  return { sections, categories, platforms, guides, guideTypes };
 }
 
 export function getSectionOptions() {
   return prisma.section.findMany({
     orderBy: { displayOrder: "asc" },
-    select: { id: true, name: true },
+    select: { id: true, name: true, slug: true },
   });
 }
 
@@ -118,20 +118,27 @@ export function getInstructorOptions() {
 
 // ---- Platforms ----
 
-export async function listPlatformsForAdmin(status?: string) {
+export async function listPlatformsForAdmin(status?: string, section?: string, q?: string, page = 1) {
   const where: Prisma.PlatformWhereInput =
     status && status !== "ALL"
       ? { status: status as Prisma.PlatformWhereInput["status"] }
       : {};
+  if (section) where.OR = [{ section: { slug: section } }, { categories: { some: { section: { slug: section } } } }];
+  if (q) where.name = { contains: q.slice(0, 150), mode: "insensitive" };
+  const total = await prisma.platform.count({ where });
+  const totalPages = Math.max(1, Math.ceil(total / 30));
+  page = Math.min(totalPages, Math.max(1, Math.floor(page) || 1));
   const rows = await prisma.platform.findMany({
     where,
+    skip: (page - 1) * 30,
+    take: 30,
     orderBy: [{ section: { displayOrder: "asc" } }, { displayOrder: "asc" }],
     include: {
       section: { select: { name: true, slug: true } },
-      _count: { select: { guides: true } },
+      _count: { select: { guides: true, relatedGuides: true } },
     },
   });
-  return rows.map((p) => ({
+  return { total, page, totalPages, platforms: rows.map((p) => ({
     id: p.id,
     name: p.name,
     slug: p.slug,
@@ -140,13 +147,22 @@ export async function listPlatformsForAdmin(status?: string) {
     kind: p.kind,
     status: p.status,
     featured: p.featured,
-    guideCount: p._count.guides,
+    guideCount: p._count.guides + p._count.relatedGuides,
     viewCount: p.viewCount,
-  }));
+  })) };
 }
 
 export function getPlatformForEdit(id: string) {
-  return prisma.platform.findUnique({ where: { id } });
+  return prisma.platform.findUnique({ where: { id }, include: { categories: true, relatedGuides: { select: { id: true } } } });
+}
+
+export async function getPlatformDirectoryOptions() {
+  const [categories, guides, section] = await Promise.all([
+    prisma.guideCategory.findMany({ where: { isDirectory: true, directoryType: { in: ["PLATFORM", "PROXY_TYPE"] } }, orderBy: { displayOrder: "asc" }, select: { id: true, name: true, sectionId: true } }),
+    prisma.guide.findMany({ orderBy: { title: "asc" }, take: 1000, select: { id: true, title: true, sectionId: true } }),
+    prisma.section.findUnique({ where: { slug: "remote-work" }, select: { id: true } }),
+  ]);
+  return { categories, guides: guides.map((g) => ({ id: g.id, name: g.title, sectionId: g.sectionId })), defaultSectionId: section?.id };
 }
 
 // ---- Resources ----

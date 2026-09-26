@@ -1,0 +1,4 @@
+import {ProxyTopicPage} from "@/components/site/proxy-hub";
+import {getProxyCategory} from "@/lib/proxies";
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const c=await getProxyCategory(slug,"PROXY_TOPIC");return {title:c?.seoTitle||c?.name,description:c?.seoDescription||c?.shortDescription,alternates:{canonical:c?.canonicalUrl||"/proxies/topics/"+slug},openGraph:{title:c?.ogTitle||c?.name,images:c?.socialImageUrl?[c.socialImageUrl]:[]}}}
+export default async function Page({params}:{params:Promise<{slug:string}>}){return <ProxyTopicPage slug={(await params).slug} type="PROXY_TOPIC"/>}

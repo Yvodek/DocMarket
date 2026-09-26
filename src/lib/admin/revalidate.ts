@@ -5,31 +5,31 @@ import { revalidatePath } from "next/cache";
 // for any future caching - but they keep "publish -> live" explicit.
 
 export function revalidateGuide(slug?: string | null, sectionSlug?: string | null) {
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath("/guides");
   if (slug) revalidatePath(`/guides/${slug}`);
   if (sectionSlug) revalidatePath(`/${sectionSlug}`);
 }
 
 export function revalidatePlatform(sectionSlug: string, slug?: string | null) {
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath(`/${sectionSlug}`);
   if (slug) revalidatePath(`/${sectionSlug}/${slug}`);
 }
 
 export function revalidateSection(slug?: string | null) {
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   if (slug) revalidatePath(`/${slug}`);
 }
 
 export function revalidateClasses(slug?: string | null) {
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath("/classes");
   if (slug) revalidatePath(`/classes/${slug}`);
 }
 
 export function revalidateResources() {
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   revalidatePath("/resources");
   revalidatePath("/withdrawals");
   revalidatePath("/escrow");
@@ -37,5 +37,5 @@ export function revalidateResources() {
 }
 
 export function revalidateHome() {
-  revalidatePath("/");
+  revalidatePath("/", "layout");
 }

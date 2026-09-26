@@ -14,6 +14,7 @@ import {
 
 const MAP: Record<string, LucideIcon> = {
   fafsa: GraduationCap,
+  "study-in-usa": GraduationCap,
   marketplace: Store,
   "remote-work": Laptop2,
   verification: ShieldCheck,

@@ -1,6 +1,7 @@
+import {prisma} from "@/lib/prisma";
 import type { Metadata } from "next";
 import { getPublishedGuides } from "@/lib/content";
-import { getMegaMenuSections } from "@/lib/sections";
+import { getGuideSections } from "@/lib/sections";
 import { brand } from "@/lib/config/brand";
 import { Container } from "@/components/ui/container";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
@@ -24,7 +25,7 @@ export default async function GuidesPage({
 }) {
   const sp = await searchParams;
   const filters = {
-    q: one(sp.q),
+    q: one(sp.q), platform:one(sp.platform), guideType:one(sp.guideType),
     section: one(sp.section),
     difficulty: one(sp.difficulty),
     paid: one(sp.paid),
@@ -34,9 +35,10 @@ export default async function GuidesPage({
 
   const [{ guides, total, page, totalPages }, sections] = await Promise.all([
     getPublishedGuides(filters),
-    getMegaMenuSections(),
+    getGuideSections(),
   ]);
 
+  const [platforms,guideTypes]=await Promise.all([prisma.platform.findMany({where:{status:"PUBLISHED",section:{isActive:true}},select:{id:true,name:true},orderBy:{name:"asc"}}),prisma.guideType.findMany({orderBy:[{displayOrder:"asc"},{name:"asc"}]})]);
   return (
     <Container className="flex flex-col gap-8 py-12">
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Guides" }]} />
@@ -45,10 +47,10 @@ export default async function GuidesPage({
         <p className="mt-1 text-ink-muted">{total} published guides</p>
       </div>
 
-      <GuideFilters
+      <GuideFilters key={JSON.stringify(filters)} platforms={platforms} guideTypes={guideTypes}
         sections={sections.map((s) => ({ slug: s.slug, name: s.name }))}
         defaults={{
-          q: filters.q ?? "",
+          q: filters.q ?? "", platform:filters.platform||"",guideType:filters.guideType||"",
           section: filters.section ?? "",
           difficulty: filters.difficulty ?? "",
           paid: filters.paid ?? "",
@@ -71,7 +73,7 @@ export default async function GuidesPage({
       <Pagination
         basePath="/guides"
         searchParams={{
-          q: filters.q,
+          q: filters.q, platform:filters.platform,guideType:filters.guideType,
           section: filters.section,
           difficulty: filters.difficulty,
           paid: filters.paid,
