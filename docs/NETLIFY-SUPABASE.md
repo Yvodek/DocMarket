@@ -55,7 +55,35 @@ settings. It excluded admins, admin sessions, bookings, payments, audit logs,
 analytics and notifications. All imported public-schema tables have RLS enabled,
 and grants to `anon` and `authenticated` were revoked.
 
-Focused local checks: `node --import tsx --test scripts/deployment.test.ts`.
+Focused local checks: `node --conditions=react-server --import tsx --test scripts/deployment.test.ts`.
+
+## Secret scanning
+
+Keep Netlify secret scanning enabled. Mark database connection strings, the admin
+session signing secret, storage credentials, and payment/email API secrets as
+secret values. The bucket name, region, endpoint, and public CA certificate are
+configuration, not credentials; do not mark those as containing secret values.
+In particular, a bucket name matching the project name naturally appears in
+package metadata and branding. The CA certificate contains only a public key.
+
+Keep runtime credentials scoped to Functions where the plan supports scopes.
+They are not needed to prerender this site's static pages. Never put secret values
+in `next.config.ts`'s `env` option or prefix them with `NEXT_PUBLIC_`.
+Server-only markers make accidental client imports fail the build. The proxy
+imports only the shared cookie-name constant, not the session/database module.
+Dotenv files are excluded from tracing; `.netlify` and build caches are Git-ignored.
+Turbopack's persistent filesystem caches are disabled for builds and development:
+verification found environment secrets serialized into their binary `.sst` files.
+The prebuild/predev step deletes only the known disposable Turbopack cache paths,
+including copies restored under `.netlify`, so stale credentials cannot persist.
+
+After building with deployment environment values, run `npm run verify:secrets`.
+This checks tracked/unignored source and all existing `.next`/`.netlify` files for
+actual credential values, including escaped representations and URL passwords.
+It reports names and paths only, never values, and fails on a match. It does not
+exempt credentials from Netlify's scanner. A local Next.js build does not generate
+Netlify's function bundles: the Netlify build must pass its own scan as well.
+After applying the fix, use Netlify's clear-cache redeploy to discard older bundles.
 
 Dependency review during deployment preparation upgraded Next.js to 16.3.6 to
 address the reported critical advisory. npm still reported six high-severity

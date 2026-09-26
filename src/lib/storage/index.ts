@@ -1,3 +1,4 @@
+import "server-only";
 import { LocalStorageDriver } from "@/lib/storage/local";
 import { S3StorageDriver } from "@/lib/storage/s3";
 import type { StorageDriver } from "@/lib/storage/types";

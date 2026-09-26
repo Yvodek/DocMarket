@@ -1,3 +1,5 @@
+import "server-only";
+
 // Dev-mode placeholder. Phase 5 replaces the body of sendEmail() with a
 // real transactional provider (Resend/SendGrid/etc.) - every call site in
 // the app already goes through this one function, so that swap touches

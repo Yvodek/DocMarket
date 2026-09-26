@@ -1,3 +1,4 @@
+import "server-only";
 import type { PoolConfig } from "pg";
 
 export function databaseConfig(env: {

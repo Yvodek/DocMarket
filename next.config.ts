@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Persistent Turbopack caches serialize environment inputs, including secrets.
+  experimental: {
+    turbopackFileSystemCacheForBuild: false,
+    turbopackFileSystemCacheForDev: false,
+  },
+  // Runtime secrets must come from the host, never traced dotenv files.
+  outputFileTracingExcludes: {
+    "/*": ["./.env", "./.env.*", "**/.env", "**/.env.*"],
+  },
   // Keep native / WASM PDF libs out of the bundle - load them from
   // node_modules at runtime (they're only used in Node route handlers).
   serverExternalPackages: ["mupdf", "pdf-lib"],
