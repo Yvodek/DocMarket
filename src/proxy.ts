@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { ADMIN_COOKIE_NAME } from "@/lib/auth/session";
+import { ADMIN_COOKIE_NAME } from "@/lib/auth/constants";
 
 // Next.js 16 renamed Middleware to "Proxy". This is only an OPTIMISTIC
 // gate: if someone hits an /admin page with no session cookie at all,
