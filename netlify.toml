@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Netlify automatically installs its Next.js adapter.
+# Configure secrets in Netlify's environment settings, never in this file.
+# Database migrations and content transfer are separate from the build.

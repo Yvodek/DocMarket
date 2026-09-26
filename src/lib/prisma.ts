@@ -1,6 +1,7 @@
 import pg from "pg";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@/generated/prisma/client";
+import { databaseConfig } from "@/lib/database-config";
 
 const globalForPrisma = globalThis as unknown as {
   prisma?: PrismaClient;
@@ -9,7 +10,7 @@ const globalForPrisma = globalThis as unknown as {
 
 const pool =
   globalForPrisma.pgPool ??
-  new pg.Pool({ connectionString: process.env.DATABASE_URL });
+  new pg.Pool(databaseConfig());
 
 export const prisma =
   globalForPrisma.prisma ?? new PrismaClient({ adapter: new PrismaPg(pool) });

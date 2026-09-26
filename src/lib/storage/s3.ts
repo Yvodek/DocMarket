@@ -5,15 +5,8 @@ import type {
 } from "@/lib/storage/types";
 
 // S3-compatible driver (AWS S3, Cloudflare R2, MinIO, Supabase Storage's
-// S3 endpoint). It is loaded lazily so the `@aws-sdk/client-s3` /
-// `@aws-sdk/s3-request-presigner` packages are only required when
-// STORAGE_DRIVER=s3. To switch DocMarket to cloud storage in production:
-//
-//   1. npm i @aws-sdk/client-s3 @aws-sdk/s3-request-presigner
-//   2. set STORAGE_DRIVER=s3 and the S3_* env vars
-//
-// No other application code changes - every call site already goes
-// through the StorageDriver interface.
+// S3 endpoint). Literal dynamic imports let Netlify include the SDK while
+// keeping initialization lazy for local-storage development.
 
 type S3Module = typeof import("@aws-sdk/client-s3");
 
@@ -43,10 +36,7 @@ export class S3StorageDriver implements StorageDriver {
       this.clientPromise = (async () => {
         let mod: S3Module;
         try {
-          const pkg = "@aws-sdk/client-s3";
-          mod = (await import(
-            /* webpackIgnore: true */ /* turbopackIgnore: true */ pkg
-          )) as S3Module;
+          mod = await import("@aws-sdk/client-s3");
         } catch {
           throw new Error(
             "STORAGE_DRIVER=s3 needs the AWS SDK. Run: npm i @aws-sdk/client-s3 @aws-sdk/s3-request-presigner"
@@ -91,7 +81,8 @@ export class S3StorageDriver implements StorageDriver {
     const res = await (client as InstanceType<S3Module["S3Client"]>).send(
       new mod.GetObjectCommand({ Bucket: this.bucket, Key: key })
     );
-    const body = res.Body as unknown as ReadableStream<Uint8Array>;
+    if (!res.Body) throw new Error("Storage returned an empty response body.");
+    const body = res.Body.transformToWebStream();
     return {
       stream: body,
       info: {
@@ -122,8 +113,9 @@ export class S3StorageDriver implements StorageDriver {
         new mod.HeadObjectCommand({ Bucket: this.bucket, Key: key })
       );
       return true;
-    } catch {
-      return false;
+    } catch (error) {
+      if ((error as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode === 404) return false;
+      throw error;
     }
   }
 
@@ -137,10 +129,7 @@ export class S3StorageDriver implements StorageDriver {
   async signedUrl(key: string, expiresInSeconds: number): Promise<string | null> {
     const { mod, client } = await this.getClient();
     try {
-      const pkg = "@aws-sdk/s3-request-presigner";
-      const presigner = await import(
-        /* webpackIgnore: true */ /* turbopackIgnore: true */ pkg
-      );
+      const presigner = await import("@aws-sdk/s3-request-presigner");
       return await presigner.getSignedUrl(
         client as InstanceType<S3Module["S3Client"]>,
         new mod.GetObjectCommand({ Bucket: this.bucket, Key: key }),
