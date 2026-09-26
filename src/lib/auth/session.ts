@@ -1,14 +1,15 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
+import { ADMIN_COOKIE_NAME } from "@/lib/auth/constants";
+
+export { ADMIN_COOKIE_NAME } from "@/lib/auth/constants";
 
 // Server-side sessions. The cookie carries `<token>.<hmac(token)>`:
 //   - the HMAC lets `proxy.ts` reject obviously forged cookies without a
 //     database round-trip (an optimistic check only), and
 //   - the opaque token is always looked up in `admin_sessions` for the
 //     real check, so a session can be revoked instantly.
-
-export const ADMIN_COOKIE_NAME = "dm_admin";
 
 const TTL_DAYS = Number(process.env.ADMIN_SESSION_TTL_DAYS) || 7;
 
