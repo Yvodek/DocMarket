@@ -1,4 +1,5 @@
 import {guideNeighbours} from "@/lib/platform-guides";
+import { GuideDownloadOffer } from "@/components/site/guide-download-offer";
 import {readRelatedLinks} from "@/lib/platform-guide-config";
 import {GuideVideo} from "@/components/site/guide-video";
 import { proxyTopicPath } from "@/lib/proxy-config";
@@ -152,6 +153,7 @@ export default async function GuidePage({
       </header>
 
       {guide.guideType&&<p className="text-sm text-primary">{guide.guideType.name}</p>}
+      <GuideDownloadOffer guideId={guide.id}/>
       {guide.featuredImageUrl&&<GuideImage src={guide.featuredImageUrl} title={guide.title}/>}
       <article
         className="prose-guide max-w-none"

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { GuideFileEditor } from "@/components/admin/guide-sale-forms";
+import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -36,6 +38,7 @@ export default async function EditGuidePage({
     getGuideFormData(id),
   ]);
   if (!guide) notFound();
+  const offer = await prisma.guideDownload.findUnique({ where: { guideId: id }, select: { fileName: true, priceCents: true, currency: true, enabled: true } });
 
   const initial: GuideInitial = {
     guideTypeId:guide.guideTypeId, preparationTips:guide.preparationTips||"", videoUrl:guide.videoUrl||"", relatedLinks:guide.relatedLinks,
@@ -107,6 +110,7 @@ export default async function EditGuidePage({
           platforms={ref.platforms}
           allGuides={ref.guides}
         />
+        <GuideFileEditor guideId={guide.id} offer={offer}/>
       </PageBody>
     </>
   );

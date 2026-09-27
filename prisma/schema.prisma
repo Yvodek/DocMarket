@@ -182,6 +182,8 @@ model Tag {
 
 // Reusable guide/article content type (spec section 16).
 model Guide {
+  downloadOffer GuideDownload?
+  orders GuideOrder[]
   guideTypeId String?
   guideType GuideType? @relation(fields: [guideTypeId], references: [id], onDelete: SetNull)
   preparationTips String? @db.Text
@@ -242,6 +244,60 @@ model Guide {
   @@index([featured])
   @@index([publishedAt])
   @@map("guides")
+}
+
+model GuideDownload {
+  id String @id @default(uuid())
+  guideId String @unique
+  guide Guide @relation(fields: [guideId], references: [id], onDelete: Cascade)
+  fileKey String
+  fileName String
+  previewKey String?
+  priceCents Int
+  currency String @default("KES")
+  enabled Boolean @default(false)
+  updatedAt DateTime @updatedAt
+  @@map("guide_downloads")
+}
+
+model ManualPaymentMethod {
+  id String @id @default(uuid())
+  kind String
+  label String
+  destination String
+  account String?
+  network String?
+  instructions String?
+  enabled Boolean @default(false)
+  displayOrder Int @default(0)
+  updatedAt DateTime @updatedAt
+  @@map("manual_payment_methods")
+}
+
+model GuideOrder {
+  id String @id @default(uuid())
+  guideId String
+  guide Guide @relation(fields: [guideId], references: [id], onDelete: Restrict)
+  title String
+  fileKey String
+  fileName String
+  name String
+  email String
+  tokenHash String @unique
+  status String @default("PENDING")
+  amountCents Int
+  currency String
+  methodId String
+  methodSnapshot Json
+  paymentReference String?
+  verifiedReference String? @unique
+  confirmedBy String?
+  confirmedAt DateTime?
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  @@index([status, createdAt])
+  @@index([email, createdAt])
+  @@map("guide_orders")
 }
 
 // Remote-work / marketplace platforms that get their own landing page
