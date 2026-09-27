@@ -44,7 +44,7 @@ export const featureSchema=z.object({
  if(v.sourceType==="CUSTOM"&&(!v.title||!v.ctaUrl))ctx.addIssue({code:"custom",path:["title"],message:"Announcements need a title and CTA destination."});
  if(v.startsAt&&v.endsAt&&new Date(v.endsAt)<=new Date(v.startsAt))ctx.addIssue({code:"custom",path:["endsAt"],message:"End must be after start."});
 });
-export type HomeCard = {id:string;title:string;description:string;imageUrl:string|null;href:string;ctaText:string;label:string;details?:string};
+export type HomeCard = {id:string;contentKey?:string;title:string;description:string;imageUrl:string|null;href:string;ctaText:string;label:string;details?:string};
 export function featureState(row:{isPublished:boolean;isActive:boolean;startsAt:Date|null;endsAt:Date|null},now=new Date()){
  if(!row.isPublished)return "Draft";if(!row.isActive)return "Inactive";if(row.endsAt&&row.endsAt<=now)return "Expired";if(row.startsAt&&row.startsAt>now)return "Scheduled";return "Live";
 }

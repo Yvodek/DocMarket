@@ -4,6 +4,7 @@ import { readHomeConfig, safeHomeUrl, type HomeCard, type HomeConfig } from "@/l
 import { REMOTE_PUBLIC } from "@/lib/remote-work";
 import { MARKETPLACE_PUBLIC } from "@/lib/marketplace";
 import { PROXY_PUBLIC } from "@/lib/proxies";
+import { selectHomepageCards } from "@/lib/homepage-selection";
 const activeSection: Prisma.SectionWhereInput={isActive:true,OR:[{parentId:null},{parent:{isActive:true}}]};
 const publicPlatform: Prisma.PlatformWhereInput={AND:[{section:activeSection},{OR:[REMOTE_PUBLIC,MARKETPLACE_PUBLIC,PROXY_PUBLIC,{status:"PUBLISHED",section:{slug:{notIn:["remote-work","marketplace","proxies"]}}}]}]};
 export type ContentChoice=HomeCard & {type:"GUIDE"|"PLATFORM"|"RESOURCE"|"CLASS"};
@@ -22,7 +23,7 @@ export async function contentChoices({q,ids,kind,mode}:{q?:string;ids?:string[];
  ...platforms.map(p=>({id:p.id,type:"PLATFORM" as const,title:p.name,description:p.tagline||"",imageUrl:p.coverImageUrl||p.logoUrl,href:`/${p.section.slug}/${p.slug}`,ctaText:"Explore platform",label:p.section.name})),
  ...resources.map(r=>({id:r.id,type:"RESOURCE" as const,title:r.name,description:r.description||"",imageUrl:null,href:`/resources?q=${encodeURIComponent(r.name)}`,ctaText:"View resource",label:r.category.replaceAll("_"," ")})),
  ...classes.map(c=>({id:c.id,type:"CLASS" as const,title:c.title,description:c.description,imageUrl:c.coverImageUrl,href:`/classes/${c.slug}`,ctaText:"View class",label:"Training",details:[c.instructor?.name,`${c.durationMinutes} min`,c.priceCents?new Intl.NumberFormat("en-US",{style:"currency",currency:c.currency}).format(c.priceCents/100):"Free",c.ratingCount?`${c.ratingAvg.toFixed(1)} / 5`:null].filter(Boolean).join(" | ")}))
- ] satisfies ContentChoice[];
+ ].map(card=>({...card,contentKey:`${card.type}:${card.id}`})) satisfies ContentChoice[];
 }
 export async function resolveFeatures(rows:HomeFeature[]) {
  const ids=rows.flatMap(r=>[r.guideId,r.platformId,r.resourceId,r.classId].filter((id):id is string=>!!id));
@@ -32,7 +33,7 @@ export async function resolveFeatures(rows:HomeFeature[]) {
   if(row.sourceType!=="CUSTOM"&&!source)return [];
   const href=row.ctaUrl||source?.href||"";
   if(!safeHomeUrl(href))return [];
-  return [{blockKey:row.blockKey,card:{id:row.id,title:row.title||source?.title||"",description:row.description||source?.description||"",imageUrl:row.imageUrl||source?.imageUrl||null,href,ctaText:row.ctaText,label:source?.label||"Announcement",details:source?.details} satisfies HomeCard}];
+  return [{blockKey:row.blockKey,card:{id:row.id,contentKey:source?.contentKey||`CUSTOM:${row.id}`,title:row.title||source?.title||"",description:row.description||source?.description||"",imageUrl:row.imageUrl||source?.imageUrl||null,href,ctaText:row.ctaText,label:source?.label||"Announcement",details:source?.details} satisfies HomeCard}];
  });
 }
 export async function getHomepage(configOverride?:HomeConfig,preview=false) {
@@ -47,10 +48,6 @@ export async function getHomepage(configOverride?:HomeConfig,preview=false) {
  ]);
  const resolved=await resolveFeatures(pins);
  const fallback={featured:[...guides.slice(0,3),...remote.slice(0,3),...resources.slice(0,2)],guides,recent,remote,marketplace,resources,classes};
- const blocks=config.blocks.map(block=>{
-  const manual=resolved.filter(p=>p.blockKey===block.key).map(p=>p.card);
-  const auto=block.kind in fallback?fallback[block.kind as keyof typeof fallback]:[];
-  return {...block,cards:(manual.length?manual:auto).slice(0,block.limit)};
- });
+ const blocks=selectHomepageCards(config.blocks,resolved,fallback);
  return {config,blocks,sections};
 }
