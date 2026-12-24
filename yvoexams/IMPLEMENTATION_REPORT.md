@@ -211,3 +211,14 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Test reliability:** the Guaranteed Pass browser test checked the scroll position once after a fixed 2.2-second wait. As the homepage grew, smooth scrolling sometimes took longer on a busy machine. The test now waits for the page to load and polls for up to 6 seconds. A standalone trace confirmed the button scrolls to the section and focuses its heading.
 - **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
 - **Tests:** 11 unit tests (18 banks) and 37 browser tests pass against the production build.
+
+## Guides batch 7 (2026-12-24)
+
+- **New guides and practice banks:**
+  - **CFA Program:** three levels; Level I format (180 questions with three answer choices, two 135-minute sessions); 2027 Level I topic weights with the changes from 2026; fees from US$1,140 per exam; eligibility, attempt limits, Practical Skills Modules and results timing; 13 questions with three choices each, as on the real exam.
+  - **CPA Exam:** three Core sections plus one Discipline section, 4 hours each; testlet structure and MCQ/TBS counts per section; score weighting (50/50, ISC 60/40); 75 to pass; the July 2027 platform change (no testing July 1–11, 2027); 13 questions across all six sections.
+  - **NPTE (PT):** 225 questions in five sections of 45 (45 pretest); the January 2024 content outline with item ranges, read from FSBPT's PDF; 2027 fixed dates; attempt limits; 14 questions.
+- **Engine change:** banks can set `minChoices` (default 4) so exams with three answer choices, like CFA Level I, aren't padded with artificial options. The integrity test uses it.
+- **Left out:** facts that couldn't be confirmed, including CFA per-level early/standard fees and Level III pathway names, CPA content-area allocations, credit window and per-section fees (set by jurisdictions), and NPTE fees and total time.
+- **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
+- **Tests:** 11 unit tests (21 banks) and 40 browser tests pass against the production build.

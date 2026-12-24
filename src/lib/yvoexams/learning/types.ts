@@ -46,6 +46,8 @@ export type QuestionBank = {
   secondsPerQuestion: number;
   /** What the discipline-specific practice emphasises (shown on the setup screen). */
   approach: string;
+  /** Minimum answer options per choice question, matching the real exam (default 4; CFA Level I uses 3). */
+  minChoices?: number;
   questions: Question[];
 };
 

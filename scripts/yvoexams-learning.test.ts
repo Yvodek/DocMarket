@@ -32,7 +32,7 @@ test("question bank integrity: ids, topics, answers and rationales", () => {
       } else {
         const cids = q.choices.map((c) => c.id);
         assert.equal(new Set(cids).size, cids.length, `${q.id} duplicate choice ids`);
-        assert.ok(q.choices.length >= 4, `${q.id} needs at least 4 options`);
+        assert.ok(q.choices.length >= (b.minChoices ?? 4), `${q.id} needs at least ${b.minChoices ?? 4} options`);
         for (const c of q.choices) assert.ok(c.why.trim().length > 10, `${q.id}/${c.id} missing rationale`);
         const ans = q.kind === "single" ? [q.answer] : q.answer;
         for (const a of ans) assert.ok(cids.includes(a), `${q.id} answer ${a} not an option`);

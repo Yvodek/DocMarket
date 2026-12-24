@@ -17,6 +17,9 @@ import { lsat } from "./banks/lsat";
 import { naplex } from "./banks/naplex";
 import { pance } from "./banks/pance";
 import { pte } from "./banks/pte-academic";
+import { cfa } from "./banks/cfa";
+import { cpa } from "./banks/cpa";
+import { npte } from "./banks/npte";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
@@ -38,6 +41,9 @@ export const banks: Record<string, QuestionBank> = {
   [naplex.examSlug]: naplex,
   [pance.examSlug]: pance,
   [pte.examSlug]: pte,
+  [cfa.examSlug]: cfa,
+  [cpa.examSlug]: cpa,
+  [npte.examSlug]: npte,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];
