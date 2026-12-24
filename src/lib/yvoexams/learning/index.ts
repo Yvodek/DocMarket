@@ -73,6 +73,10 @@ import { cpc } from "./banks/cpc";
 import { cna } from "./banks/cna";
 import { nce } from "./banks/nce";
 import { aswb } from "./banks/aswb";
+import { cfp } from "./banks/cfp";
+import { enrolledAgent } from "./banks/enrolled-agent";
+import { c1Advanced } from "./banks/c1-advanced";
+import { awsCloudPractitioner } from "./banks/aws-cloud-practitioner";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
@@ -150,6 +154,10 @@ export const banks: Record<string, QuestionBank> = {
   [cna.examSlug]: cna,
   [nce.examSlug]: nce,
   [aswb.examSlug]: aswb,
+  [cfp.examSlug]: cfp,
+  [enrolledAgent.examSlug]: enrolledAgent,
+  [c1Advanced.examSlug]: c1Advanced,
+  [awsCloudPractitioner.examSlug]: awsCloudPractitioner,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];

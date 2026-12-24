@@ -124,7 +124,7 @@ test("homepage sample question and practice links", async ({ page }) => {
   await sample.getByRole("button", { name: "Check answer" }).click();
   await expect(sample.locator(".feedback")).toContainText("Correct");
   await expect(sample.getByRole("link", { name: "Keep practising →" })).toHaveAttribute("href", "/exams/nclex-rn/practice");
-  await expect(page.locator("#practice .practice-cards a")).toHaveCount(75); // 74 practice banks + dashboard
+  await expect(page.locator("#practice .practice-cards a")).toHaveCount(79); // 78 practice banks + dashboard
   expect(errors).toEqual([]);
 });
 
@@ -210,6 +210,10 @@ for (const [slug, fact, topic] of [
   ["cna", "Written (or oral) knowledge test and a skills evaluation", "Psychosocial care"],
   ["nce", "200 multiple-choice (160 scored, 40 unscored)", "Treatment planning"],
   ["aswb", "122 multiple-choice (110 scored, 12 unscored)", "Advanced Generalist"],
+  ["cfp", "170 multiple-choice", "Risk management and insurance planning"],
+  ["enrolled-agent", "100 multiple-choice (85 scored, 15 unscored)", "Part 2: Businesses"],
+  ["c1-advanced", "180–199 on the Cambridge English Scale", "Reading and Use of English"],
+  ["aws-cloud-practitioner", "700 on a scale of 100 to 1,000", "Security and compliance"],
 ] as const) {
   test(`new guide ${slug}: facts, blueprint, reviewed and indexable, working practice`, async ({ page }) => {
     const errors = trackErrors(page);

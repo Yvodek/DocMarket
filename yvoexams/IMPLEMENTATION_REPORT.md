@@ -462,3 +462,14 @@ The owner asked for continued SEO work, approached as a student looking for help
 - **Deliberately not built:** institution pages (no real content, and an affiliation risk) and pages targeting proxy test-taking searches. Reasons are in the keyword map.
 - **Needs the owner:** Google Search Console (Google account access) to measure real queries and impressions.
 - **Tests:** 3 more in `tests/yvoexams-seo.spec.ts`, 100 browser tests in total.
+
+## Batch 24: CFP, Enrolled Agent, C1 Advanced, AWS Cloud Practitioner (2026-12-24)
+
+- **New guides:** four, each with a 12-question original practice bank. The catalogue now lists 78 exams with 78 practice banks.
+- **CFP:** 170 questions over two 3-hour sessions. Topic shares follow CFP Board's eight principal knowledge domains. The 2027 testing windows and the new competency standards appear under "Recent and upcoming changes".
+- **Enrolled Agent (SEE):** three parts, all to be passed within 3 years. The exam moved to PSI on 1 March 2026. The figures for questions per part, time and the score scale come from general knowledge; please check them against the current IRS candidate bulletin.
+- **C1 Advanced:** papers, times, the 180–199 Cambridge English Scale band and the paper or digital format. The bank practises the skills behind each paper; Writing and Speaking can't be marked automatically.
+- **AWS Cloud Practitioner (CLF-C02):** 65 questions, 90 minutes, 700 to pass, US$100, and the four domains (24/30/34/12). The Italian and German versions retire after 31 December 2026.
+- **Proctored-exams hub:** AWS Cloud Practitioner added to the online list and C1 Advanced to the centre-only list.
+- **Finance category card:** now lists CFA · CPA · CFP · Enrolled Agent · Series 7.
+- **Checks:** unit tests 11/11, tsc and eslint clean, build green, Playwright 104 passed.

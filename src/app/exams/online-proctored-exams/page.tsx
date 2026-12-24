@@ -16,8 +16,8 @@ const TITLE = "Online Proctored Exams: How They Work and How to Prepare";
 const DESCRIPTION = "What to expect from an online proctored exam: system checks, ID, room rules, what gets a session flagged, and how to prepare so test day goes smoothly.";
 
 // From each exam's guide (delivery section), checked when this page was updated.
-const ONLINE = ["ati-teas", "hesi-a2", "hesi-exit-exam", "cen", "gre", "gmat", "toefl-ibt", "ielts-academic", "duolingo-english-test", "ged", "praxis-core", "pmp", "prince2-foundation", "cbap", "aws-solutions-architect", "comptia-network-plus", "cisa", "series-7", "cpc"];
-const CENTRE_ONLY = ["act", "lsat", "pte-academic", "mccqe-part-1", "ccrn-adult", "aswb"];
+const ONLINE = ["ati-teas", "hesi-a2", "hesi-exit-exam", "cen", "gre", "gmat", "toefl-ibt", "ielts-academic", "duolingo-english-test", "ged", "praxis-core", "pmp", "prince2-foundation", "cbap", "aws-solutions-architect", "comptia-network-plus", "cisa", "series-7", "cpc", "aws-cloud-practitioner"];
+const CENTRE_ONLY = ["act", "lsat", "pte-academic", "mccqe-part-1", "ccrn-adult", "aswb", "c1-advanced"];
 
 const FAQS = [
   { q: "What is a proctored exam?", a: "A proctored exam is supervised to make sure the rules are followed. The supervisor, called a proctor or invigilator, can be in the room at a test centre or watch online through your webcam and microphone." },

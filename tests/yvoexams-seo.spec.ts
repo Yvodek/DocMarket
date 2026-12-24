@@ -48,7 +48,7 @@ test("online proctored exams guide renders, links to exam guides and is indexabl
 test("category page lists every exam in the field with guide and practice links", async ({ page }) => {
   await page.goto("/exams/category/information-technology");
   await expect(page.locator("h1")).toContainText("Information Technology");
-  await expect(page.locator(".cat-exam")).toHaveCount(8);
+  await expect(page.locator(".cat-exam")).toHaveCount(9);
   await expect(page.locator(".cat-exam h3 a", { hasText: "CISA" })).toHaveAttribute("href", "/exams/cisa");
   await expect(page.locator(".programme-price")).toHaveText("$400");
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);

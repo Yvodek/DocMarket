@@ -30,10 +30,10 @@ All **58** exams in `src/lib/yvoexams/catalogue.ts` are kept, each with its own 
 
 | Status | Exams |
 |---|---|
-| Full guide + practice bank, expert-reviewed (indexed) | all 74 catalogue exams (owner confirmed review of every guide and bank on 2026-12-24; MCAT, Duolingo English Test, CompTIA Network+, PTCE, GED, Praxis Core, CCRN (Adult), CELPIP-General, DAT, CEN, CISA, Series 7, CPC, CNA, NCE and ASWB added the same day) |
+| Full guide + practice bank, expert-reviewed (indexed) | all 78 catalogue exams (owner confirmed review of every guide and bank on 2026-12-24; MCAT, Duolingo English Test, CompTIA Network+, PTCE, GED, Praxis Core, CCRN (Adult), CELPIP-General, DAT, CEN, CISA, Series 7, CPC, CNA, NCE, ASWB, CFP, Enrolled Agent, C1 Advanced and AWS Cloud Practitioner added the same day) |
 | Full guide + practice bank, awaiting review (noindex) | NCLEX-PN, ATI TEAS, CompTIA A+, Microsoft Azure Fundamentals (AZ-900), AWS Solutions Architect – Associate (SAA-C03), GRE General Test, Cisco CCNA, TOEFL iBT, IELTS Academic, SAT, ACT, LSAT, NAPLEX, PANCE, PTE Academic, CFA, CPA, NPTE, OET, FRM, CMA, MPJE, NBDHE, INBDE, NBCOT, ARRT Certification, CBAP, MCCQE, AMC MCQ, FNP (NPCB), SHRM-CP, US Bar Exam (UBE / NextGen), NMC CBT, AP Exams, CPNRE, ACCA, Six Sigma Green Belt (ASQ CSSGB), A-levels (AQA Maths example), NCLEX-RN NGN Case Studies, REx-PN (added 2026-12-24) |
 | Full guide + practice bank, written without the official site (marked "unverified", noindex) | USMLE, USMLE Step 1, USMLE Step 2 CK, USMLE Step 3, GMAT, CISSP, PMP, PRINCE2 Foundation, PLAB, SQE, PE (Civil example), IB Diploma, HESI A2, HESI Exit Exam, ASCP BOC (MLS example) (added 2026-12-24) |
-| Page with services + "guide in preparation" notice | none: all 74 catalogue exams have a guide |
+| Page with services + "guide in preparation" notice | none: all 78 catalogue exams have a guide |
 
 No exam was removed or downgraded.
 
@@ -50,7 +50,7 @@ Candidates. Each needs official-source research before it is added.
 
 | Capability | NursingPrepCentral | YvoExams today |
 |---|---|---|
-| Disciplines | Nursing only | 9 categories, 74 exams |
+| Disciplines | Nursing only | 9 categories, 78 exams |
 | Exam guide facts (format, scoring, blueprint) | Yes, nursing | Yes for 3 pilots, with official sources and a verified date |
 | Eligibility / fees / retakes on page | Mostly missing | Included where officially published |
 | Rationale for every option | Claimed | Yes, enforced by automated test |
