@@ -50,6 +50,10 @@ import { gmat } from "./banks/gmat";
 import { cissp } from "./banks/cissp";
 import { pmp } from "./banks/pmp";
 import { prince2Foundation } from "./banks/prince2-foundation";
+import { plab } from "./banks/plab";
+import { sqe } from "./banks/sqe";
+import { peExam } from "./banks/pe-exam";
+import { ibDiploma } from "./banks/ib-diploma";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
@@ -104,6 +108,10 @@ export const banks: Record<string, QuestionBank> = {
   [cissp.examSlug]: cissp,
   [pmp.examSlug]: pmp,
   [prince2Foundation.examSlug]: prince2Foundation,
+  [plab.examSlug]: plab,
+  [sqe.examSlug]: sqe,
+  [peExam.examSlug]: peExam,
+  [ibDiploma.examSlug]: ibDiploma,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];

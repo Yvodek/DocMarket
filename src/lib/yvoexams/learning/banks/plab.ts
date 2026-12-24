@@ -1,0 +1,130 @@
+import type { QuestionBank } from "../types";
+
+// Original practice items for PLAB 1 (GMC), as a practice mix across UK clinical practice.
+
+export const plab: QuestionBank = {
+  examSlug: "plab",
+  outlineNote: "A practice mix of single-best-answer questions in the style of PLAB 1, based on UK clinical practice and guidance. The shares are not official weights.",
+  secondsPerQuestion: 60,
+  approach: "Clinical scenarios asking for the single best answer, based on current UK practice, at about one minute per question.",
+  topics: [
+    { id: "acute", name: "Acute and emergency care", weight: "Practice mix", share: 0.3 },
+    { id: "chronic", name: "Long-term conditions and general practice", weight: "Practice mix", share: 0.3 },
+    { id: "special", name: "Women's, children's and mental health", weight: "Practice mix", share: 0.2 },
+    { id: "prof", name: "Professionalism, ethics and law", weight: "Practice mix", share: 0.2 },
+  ],
+  questions: [
+    {
+      id: "plab-001", version: 1, topic: "acute", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A 72-year-old woman has sudden weakness of the right arm and face and difficulty speaking that started 90 minutes ago. What is the most appropriate immediate investigation?",
+      choices: [
+        { id: "a", text: "Non-contrast CT of the head", why: "Correct. Urgent brain imaging is needed to rule out haemorrhage before thrombolysis." },
+        { id: "b", text: "Carotid Doppler next week", why: "This is part of later investigation, not the immediate step." },
+        { id: "c", text: "Lumbar puncture", why: "This isn't indicated for suspected stroke." },
+        { id: "d", text: "Echocardiogram", why: "This may come later to look for a cardiac source." },
+      ],
+      answer: "a",
+      explanation: "Time matters: assess for thrombolysis or thrombectomy as fast as possible.",
+      concept: "Acute stroke imaging", objective: "Manage suspected acute stroke.",
+    },
+    {
+      id: "plab-002", version: 1, topic: "acute", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A 30-year-old has known asthma and is unable to complete sentences, with a peak flow 30% of best and oxygen saturation 91%. What should be given first?",
+      choices: [
+        { id: "a", text: "Oxygen and nebulised salbutamol", why: "Correct. Treat hypoxaemia and give high-dose inhaled bronchodilator." },
+        { id: "b", text: "Oral antibiotics", why: "There's no indication of infection driving the attack." },
+        { id: "c", text: "A long-acting inhaler only", why: "Long-acting agents aren't used for acute severe asthma." },
+        { id: "d", text: "Discharge with advice", why: "This is a life-threatening attack." },
+      ],
+      answer: "a",
+      explanation: "Add steroids and ipratropium; escalate early if there's no improvement.",
+      concept: "Acute severe asthma", objective: "Manage respiratory emergencies.",
+    },
+    {
+      id: "plab-003", version: 1, topic: "acute", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      stem: "A patient weighing 80 kg is prescribed an antibiotic at 5 mg/kg. What dose should be given, in milligrams?",
+      answer: 400, tolerance: 0.001, unit: "mg",
+      explanation: "Multiply the dose per kilogram by the patient's weight.",
+      steps: ["5 mg/kg × 80 kg = 400 mg"],
+      concept: "Weight-based drug doses", objective: "Calculate medication doses safely.",
+    },
+    {
+      id: "plab-004", version: 1, topic: "chronic", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A 55-year-old with type 2 diabetes has an HbA1c of 58 mmol/mol despite diet and exercise. Kidney function is normal. What is the usual first-line medication?",
+      choices: [
+        { id: "a", text: "Metformin", why: "Correct. Metformin is the usual first-line drug for type 2 diabetes." },
+        { id: "b", text: "Insulin", why: "Insulin isn't usually first-line in this situation." },
+        { id: "c", text: "A sulfonylurea before metformin", why: "Sulfonylureas aren't the usual first choice." },
+        { id: "d", text: "No treatment", why: "This HbA1c is above target." },
+      ],
+      answer: "a",
+      explanation: "Consider an SGLT2 inhibitor too if there's cardiovascular disease or high risk, per UK guidance.",
+      concept: "Type 2 diabetes first-line treatment", objective: "Manage long-term conditions.",
+    },
+    {
+      id: "plab-005", version: 1, topic: "chronic", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A 60-year-old smoker has a cough lasting over 3 weeks and has lost weight. What should the GP arrange?",
+      choices: [
+        { id: "a", text: "An urgent chest X-ray", why: "Correct. Persistent cough with weight loss in a smoker needs urgent investigation for lung cancer." },
+        { id: "b", text: "Antibiotics and review in 6 months", why: "This delays a possible cancer diagnosis." },
+        { id: "c", text: "Cough syrup only", why: "This doesn't investigate the cause." },
+        { id: "d", text: "Allergy testing", why: "This doesn't address red-flag symptoms." },
+      ],
+      answer: "a",
+      explanation: "Follow NICE suspected cancer referral guidance.",
+      concept: "Suspected lung cancer", objective: "Recognise red-flag symptoms.",
+    },
+    {
+      id: "plab-006", version: 1, topic: "special", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A 2-year-old has a fever, a rash that doesn't fade under a glass, and is drowsy. What should the GP do first?",
+      choices: [
+        { id: "a", text: "Give intramuscular or IV benzylpenicillin and arrange urgent hospital transfer", why: "Correct. Suspected meningococcal disease needs antibiotics without delay." },
+        { id: "b", text: "Advise paracetamol and review tomorrow", why: "This is a medical emergency." },
+        { id: "c", text: "Arrange a routine blood test", why: "This would delay treatment." },
+        { id: "d", text: "Prescribe a steroid cream", why: "The rash suggests septicaemia, not a skin condition." },
+      ],
+      answer: "a",
+      explanation: "Don't delay transfer to give antibiotics if they aren't available.",
+      concept: "Suspected meningococcal disease", objective: "Manage pediatric emergencies.",
+    },
+    {
+      id: "plab-007", version: 1, topic: "special", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A woman who gave birth 2 weeks ago has low mood, poor sleep and loss of interest, but no thoughts of harm. What is the most appropriate initial approach?",
+      choices: [
+        { id: "a", text: "Assess for postnatal depression and offer support, including psychological therapy", why: "Correct. Assessment and supportive treatment are appropriate." },
+        { id: "b", text: "Tell her it's normal and will pass", why: "Symptoms beyond the baby blues need assessment." },
+        { id: "c", text: "Admit her to hospital immediately", why: "There are no risk features suggesting admission." },
+        { id: "d", text: "Stop breastfeeding", why: "This isn't needed." },
+      ],
+      answer: "a",
+      explanation: "Always ask about risk to the mother and baby.",
+      concept: "Postnatal depression", objective: "Manage perinatal mental health.",
+    },
+    {
+      id: "plab-008", version: 1, topic: "prof", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A 15-year-old asks for contraception and doesn't want her parents told. She understands the advice and its implications. What should the doctor do?",
+      choices: [
+        { id: "a", text: "Provide contraception if she is Gillick competent and Fraser guidelines are met, keeping it confidential", why: "Correct. A competent young person can consent to contraception." },
+        { id: "b", text: "Refuse until a parent consents", why: "Parental consent isn't required for a competent young person." },
+        { id: "c", text: "Call her parents immediately", why: "This would breach confidentiality without reason." },
+        { id: "d", text: "Report her to the police", why: "There's no indication of a safeguarding concern in the scenario." },
+      ],
+      answer: "a",
+      explanation: "Encourage her to involve her parents, and always consider safeguarding.",
+      concept: "Gillick competence and Fraser guidelines", objective: "Apply consent law for young people.",
+    },
+    {
+      id: "plab-009", version: 1, topic: "prof", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A doctor notices a colleague smelling of alcohol before a clinical shift. What should they do?",
+      choices: [
+        { id: "a", text: "Act promptly to protect patients, for example by raising it with a senior colleague", why: "Correct. Patient safety comes first under GMC guidance." },
+        { id: "b", text: "Ignore it to avoid conflict", why: "This risks patient safety." },
+        { id: "c", text: "Post about it on social media", why: "This is unprofessional." },
+        { id: "d", text: "Wait to see if it happens again", why: "Delay could harm patients." },
+      ],
+      answer: "a",
+      explanation: "Raising concerns is a professional duty.",
+      concept: "Raising concerns about colleagues", objective: "Apply GMC professional standards.",
+    },
+  ],
+};

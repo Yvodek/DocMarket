@@ -1,0 +1,115 @@
+import type { QuestionBank } from "../types";
+
+// Original practice items for the NCEES PE exam, using PE Civil as the example. Topics are a
+// practice mix across civil engineering areas, not official NCEES weights.
+
+export const peExam: QuestionBank = {
+  examSlug: "pe-exam",
+  outlineNote: "PE exams differ by discipline, so this practice set uses PE Civil as its example. Topics are a practice mix across civil engineering areas, not official NCEES weights.",
+  secondsPerQuestion: 360,
+  approach: "Engineering calculations and judgement questions in the style of PE Civil, at about 6 minutes per question.",
+  topics: [
+    { id: "struct", name: "Structural", weight: "Practice mix", share: 0.2 },
+    { id: "geo", name: "Geotechnical", weight: "Practice mix", share: 0.2 },
+    { id: "water", name: "Water resources and environmental", weight: "Practice mix", share: 0.2 },
+    { id: "trans", name: "Transportation", weight: "Practice mix", share: 0.2 },
+    { id: "constr", name: "Construction and project planning", weight: "Practice mix", share: 0.2 },
+  ],
+  questions: [
+    {
+      id: "pe-001", version: 1, topic: "struct", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      stem: "A simply supported beam spans 20 ft and carries a uniform load of 2 kips/ft. What is the maximum bending moment, in kip-ft?",
+      answer: 100, tolerance: 0.01, unit: "kip-ft",
+      explanation: "For a simply supported beam with a uniform load, M = wL² ÷ 8.",
+      steps: ["M = 2 × 20² ÷ 8", "= 2 × 400 ÷ 8 = 100 kip-ft"],
+      concept: "Beam bending moment", objective: "Analyse statically determinate beams.",
+    },
+    {
+      id: "pe-002", version: 1, topic: "struct", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      stem: "A steel bar with a cross-sectional area of 2 in² carries an axial tensile load of 50 kips. What is the axial stress, in ksi?",
+      answer: 25, tolerance: 0.01, unit: "ksi",
+      explanation: "Axial stress = force ÷ area.",
+      steps: ["σ = 50 kips ÷ 2 in² = 25 ksi"],
+      concept: "Axial stress", objective: "Calculate stresses in members.",
+    },
+    {
+      id: "pe-003", version: 1, topic: "geo", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      stem: "A soil sample has a moist mass of 120 g and a dry mass of 100 g. What is its water content, in percent?",
+      answer: 20, tolerance: 0.01, unit: "%",
+      explanation: "Water content = mass of water ÷ mass of dry soil.",
+      steps: ["Water = 120 − 100 = 20 g", "20 ÷ 100 = 0.20 = 20%"],
+      concept: "Soil water content", objective: "Determine soil index properties.",
+    },
+    {
+      id: "pe-004", version: 1, topic: "geo", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "In soil mechanics, what does effective stress equal?",
+      choices: [
+        { id: "a", text: "Total stress minus pore water pressure", why: "Correct. σ′ = σ − u, the principle of effective stress." },
+        { id: "b", text: "Total stress plus pore water pressure", why: "Pore pressure is subtracted, not added." },
+        { id: "c", text: "Pore water pressure alone", why: "This ignores the total stress." },
+        { id: "d", text: "Unit weight times area", why: "This isn't the definition of effective stress." },
+      ],
+      answer: "a",
+      explanation: "Effective stress controls soil strength and settlement.",
+      concept: "Effective stress principle", objective: "Apply effective stress concepts.",
+    },
+    {
+      id: "pe-005", version: 1, topic: "water", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      stem: "Using the rational method, a 10-acre site has a runoff coefficient of 0.5 and a design rainfall intensity of 2 in/hr. What is the peak runoff, in cfs?",
+      answer: 10, tolerance: 0.01, unit: "cfs",
+      explanation: "Rational method: Q = CiA, with A in acres and i in in/hr giving Q in cfs (approximately).",
+      steps: ["Q = 0.5 × 2 × 10", "= 10 cfs"],
+      concept: "Rational method runoff", objective: "Estimate peak stormwater runoff.",
+    },
+    {
+      id: "pe-006", version: 1, topic: "water", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      stem: "Water flows at 3 ft/s through a pipe with a cross-sectional area of 2 ft². What is the flow rate, in cfs?",
+      answer: 6, tolerance: 0.01, unit: "cfs",
+      explanation: "Continuity: Q = VA.",
+      steps: ["Q = 3 ft/s × 2 ft² = 6 cfs"],
+      concept: "Continuity equation", objective: "Apply hydraulics fundamentals.",
+    },
+    {
+      id: "pe-007", version: 1, topic: "trans", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "On a highway, what does a higher level of service (LOS A rather than LOS E) generally indicate?",
+      choices: [
+        { id: "a", text: "Freer traffic flow with less congestion", why: "Correct. LOS A is free flow; LOS F is breakdown." },
+        { id: "b", text: "More congestion", why: "This is the reverse." },
+        { id: "c", text: "Lower speed limits", why: "LOS describes operating conditions, not the posted limit." },
+        { id: "d", text: "More lanes", why: "LOS describes conditions, not geometry." },
+      ],
+      answer: "a",
+      explanation: "LOS is used in capacity analysis to describe operating quality.",
+      concept: "Level of service", objective: "Evaluate traffic operations.",
+    },
+    {
+      id: "pe-008", version: 1, topic: "trans", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      stem: "A road rises 6 ft over a horizontal distance of 200 ft. What is the grade, in percent?",
+      answer: 3, tolerance: 0.01, unit: "%",
+      explanation: "Grade = rise ÷ run × 100.",
+      steps: ["6 ÷ 200 = 0.03 = 3%"],
+      concept: "Roadway grade", objective: "Apply geometric design basics.",
+    },
+    {
+      id: "pe-009", version: 1, topic: "constr", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "In a project schedule network, what is the critical path?",
+      choices: [
+        { id: "a", text: "The longest path through the network, with zero total float", why: "Correct. Delays on it delay the project." },
+        { id: "b", text: "The shortest path through the network", why: "The critical path is the longest." },
+        { id: "c", text: "The path with the most resources", why: "Resources don't define the critical path." },
+        { id: "d", text: "Any path with float", why: "Critical activities have zero float." },
+      ],
+      answer: "a",
+      explanation: "The critical path sets the minimum project duration.",
+      concept: "Critical path method", objective: "Plan and schedule construction.",
+    },
+    {
+      id: "pe-010", version: 1, topic: "constr", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      stem: "An excavation is 30 ft long, 18 ft wide and 3 ft deep. What volume of soil is removed, in cubic yards?",
+      answer: 60, tolerance: 0.01, unit: "yd³",
+      explanation: "Compute the volume in cubic feet, then divide by 27.",
+      steps: ["30 × 18 × 3 = 1,620 ft³", "1,620 ÷ 27 = 60 yd³"],
+      concept: "Earthwork quantities", objective: "Estimate construction quantities.",
+    },
+  ],
+};

@@ -339,3 +339,14 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Left out on purpose:** all fees.
 - **Banks:** 10 original questions each (40 in total).
 - **Tests:** 11 unit tests (51 banks) pass, and 70 browser tests pass against the production build (156 pages), including the unverified notice on all eight unverified guides.
+
+## Guides batch 18 (2026-12-24): PLAB, SQE, PE, IB Diploma (unverified)
+
+- **All marked `unverified: true`** because gmc-uk.org, ncees.org and ibo.org couldn't be read. The SQE guide uses the facts that could be read on sra.org.uk (qualifying requirements, sitting months, no fixed pass mark, work experience rules), but the exam structure comes from general knowledge.
+- **PLAB:** PLAB 1 (180 single-best-answer questions, 3 hours, UK and overseas centres), the PLAB 2 OSCE in the UK, the English requirement, the 2-year window, attempt limits and alignment with the MLA. Bank: 9 questions.
+- **SQE:** SQE1 (FLK1 and FLK2, 180 questions each, with their subject lists) and SQE2 skills, routes to qualifying, sittings and the Assessment Board pass mark. Bank: 10 SQE1 questions on the law of England and Wales.
+- **PE:** NCEES PE with PE Civil as the example (80 questions, about 9-hour appointment, breadth plus depth module, electronic reference handbook, year-round CBT, retake limits, state boards). Bank: 10 civil engineering questions.
+- **IB Diploma:** six subject groups, Higher and Standard Level, the core (TOK, 4,000-word extended essay, CAS), scoring out of 45, 24 points minimum, May and November sessions. Bank: 10 questions.
+- **Left out on purpose:** all fees, PLAB 2 station counts, SQE attempt windows, and PE pass rates.
+- **Test change:** the "exam without a guide" check now uses `hesi-a2`.
+- **Tests:** 11 unit tests (55 banks) pass, and 74 browser tests pass against the production build (160 pages).
