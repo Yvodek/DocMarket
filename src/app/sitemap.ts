@@ -6,6 +6,7 @@ import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { SITE_URL } from "@/lib/config/site";
 import { REMOTE_PUBLIC } from "@/lib/remote-work";
+import { exams as yvoExams, examPath, isIndexable } from "@/lib/yvoexams/catalogue";
 
 export const dynamic = "force-dynamic";
 
@@ -40,6 +41,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/guides`, changeFrequency: "daily", priority: 0.8 },
     { url: `${SITE_URL}/classes`, changeFrequency: "weekly", priority: 0.8 },
     { url: `${SITE_URL}/resources`, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${SITE_URL}/exams`, changeFrequency: "weekly", priority: 0.8 },
+    // Exam pages join the sitemap only once their facts have been reviewed.
+    ...yvoExams.filter(isIndexable).map((e) => ({
+      url: `${SITE_URL}${examPath(e)}`,
+      lastModified: new Date(e.content!.lastReviewed),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
   ];
 
   return [

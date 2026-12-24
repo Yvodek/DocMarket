@@ -1,0 +1,113 @@
+# YvoExams: V4 Enhanced Homepage, implementation report
+
+> **Update, Next.js port:** the homepage now lives in the DocMarket app at `/exams`, and every catalogue exam has its own page at `/exams/<slug>`. See "Next.js port" at the end of this file. The HTML file below is still the design source that the app's CSS is generated from.
+
+**Deliverable:** `YvoExams_Homepage_V4_Enhanced.html` (single file, no external assets)
+**Source of truth:** `YvoExams_Hero_Concept_V4.html` (your original, kept unchanged in this folder)
+**QA:** `node yvoexams/qa-homepage.cjs` (run from the DocMarket root; screenshots go to `yvoexams/qa-shots/`)
+**Status:** implemented and tested locally in Chrome. Not committed, not deployed.
+
+---
+
+## 1. What was preserved from V4
+
+- The whole V4 stylesheet is included **byte for byte**; the build checks this. All changes are added rules after it.
+- Colours, typography, hero headline, lead text, buttons, hero proof row, the 01/02/03 strip, catalogue, exam detail panel, "How it works", "Resources" and footer are unchanged in look and wording.
+
+## 2. What was built
+
+| Area | Status | Notes |
+|---|---|---|
+| Six-marker orbit | Implemented + tested | Exactly 6 markers, moving clockwise and never rotated, so labels stay upright. At the top of the orbit a marker fades and hands over to the next discipline, so all 9 disciplines cycle with no duplicates. |
+| Orbit interaction | Implemented + tested | Mouse hover pauses. Click or tap selects: the marker is highlighted, the other markers dim, and a panel offers "View exams" and "Talk to an Expert". ✕ or Esc clears the selection and the orbit eases back into motion. Keyboard focus pauses the orbit. |
+| Central CTA | Implemented + tested | "GUARANTEED PASS" fixed button. Never moves and goes to the programme section. |
+| Reduced motion | Implemented + tested | Static orbit with selection still working; marquees become scrollable rows; no animations. |
+| Sticky header | Implemented + tested | Added a "Guaranteed Pass" link. **Fixed a V4 bug**: the mobile menu links were rendering inside the desktop header. |
+| Floating actions | Implemented + tested | Guaranteed Pass (gold) and WhatsApp buttons in the bottom-right corner on desktop. On phones they become a slim bottom bar, with page padding so no content stays hidden behind them. |
+| Credibility metrics | Implemented with placeholders | Learners, exams, questions and rating show "—" with a visible "placeholder" note. Count-up animation switches on automatically once real numbers are entered in `data-value`. |
+| "Trusted by students from" strip | Implemented with placeholders | Scrolling strip with a note that no endorsement is implied. |
+| Testimonials | Implemented with placeholders | Scrolls right to left. Pauses on hover and keyboard focus, and has a Pause/Play button. |
+| Meet our experts | Implemented with placeholders | 3 cards (Healthcare & Nursing; Engineering & Technology; Business, Finance & Law). They can be reused on an About page (`data-expert`). |
+| Exam categories | Implemented + tested | Expanded to the 9 disciplines in the directive. The catalogue grew from 44 to 58 sample exams. |
+| Guaranteed Pass section | Implemented + tested | "LET AN EXPERT HANDLE YOUR HASSLE." $400 / $200 / $200 shown before any contact step, plus 5 steps and a terms summary listing the items still being finalised. |
+| Talk to an Expert enquiry | Implemented + tested | Fields: name, email, exam, what they need help with, contact method (phone field appears for WhatsApp or phone), message, and consent. Validation is accessible. The success screen says clearly that **nothing was sent**. |
+| Deposit checkout | **Removed** | V4 had a "Secure my $200 deposit" checkout. The directive makes "Talk to an Expert" the primary CTA, with the deposit paid after the briefing, so every programme CTA now opens the enquiry form. |
+| "Limited slots" alert | **Turned off by default** | Now controlled by `INTAKE.limited`. Switch it on only when capacity really is limited; fake scarcity is a consumer-protection risk. |
+| SEO (this file) | Partial | Meta description and OG tags, semantic sections, headings and skip link. Exam pages that search engines can index **need the Next.js build** (see roadmap). |
+
+### Test results (Playwright, Chrome): 66/66 passed
+
+These checks ran at desktop 1440, tablet 820 and mobile 390, plus a reduced-motion run:
+- 6 markers, upright labels, clockwise movement, the conveyor swap, no overlaps over 12 samples, fixed core
+- hover pause and resume, click or tap select, dismiss and resume
+- floating CTA goes to the programme section and focuses its heading
+- enquiry: validation, conditional phone field, honest success screen, Esc closes
+- category filter and the exam detail CTA (prefills the exam)
+- no duplicate IDs, all internal anchors resolve, no console errors, no horizontal overflow
+
+**Not tested:** Safari/iOS, Firefox, real touch devices, a screen reader pass (VoiceOver/NVDA), Lighthouse/Core Web Vitals.
+
+---
+
+## 3. Needs your information or approval
+
+**Business information**
+1. WhatsApp business number: set `WHATSAPP_NUMBER` in the script.
+2. Real metrics (learners, exams, questions, rating), with evidence.
+3. Institution names and logos, with permission.
+4. Testimonials: real, permissioned, with a verified exam and rating.
+5. Expert profiles: names, photos, qualifications and experience, all verified.
+6. Where enquiries should go: email inbox, CRM or a DocMarket backend.
+
+**Approvals**
+1. **Final programme terms.** The 9 items listed on the page (eligibility, attendance, scheduling, postponement, no-shows, retakes, evidence of passing, deposit refunds, balance conditions) need a lawyer's review for each market you sell into. Pay-after-you-pass offers are regulated as consumer contracts in the US (FTC and state law), the UK (CMA/CRA 2015) and the EU.
+2. **Brand name.** The header still says "Proctored Exams Help Centre" (V4), while the directive says "YvoExams". I didn't change the brand without approval.
+3. **Positioning risk to review before launch.** Together, "Proctored Exams" + "Guaranteed Pass" + "Let an expert handle your hassle" match the language payment processors, ad networks and exam bodies associate with proxy test-taking. That could get the business flagged (Stripe/PayPal account reviews, Google Ads rejections, cease-and-desist letters from bodies such as NCSBN or the NBME) even though the service is legitimate preparation. The page counters this with the "we handle the planning, materials and guidance" framing and the anti-impersonation statement, but I recommend dropping "Proctored" from the brand and having the "Guaranteed Pass" name reviewed by your lawyer.
+4. Exam names (NCLEX, USMLE, CFA, PMP, etc.) are trademarks. Nominative use for "preparation for X" is normal, but add a trademark disclaimer to the footer before launch.
+
+---
+
+## 4. Roadmap (next priorities)
+
+1. **Port into the DocMarket Next.js app** as the YvoExams homepage, so it is server-rendered.
+2. **`/exams/[slug]/` pages** generated from an exam catalogue in the database. Each page has a unique title and description, breadcrumbs, FAQ, official links, a "reviewed by" line and a last-updated date. Add a sitemap, robots.txt, canonical URLs, and Course/FAQ/Breadcrumb structured data. Publish an exam page only once it has real content.
+3. **Enquiry backend**: store enquiries, send a confirmation email and notify the admin, using the existing DocMarket admin and payment verification flow for the $200 deposit after the briefing.
+4. **Terms page** with versioning, and record which version the student accepted at the deposit step.
+5. **Admin**: exam catalogue, expert profiles, testimonials (with a permission record), metrics.
+6. Then the learning system (question bank, mocks, analytics) with academic review before anything is published, followed by tutor booking.
+
+**Known limitations:** the catalogue and categories are still rendered by JavaScript (as in V4), so search engines can't index them until step 2. The orbit can't start until the script runs.
+
+---
+
+## Next.js port (2026-12-24)
+
+**Routes**
+- `/exams`: the V4 Enhanced homepage. Pre-rendered as static HTML.
+- `/exams/<slug>`: one page per catalogue exam (58), pre-rendered at build time. Each has breadcrumbs (with JSON-LD), a canonical URL, the services list, the programme card with a prefilled "Talk to an Expert" button, and related exams.
+- Unknown `/exams/...` URLs return a YvoExams-styled 404.
+- YvoExams sits outside DocMarket's `(site)` route group, so it keeps its own header, footer and floating actions. It doesn't use the database.
+
+**SEO safeguards**
+- Exam pages are `noindex` and stay out of the sitemap until an exam has reviewed `content` (`reviewedBy` + `lastReviewed` in `src/lib/yvoexams/catalogue.ts`). This keeps 58 thin, unverified pages out of search results. Adding reviewed content to an exam makes its page indexable and adds it to `sitemap.xml` automatically, with FAQ JSON-LD if it has FAQs.
+- `/exams` is indexable and is listed in the sitemap.
+- Every exam card is a real link in the server-rendered HTML, so crawlers can find all exam pages.
+
+**Files**
+| File | Purpose |
+|---|---|
+| `src/app/exams/layout.tsx`, `page.tsx`, `[slug]/page.tsx`, `not-found.tsx` | Routes |
+| `src/app/exams/yvoexams-v4.css` | **Generated** from the prototype by `npm run yvo:css` (every rule scoped under `.yvo` so nothing leaks into DocMarket) |
+| `src/app/exams/yvoexams-app.css` | App-only styles (exam pages, 404, orbit sizing) |
+| `src/components/yvoexams/*` | Orbit, catalogue, enquiry/floating-actions shell, header/footer, small islands |
+| `src/lib/yvoexams/catalogue.ts`, `config.ts` | Exam data and slugs; pricing, intake flag, WhatsApp, brand |
+| `tests/yvoexams.spec.ts` | `npm run test:yvoexams:e2e` (no database needed) |
+
+**Configuration:** set `NEXT_PUBLIC_YVO_WHATSAPP_NUMBER` (digits, with country code) in the host environment to turn on the WhatsApp button. It is a build-time variable, so set it before building.
+
+**Differences from the prototype:** exam cards open the exam's own page instead of the inline detail panel. The desktop orbit area is 40px taller, because the real Inter font (loaded by the app) makes the markers wider than in the prototype. A trademark notice was added to the footer.
+
+**Verified:** typecheck, lint, production build, and 16 Playwright tests against the production build (desktop, tablet, mobile, reduced motion, 404, CSS scoping).
+**Not verified:** Safari/Firefox, real devices, screen readers, Lighthouse.
+
+**Still open:** the enquiry form doesn't send anything yet (needs a backend and inbox); brand name and positioning decisions; real metrics, testimonials and experts; reviewed exam content.

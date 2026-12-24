@@ -29,7 +29,9 @@
     "test:proxies:e2e": "playwright test tests/proxies.spec.ts",
     "db:seed:study": "tsx scripts/seed-study-usa.ts",
     "test:study:e2e": "playwright test tests/study-usa.spec.ts",
-    "test:search:e2e": "playwright test tests/search.spec.ts"
+    "test:search:e2e": "playwright test tests/search.spec.ts",
+    "yvo:css": "node scripts/build-yvoexams-css.mjs",
+    "test:yvoexams:e2e": "playwright test tests/yvoexams.spec.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1141.0",
