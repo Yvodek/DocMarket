@@ -328,3 +328,14 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Why:** usmle.org, nbme.org, fsmb.org and ecfmg.org all return HTTP 403 to automated fetches.
 - **Review status:** `draft`, noindex. These guides should be reviewed first, since nothing in them was checked against the official site.
 - **Tests:** 11 unit tests (47 banks) pass, and 66 browser tests pass against the production build (152 pages).
+
+## Guides batch 17 (2026-12-24): GMAT, CISSP, PMP, PRINCE2 Foundation (unverified)
+
+- **Written without the official site** (mba.com is JavaScript-only; pmi.org and isc2.org return 403; PeopleCert and AXELOS are unreachable), so all four guides are marked `unverified: true`.
+- **GMAT Focus Edition:** three 45-minute sections (Quant 21, Verbal 23, Data Insights 20 questions), total score 205–805, section scores 60–90, retake limits, test centre or online. Bank weighted by question count.
+- **CISSP:** English CAT with 100–150 questions in 3 hours, passing score 700/1,000, the eight domain weights from the April 2024 outline, experience and endorsement rules, retake waiting periods. Bank weighted by domain.
+- **PMP:** the People, Process and Business Environment domains, eligibility (36 or 60 months plus 35 hours), three attempts in a year, 60 PDUs every 3 years. Domain weights and question count are left out because a new outline took effect in 2026 and couldn't be confirmed; the bank uses a labelled practice mix.
+- **PRINCE2 Foundation (7th edition):** 60 questions, 60 minutes, closed book, pass mark 36/60, no prerequisites, and the 7 principles, 7 practices and 7 processes.
+- **Left out on purpose:** all fees.
+- **Banks:** 10 original questions each (40 in total).
+- **Tests:** 11 unit tests (51 banks) pass, and 70 browser tests pass against the production build (156 pages), including the unverified notice on all eight unverified guides.

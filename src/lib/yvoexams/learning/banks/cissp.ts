@@ -1,0 +1,148 @@
+import type { QuestionBank } from "../types";
+
+// Original practice items for the ISC2 CISSP, aligned to the eight domains of the CISSP
+// exam outline.
+
+export const cissp: QuestionBank = {
+  examSlug: "cissp",
+  outlineNote: "Topics follow the eight CISSP domains with the weights in the exam outline that took effect in April 2024. Check ISC2 for any later outline.",
+  secondsPerQuestion: 72,
+  approach: "Scenario questions that ask what a security manager should do first or best, thinking like a risk adviser rather than a technician.",
+  topics: [
+    { id: "d1", name: "Security and Risk Management", weight: "16%", share: 0.16 },
+    { id: "d2", name: "Asset Security", weight: "10%", share: 0.1 },
+    { id: "d3", name: "Security Architecture and Engineering", weight: "13%", share: 0.13 },
+    { id: "d4", name: "Communication and Network Security", weight: "13%", share: 0.13 },
+    { id: "d5", name: "Identity and Access Management", weight: "13%", share: 0.13 },
+    { id: "d6", name: "Security Assessment and Testing", weight: "12%", share: 0.12 },
+    { id: "d7", name: "Security Operations", weight: "13%", share: 0.13 },
+    { id: "d8", name: "Software Development Security", weight: "10%", share: 0.1 },
+  ],
+  questions: [
+    {
+      id: "cissp-001", version: 1, topic: "d1", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      stem: "An asset is worth $200,000. A fire would destroy 25% of it, and a fire is expected once every 10 years. What is the annualised loss expectancy (ALE), in dollars?",
+      answer: 5000, tolerance: 0.5, unit: "$",
+      explanation: "ALE = single loss expectancy × annualised rate of occurrence.",
+      steps: ["SLE = $200,000 × 0.25 = $50,000", "ARO = 1 ÷ 10 = 0.1", "ALE = $50,000 × 0.1 = $5,000"],
+      concept: "Quantitative risk analysis", objective: "Calculate risk using SLE, ARO and ALE.",
+    },
+    {
+      id: "cissp-002", version: 1, topic: "d1", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "Who is ultimately responsible for protecting an organisation's information assets?",
+      choices: [
+        { id: "a", text: "Senior management", why: "Correct. Accountability for security rests with senior management." },
+        { id: "b", text: "The help desk", why: "The help desk supports users; it isn't accountable for assets." },
+        { id: "c", text: "Individual end users only", why: "Users follow policy but aren't ultimately accountable." },
+        { id: "d", text: "The external auditor", why: "Auditors assess controls; they don't own the risk." },
+      ],
+      answer: "a",
+      explanation: "Security responsibilities can be delegated; accountability can't.",
+      concept: "Security accountability", objective: "Apply security governance principles.",
+    },
+    {
+      id: "cissp-003", version: 1, topic: "d2", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "Who is normally responsible for classifying data?",
+      choices: [
+        { id: "a", text: "The data owner", why: "Correct. Data owners decide classification and who can access the data." },
+        { id: "b", text: "The data custodian", why: "Custodians implement the controls the owner decides on." },
+        { id: "c", text: "Any user who creates a file, with no oversight", why: "Classification follows policy and the owner's decision." },
+        { id: "d", text: "The network administrator", why: "This role manages infrastructure, not data classification." },
+      ],
+      answer: "a",
+      explanation: "Owners classify; custodians protect according to that classification.",
+      concept: "Data owner and custodian roles", objective: "Identify asset security roles.",
+    },
+    {
+      id: "cissp-004", version: 1, topic: "d3", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "Which security model is mainly concerned with confidentiality, using \"no read up, no write down\" rules?",
+      choices: [
+        { id: "a", text: "Bell–LaPadula", why: "Correct. Bell–LaPadula enforces confidentiality." },
+        { id: "b", text: "Biba", why: "Biba focuses on integrity (\"no read down, no write up\")." },
+        { id: "c", text: "Clark–Wilson", why: "Clark–Wilson focuses on integrity through well-formed transactions." },
+        { id: "d", text: "Brewer–Nash", why: "Brewer–Nash prevents conflicts of interest." },
+      ],
+      answer: "a",
+      explanation: "Confidentiality models stop information flowing to lower clearance levels.",
+      concept: "Formal security models", objective: "Compare security models.",
+    },
+    {
+      id: "cissp-005", version: 1, topic: "d4", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "At which layer of the OSI model does TLS mainly protect data in transit, from the application's point of view?",
+      choices: [
+        { id: "a", text: "Between the transport and application layers", why: "Correct. TLS sits above TCP and secures application data." },
+        { id: "b", text: "The physical layer", why: "This deals with signals and media." },
+        { id: "c", text: "The data link layer", why: "This deals with frames on a local network." },
+        { id: "d", text: "The network layer", why: "Network-layer encryption is IPsec, not TLS." },
+      ],
+      answer: "a",
+      explanation: "TLS is often described as working at the session or presentation layers.",
+      concept: "TLS and the OSI model", objective: "Apply network security concepts.",
+    },
+    {
+      id: "cissp-006", version: 1, topic: "d5", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A user logs in with a password and a code from a phone app. Which factors are being used?",
+      choices: [
+        { id: "a", text: "Something you know and something you have", why: "Correct. The password is knowledge; the phone is possession." },
+        { id: "b", text: "Two things you know", why: "The phone app code depends on a device you have." },
+        { id: "c", text: "Something you are and something you know", why: "No biometric is used." },
+        { id: "d", text: "Somewhere you are only", why: "Location isn't being checked." },
+      ],
+      answer: "a",
+      explanation: "Multi-factor authentication combines different factor types.",
+      concept: "Authentication factor types", objective: "Apply identity and access management controls.",
+    },
+    {
+      id: "cissp-007", version: 1, topic: "d6", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "Before starting a penetration test, what is the most important thing to obtain?",
+      choices: [
+        { id: "a", text: "Written authorisation and an agreed scope from management", why: "Correct. Without written permission, testing may be illegal." },
+        { id: "b", text: "The latest attack tools", why: "Tools matter less than authorisation." },
+        { id: "c", text: "Passwords for every user", why: "This isn't required and would be a risk." },
+        { id: "d", text: "A press release", why: "Testing is usually confidential." },
+      ],
+      answer: "a",
+      explanation: "Rules of engagement define scope, timing and limits.",
+      concept: "Penetration test authorisation", objective: "Plan security assessments.",
+    },
+    {
+      id: "cissp-008", version: 1, topic: "d7", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "During incident response, which step should come immediately after detecting and analysing an incident?",
+      choices: [
+        { id: "a", text: "Containment", why: "Correct. Contain the incident to limit damage before eradication and recovery." },
+        { id: "b", text: "Lessons learned", why: "This comes at the end." },
+        { id: "c", text: "Recovery", why: "Recovery follows containment and eradication." },
+        { id: "d", text: "Ignore it until the next audit", why: "Incidents need prompt action." },
+      ],
+      answer: "a",
+      explanation: "A common sequence: preparation, detection and analysis, containment, eradication, recovery, lessons learned.",
+      concept: "Incident response phases", objective: "Manage security incidents.",
+    },
+    {
+      id: "cissp-009", version: 1, topic: "d7", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A business can tolerate losing at most 4 hours of data. Which metric describes this?",
+      choices: [
+        { id: "a", text: "Recovery point objective (RPO)", why: "Correct. RPO is the maximum acceptable data loss, measured in time." },
+        { id: "b", text: "Recovery time objective (RTO)", why: "RTO is how quickly a service must be restored." },
+        { id: "c", text: "Mean time between failures", why: "This measures reliability." },
+        { id: "d", text: "Maximum tolerable downtime only", why: "This is about outage duration, not data loss." },
+      ],
+      answer: "a",
+      explanation: "RPO drives backup frequency.",
+      concept: "Recovery objectives", objective: "Apply business continuity concepts.",
+    },
+    {
+      id: "cissp-010", version: 1, topic: "d8", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "What is the most effective way to prevent SQL injection in a web application?",
+      choices: [
+        { id: "a", text: "Use parameterised queries (prepared statements)", why: "Correct. They separate code from data so input can't change the query." },
+        { id: "b", text: "Hide error messages only", why: "This reduces information leakage but doesn't stop injection." },
+        { id: "c", text: "Use a longer database password", why: "This doesn't address injection." },
+        { id: "d", text: "Rely on client-side validation alone", why: "Client-side checks are easily bypassed." },
+      ],
+      answer: "a",
+      explanation: "Combine parameterised queries with server-side validation and least privilege.",
+      concept: "Preventing SQL injection", objective: "Apply secure coding practices.",
+    },
+  ],
+};

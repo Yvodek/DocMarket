@@ -46,6 +46,10 @@ import { usmle } from "./banks/usmle";
 import { usmleStep1 } from "./banks/usmle-step-1";
 import { usmleStep2Ck } from "./banks/usmle-step-2-ck";
 import { usmleStep3 } from "./banks/usmle-step-3";
+import { gmat } from "./banks/gmat";
+import { cissp } from "./banks/cissp";
+import { pmp } from "./banks/pmp";
+import { prince2Foundation } from "./banks/prince2-foundation";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
@@ -96,6 +100,10 @@ export const banks: Record<string, QuestionBank> = {
   [usmleStep1.examSlug]: usmleStep1,
   [usmleStep2Ck.examSlug]: usmleStep2Ck,
   [usmleStep3.examSlug]: usmleStep3,
+  [gmat.examSlug]: gmat,
+  [cissp.examSlug]: cissp,
+  [pmp.examSlug]: pmp,
+  [prince2Foundation.examSlug]: prince2Foundation,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];

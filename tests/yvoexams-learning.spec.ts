@@ -127,7 +127,7 @@ test("homepage sample question and practice links", async ({ page }) => {
   await sample.getByRole("button", { name: "Check answer" }).click();
   await expect(sample.locator(".feedback")).toContainText("Correct");
   await expect(sample.getByRole("link", { name: "Keep practising →" })).toHaveAttribute("href", "/exams/nclex-rn/practice");
-  await expect(page.locator("#practice .practice-cards a")).toHaveCount(48); // 47 practice banks + dashboard
+  await expect(page.locator("#practice .practice-cards a")).toHaveCount(52); // 51 practice banks + dashboard
   expect(errors).toEqual([]);
 });
 
@@ -186,6 +186,10 @@ for (const [slug, fact, topic] of [
   ["usmle-step-1", "Up to 280 multiple-choice questions", "Disciplines: pathology, physiology"],
   ["usmle-step-2-ck", "Up to 318 multiple-choice questions", "Physician tasks: diagnosis, management"],
   ["usmle-step-3", "Two days: Foundations of Independent Practice and Advanced Clinical Medicine", "Computer-based case simulations"],
+  ["gmat", "64 questions in 2 hours 15 minutes", "Data Insights: data sufficiency"],
+  ["cissp", "700 out of 1,000", "Identity and Access Management (IAM)"],
+  ["pmp", "People, Process, Business Environment", "Business Environment: delivering value"],
+  ["prince2-foundation", "36 out of 60 (60%)", "7 practices: business case"],
 ] as const) {
   test(`new guide ${slug}: facts, blueprint, unreviewed noindex, working practice`, async ({ page }) => {
     const errors = trackErrors(page);
@@ -194,7 +198,7 @@ for (const [slug, fact, topic] of [
     await expect(page.locator("#blueprint")).toContainText(topic);
     await expect(page.locator("#sources")).toContainText("Awaiting review by a subject expert");
     // Guides written without reading the official site must say so.
-    const unverified = slug.startsWith("usmle");
+    const unverified = slug.startsWith("usmle") || ["gmat", "cissp", "pmp", "prince2-foundation"].includes(slug);
     await expect(page.locator("#sources")).toContainText(unverified ? "could not be checked directly" : "Facts checked against the official sources");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     await page.getByRole("link", { name: /Start free practice/ }).click();
