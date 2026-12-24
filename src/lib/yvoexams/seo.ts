@@ -10,6 +10,8 @@ import type { Question } from "./learning/types";
 /** Stand-alone articles that also go in the exam sitemap. */
 export const HUB_PAGES = [
   { path: "/exams/online-proctored-exams", updated: "2026-12-24" },
+  { path: "/exams/how-to-study-for-an-exam", updated: "2026-12-24" },
+  { path: "/exams/failed-exam-retake-plan", updated: "2026-12-24" },
 ] as const;
 
 export const guideTitle = (name: string) => `${name} Exam Guide: Passing Score, Format & Free Practice Questions`;
@@ -36,3 +38,7 @@ export function sampleQuestions(questions: Question[], count = 3): Question[] {
   }
   return picked;
 }
+
+/** URL slug for an exam category, e.g. "Healthcare & Nursing" -> "healthcare-nursing". */
+export const categorySlug = (name: string) => name.toLowerCase().replace(/&/g, " ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const categoryPath = (name: string) => `/exams/category/${categorySlug(name)}`;

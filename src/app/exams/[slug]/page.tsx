@@ -7,7 +7,7 @@ import { getBank, practicePath } from "@/lib/yvoexams/learning";
 import { INTAKE, PROGRAMME, YVO_BRAND, clip, examKeywords } from "@/lib/yvoexams/config";
 import { JsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo/jsonld";
 import { absoluteUrl } from "@/lib/config/site";
-import { guideTitle } from "@/lib/yvoexams/seo";
+import { categoryPath, guideTitle } from "@/lib/yvoexams/seo";
 
 // Every exam page is pre-rendered at build time. Unknown slugs reach this page and
 // call notFound(), so they get the YvoExams 404 (exams/not-found.tsx). With
@@ -140,6 +140,7 @@ export default async function ExamPage({ params }: PageProps<"/exams/[slug]">) {
     <>
       <JsonLd data={breadcrumbJsonLd([
         { name: "Exams", path: "/exams" },
+        { name: exam.field, path: categoryPath(exam.field) },
         { name: exam.name, path: examPath(exam) },
       ])} />
       {faqs.length ? <JsonLd data={faqJsonLd(faqs)} /> : null}
@@ -160,8 +161,7 @@ export default async function ExamPage({ params }: PageProps<"/exams/[slug]">) {
           <nav className="crumbs" aria-label="Breadcrumb">
             <ol>
               <li><Link href="/exams">Exams</Link></li>
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- YvoShell turns /exams#... into a client navigation */}
-              <li><a href="/exams#catalogue">{exam.field}</a></li>
+              <li><Link href={categoryPath(exam.field)}>{exam.field}</Link></li>
               <li aria-current="page">{exam.name}</li>
             </ol>
           </nav>
@@ -243,7 +243,7 @@ export default async function ExamPage({ params }: PageProps<"/exams/[slug]">) {
       {related.length ? (
         <section className="section alt">
           <div className="wrap">
-            <div className="section-head"><div><div className="eyebrow">Related exams</div><h2>More {exam.field} exams</h2></div></div>
+            <div className="section-head"><div><div className="eyebrow">Related exams</div><h2>More {exam.field} exams</h2></div><p><Link href={categoryPath(exam.field)}>See all {exam.field} exams →</Link></p></div>
             <div className="related-grid">
               {related.map((e) => (
                 <Link key={e.slug} href={examPath(e)} className="exam">

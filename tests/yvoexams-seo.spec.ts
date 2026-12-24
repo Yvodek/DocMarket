@@ -44,3 +44,31 @@ test("online proctored exams guide renders, links to exam guides and is indexabl
   expect(await jsonLdTypes(page)).toEqual(expect.arrayContaining(["FAQPage", "Article"]));
   await expect(page.locator(".footer-links a", { hasText: "Online proctored exams" })).toHaveCount(1);
 });
+
+test("category page lists every exam in the field with guide and practice links", async ({ page }) => {
+  await page.goto("/exams/category/information-technology");
+  await expect(page.locator("h1")).toContainText("Information Technology");
+  await expect(page.locator(".cat-exam")).toHaveCount(8);
+  await expect(page.locator(".cat-exam h3 a", { hasText: "CISA" })).toHaveAttribute("href", "/exams/cisa");
+  await expect(page.locator(".programme-price")).toHaveText("$400");
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  const res = await page.request.get("/exams/category/not-a-field");
+  expect(res.status()).toBe(404);
+});
+
+test("guide breadcrumb links to its category; homepage links every category", async ({ page }) => {
+  await page.goto("/exams/cpc");
+  await expect(page.locator(".crumbs a", { hasText: "Healthcare & Nursing" })).toHaveAttribute("href", "/exams/category/healthcare-nursing");
+  await page.goto("/exams");
+  await expect(page.locator(".browse-fields a")).toHaveCount(9);
+});
+
+test("study plans and retake pages render with real retake rules", async ({ page }) => {
+  await page.goto("/exams/how-to-study-for-an-exam");
+  await expect(page.locator("#one-day")).toContainText("If you have one day");
+  await page.goto("/exams/failed-exam-retake-plan");
+  await expect(page.locator(".retake-row", { hasText: "Series 7" })).toContainText("19 January 2027");
+  const xml = await (await page.request.get("/exams/sitemap.xml")).text();
+  expect(xml).toContain("/exams/category/healthcare-nursing</loc>");
+  expect(xml).toContain("/exams/failed-exam-retake-plan</loc>");
+});

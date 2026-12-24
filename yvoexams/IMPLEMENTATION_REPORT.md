@@ -442,3 +442,23 @@ The owner asked for continued SEO work, approached as a student looking for help
   - The homepage has `ItemList` structured data of all exam guides.
 - **Deliberately not targeted:** searches like "take my exam for me" or "pay someone to take my proctored exam". Those are requests to cheat, which exam bodies treat as fraud. Targeting them would contradict the site's standards and risk penalties.
 - **Tests:** `tests/yvoexams-seo.spec.ts` (4 tests).
+
+## Batch 23 and SEO round 2 (2026-12-24)
+
+**New exams:** CPC (medical coding), CNA, NCE (counselling) and ASWB (social work), each with a guide and a practice bank of 12 original questions. The catalogue now has 74 exams.
+
+- **CPC:** AAPC confirmed price from $425, online with a live remote proctor or test centre, 36 CEUs every 2 years, CPC-A. The 100 questions, 4 hours and 70% pass mark are from general knowledge.
+- **NCE:** NBCC page and content outline: 200 questions (160 scored), 3 h 45 min, six domain weights. A 2027 version has been announced.
+- **ASWB:** 122 questions (110 scored), 4 hours, US$230/US$260, Pearson centres.
+- **CNA:** the vendor pages returned 404, so the guide is written from general knowledge (`unverified: true`) and says details vary by state.
+
+**SEO round 2**, following the owner's master SEO brief. The evidence is in `yvoexams/SEO_KEYWORD_MAP.md`: Google autocomplete, with no invented volumes.
+
+- **Category landing pages, `/exams/category/[field]` (9 pages).** Each lists every exam in the field with key facts, guide and free-practice links, services, FAQs (with FAQPage data) and the Guaranteed Pass card with the approved pricing and wording.
+  - Linked from a "Browse by field" row on the homepage, from guide breadcrumbs (visible and structured data) and from "See all [field] exams" in the related-exams section.
+- **New page: `/exams/how-to-study-for-an-exam`.** Study plans for one day, three days, a week, two weeks and a month, plus evidence-based study methods. Matches the "how to study for an exam in…" autocomplete pattern.
+- **New page: `/exams/failed-exam-retake-plan`.** A three-step retake plan, plus a "retake rules by exam" list pulled from each guide's retakes section. Matches the "failed my exam" and "how to pass after failing" searches.
+- The footer links to both new pages. The exam sitemap includes the category and article pages.
+- **Deliberately not built:** institution pages (no real content, and an affiliation risk) and pages targeting proxy test-taking searches. Reasons are in the keyword map.
+- **Needs the owner:** Google Search Console (Google account access) to measure real queries and impressions.
+- **Tests:** 3 more in `tests/yvoexams-seo.spec.ts`, 100 browser tests in total.

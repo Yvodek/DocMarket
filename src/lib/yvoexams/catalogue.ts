@@ -46,7 +46,7 @@ export const categories: Category[] = [
   { name: "Information Technology", short: "Technology", desc: "IT, cloud, networking and cybersecurity", exams: "CompTIA · Cisco · AWS · Azure · CISSP", icon: "⌘" },
   { name: "Academic", short: "Academic", desc: "School-leaving, admissions and university exams", exams: "SAT · ACT · AP · GRE · A-levels · IB · GED", icon: "▤" },
   { name: "Languages", short: "Languages", desc: "International language proficiency tests", exams: "IELTS · TOEFL · PTE · OET · Duolingo", icon: "文" },
-  { name: "Professional Certifications", short: "Certifications", desc: "Credentials across industries and occupations", exams: "PMP · SHRM · PRINCE2 · Safety", icon: "✓" },
+  { name: "Professional Certifications", short: "Certifications", desc: "Credentials across industries and occupations", exams: "PMP · SHRM · PRINCE2 · NCE · ASWB", icon: "✓" },
 ];
 
 const H: CategoryName = "Healthcare & Nursing";
@@ -82,6 +82,8 @@ export const exams: Exam[] = [
   { slug: "ccrn-adult", name: "CCRN (Adult)", field: H, note: "AACN critical care nursing certification", tag: "Nursing" },
   { slug: "dat", name: "DAT", field: H, note: "Dental Admission Test for US dental schools", tag: "Admissions" },
   { slug: "cen", name: "CEN", field: H, note: "Certified Emergency Nurse certification (BCEN)", tag: "Nursing" },
+  { slug: "cpc", name: "CPC (Medical Coding)", field: H, note: "AAPC Certified Professional Coder exam", tag: "Allied Health" },
+  { slug: "cna", name: "CNA Exam", field: H, note: "Certified Nursing Assistant state competency exam", tag: "Nursing" },
   { slug: "plab", name: "PLAB", field: H, note: "UK medical licensing assessment", tag: "Licensing" },
   { slug: "fe-exam", name: "FE / EIT", field: "Engineering", note: "Fundamentals of Engineering", tag: "Licensing" },
   { slug: "pe-exam", name: "PE", field: "Engineering", note: "Professional Engineer licensure", tag: "Licensing" },
@@ -119,6 +121,8 @@ export const exams: Exam[] = [
   { slug: "duolingo-english-test", name: "Duolingo English Test", field: "Languages", note: "Online English proficiency test for university admissions", tag: "International" },
   { slug: "celpip-general", name: "CELPIP-General", field: "Languages", note: "Canadian English test for permanent residence and citizenship", tag: "International" },
   { slug: "oet", name: "OET Medicine & Nursing", field: "Languages", note: "Occupational English Test for healthcare professionals", tag: "Healthcare" },
+  { slug: "nce", name: "NCE (Counseling)", field: "Professional Certifications", note: "National Counselor Examination for certification and licensure", tag: "Licensing" },
+  { slug: "aswb", name: "ASWB Social Work Exams", field: "Professional Certifications", note: "Social work licensing exams (Bachelors, Masters, Clinical)", tag: "Licensing" },
   { slug: "pmp", name: "PMP", field: "Professional Certifications", note: "Project Management Professional", tag: "Certification" },
   { slug: "shrm-cp", name: "SHRM-CP", field: "Professional Certifications", note: "Human resources certification", tag: "Certification" },
   { slug: "prince2-foundation", name: "PRINCE2 Foundation", field: "Professional Certifications", note: "Project management methodology certification", tag: "Certification" },

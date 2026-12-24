@@ -8,6 +8,8 @@ import { MobileMenu } from "./small-islands";
 // can reach them in one click.
 const FOOTER_GUIDES = [
   { href: "/exams/online-proctored-exams", label: "Online proctored exams" },
+  { href: "/exams/how-to-study-for-an-exam", label: "How to study for an exam" },
+  { href: "/exams/failed-exam-retake-plan", label: "Failed your exam?" },
   { href: "/exams/nclex-rn", label: "NCLEX-RN" },
   { href: "/exams/ati-teas", label: "ATI TEAS" },
   { href: "/exams/hesi-a2", label: "HESI A2" },

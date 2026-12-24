@@ -69,6 +69,10 @@ import { dat } from "./banks/dat";
 import { cen } from "./banks/cen";
 import { cisa } from "./banks/cisa";
 import { series7 } from "./banks/series-7";
+import { cpc } from "./banks/cpc";
+import { cna } from "./banks/cna";
+import { nce } from "./banks/nce";
+import { aswb } from "./banks/aswb";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
@@ -142,6 +146,10 @@ export const banks: Record<string, QuestionBank> = {
   [cen.examSlug]: cen,
   [cisa.examSlug]: cisa,
   [series7.examSlug]: series7,
+  [cpc.examSlug]: cpc,
+  [cna.examSlug]: cna,
+  [nce.examSlug]: nce,
+  [aswb.examSlug]: aswb,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];

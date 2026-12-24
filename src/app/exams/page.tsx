@@ -9,6 +9,7 @@ import { banks, practicePath } from "@/lib/yvoexams/learning";
 import Link from "next/link";
 import { JsonLd } from "@/lib/seo/jsonld";
 import { absoluteUrl } from "@/lib/config/site";
+import { categoryPath } from "@/lib/yvoexams/seo";
 
 export const metadata: Metadata = {
   title: { absolute: YVO_BRAND.title },
@@ -130,6 +131,10 @@ export default function YvoExamsHome() {
       </section>
 
       <CatalogueExplorer categories={categories} exams={examCards} />
+      <nav className="wrap browse-fields" aria-label="Browse exams by field" style={{ margin: "-44px auto 44px" }}>
+        <span>Browse by field:</span>
+        {categories.map((c) => <Link key={c.name} href={categoryPath(c.name)}>{c.short}</Link>)}
+      </nav>
 
       <section className="section alt" id="practice" aria-labelledby="practiceTitle">
         <div className="wrap">
