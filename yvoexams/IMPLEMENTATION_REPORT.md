@@ -247,3 +247,15 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Conflict noted:** the INBDE web page gives a $65 audit fee, but the 2027 guide says $105. The guide uses $105.
 - **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
 - **Tests:** 11 unit tests (27 banks) pass, and 46 browser tests pass against the production build (132 pages).
+
+## Guides batch 10 (2026-12-24)
+
+- **New guides and practice banks:**
+  - **NBCOT (OTR exam):** 180 items in 4 hours, the four domains (23/23/38/16%), the 300–600 scale with 450 to pass, the retake waiting periods (30/60/90 days), fees, Pearson delivery and the year-end testing blackout. 12 questions, including a select-three-of-six item.
+  - **ARRT (Radiography):** 200 scored and 30 pilot questions in 230 minutes, the 1–99 scale with 75 to pass, the three-attempts-in-three-years rule, the $225 fee, Pearson delivery, and the content specifications for both 2022 and March 1, 2027. The catalogue entry covers all ARRT disciplines; the guide says clearly that it covers Radiography. 12 questions.
+  - **CBAP:** 120 scenario questions in 210 minutes, the six BABOK knowledge-area weightings, eligibility (7,500 hours, 900 hours in 4 knowledge areas, 35 professional development hours, 2 references), the 12-month term with 3 attempts, fees and recertification. 12 questions.
+- **Sources:** the NBCOT Certification Exam Handbook, the ARRT 2026 Primary Eligibility Pathway Handbook and both Radiography content specifications, and the IIBA CBAP Handbook (December 2026), all read in full from the official PDFs.
+- **Swapped out:** the PE exam (ncees.org returned HTTP 520) and ASCP BOC (ascp.org returned 403) could not be researched, so NBCOT, ARRT and CBAP replaced them.
+- **Left out:** the CBAP score scale and passing score (not published), and IIBA member and promotional pricing, which conflicts across IIBA pages.
+- **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
+- **Tests:** 11 unit tests (30 banks) pass, and 49 browser tests pass against the production build (135 pages).
