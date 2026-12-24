@@ -61,6 +61,10 @@ import { mcat } from "./banks/mcat";
 import { duolingoEnglishTest } from "./banks/duolingo-english-test";
 import { comptiaNetworkPlus } from "./banks/comptia-network-plus";
 import { ptce } from "./banks/ptce";
+import { ged } from "./banks/ged";
+import { praxisCore } from "./banks/praxis-core";
+import { ccrnAdult } from "./banks/ccrn-adult";
+import { celpipGeneral } from "./banks/celpip-general";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
@@ -126,6 +130,10 @@ export const banks: Record<string, QuestionBank> = {
   [duolingoEnglishTest.examSlug]: duolingoEnglishTest,
   [comptiaNetworkPlus.examSlug]: comptiaNetworkPlus,
   [ptce.examSlug]: ptce,
+  [ged.examSlug]: ged,
+  [praxisCore.examSlug]: praxisCore,
+  [ccrnAdult.examSlug]: ccrnAdult,
+  [celpipGeneral.examSlug]: celpipGeneral,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];

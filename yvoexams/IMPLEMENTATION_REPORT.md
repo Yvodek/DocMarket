@@ -401,3 +401,11 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Duolingo English Test:** the official pages didn't render for automated reading, so the guide was written from general knowledge (`unverified: true`) and leaves out the fee.
 - **Network+ and PTCE delivery and renewal details** (online option, 3-year renewal, Pearson VUE) were added from general knowledge.
 - **Test count updates:** 62 exam cards, 63 practice cards, 7 IT exams, 6 related exams. The IT category now fills all six related-exam slots.
+
+## Batch 21: GED, Praxis Core, CCRN (Adult), CELPIP-General (2026-12-24)
+
+- Four new catalogue exams, each with a guide and a practice bank of 12 original questions. The catalogue now has 66 exams and 66 banks.
+- **CCRN (Adult)** was checked on AACN's pages and in the CCRN Exam Handbook (November 2026): 150 questions (125 scored), 3 hours, 80/20 content split, eligibility hours, $260/$375 fees, PSI centres and the 3-year certification period.
+  - **Testing is suspended.** AACN suspended CCRN (Adult) testing in December 2026 after exam content was compromised, and expects to resume around the end of Q1 2027, at test centres only. The guide shows this in its "changes" section.
+  - The body-system weights are the commonly published outline (`unverified` isn't set, because the core facts were checked).
+- **GED, Praxis Core and CELPIP:** the official sites refused automated reading (TLS error, 404/redirect, 403), so these guides are written from general knowledge (`unverified: true`) and leave out fees.

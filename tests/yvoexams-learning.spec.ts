@@ -124,7 +124,7 @@ test("homepage sample question and practice links", async ({ page }) => {
   await sample.getByRole("button", { name: "Check answer" }).click();
   await expect(sample.locator(".feedback")).toContainText("Correct");
   await expect(sample.getByRole("link", { name: "Keep practising →" })).toHaveAttribute("href", "/exams/nclex-rn/practice");
-  await expect(page.locator("#practice .practice-cards a")).toHaveCount(63); // 62 practice banks + dashboard
+  await expect(page.locator("#practice .practice-cards a")).toHaveCount(67); // 66 practice banks + dashboard
   expect(errors).toEqual([]);
 });
 
@@ -198,6 +198,10 @@ for (const [slug, fact, topic] of [
   ["duolingo-english-test", "10 to 160", "Speaking"],
   ["comptia-network-plus", "720 on a scale of 100 to 900", "Network troubleshooting"],
   ["ptce", "1,400", "Order Entry and Processing"],
+  ["ged", "100 to 200; 145 to pass", "Social Studies"],
+  ["praxis-core", "56 selected-response questions, 85 minutes", "Mathematics"],
+  ["ccrn-adult", "150 multiple-choice (125 scored, 25 unscored)", "Multisystem"],
+  ["celpip-general", "1 to 12, matching CLB levels", "Speaking"],
 ] as const) {
   test(`new guide ${slug}: facts, blueprint, reviewed and indexable, working practice`, async ({ page }) => {
     const errors = trackErrors(page);

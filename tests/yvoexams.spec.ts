@@ -138,7 +138,7 @@ for (const vp of [{ name: "desktop", width: 1440, height: 900 }, { name: "tablet
       const errors = trackErrors(page);
       await page.goto("/exams");
       await expect(page.locator(".category-grid .category")).toHaveCount(9);
-      await expect(page.locator(".exam-grid a.exam")).toHaveCount(62); // every exam page linked in the HTML
+      await expect(page.locator(".exam-grid a.exam")).toHaveCount(66); // every exam page linked in the HTML
       await page.locator(".category-grid .category", { hasText: "Information Technology" }).click();
       await expect(page.locator(".exam-grid a.exam")).toHaveCount(7);
       await page.locator(".exam-grid a.exam", { hasText: "CompTIA A+" }).click();
