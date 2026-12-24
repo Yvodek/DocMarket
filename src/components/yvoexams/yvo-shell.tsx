@@ -1,13 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition, type FormEvent, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import { categories, exams } from "@/lib/yvoexams/catalogue";
 import { PROGRAMME, WHATSAPP_NUMBER } from "@/lib/yvoexams/config";
+import { submitExamEnquiry } from "@/app/exams/actions";
 
 type Interest = "programme" | "tutoring" | "general";
 type Method = "email" | "whatsapp" | "phone";
-type Fields = "name" | "email" | "exam" | "phone" | "consent";
+type Fields = "name" | "email" | "exam" | "phone" | "consent" | "message";
+const FIELD_ORDER: Fields[] = ["name", "email", "exam", "phone", "consent", "message"];
+const FIELD_ID: Record<Fields, string> = { name: "eqName", email: "eqEmail", exam: "eqExam", phone: "eqPhone", consent: "eqConsent", message: "eqMessage" };
 type Sent = { name: string; email: string; exam: string; interest: Interest; method: Method };
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -55,6 +58,8 @@ export function YvoShell() {
   const [method, setMethod] = useState<Method>("email");
   const [errors, setErrors] = useState<Partial<Record<Fields, string>>>({});
   const [sent, setSent] = useState<Sent | null>(null);
+  const [submitError, setSubmitError] = useState("");
+  const [pending, startSubmit] = useTransition();
   const [info, setInfo] = useState<{ title: string; text: string } | null>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -66,6 +71,7 @@ export function YvoShell() {
     if (!document.querySelector(".yvo .modal-backdrop.show")) lastFocus.current = document.activeElement as HTMLElement;
     setInfo(null);
     setErrors({});
+    setSubmitError("");
     setSent(null);
     setInterest(nextInterest);
     setMethod("email");
@@ -149,10 +155,9 @@ export function YvoShell() {
     }
     if (!fd.get("consent")) next.consent = "Please confirm we may contact you.";
     setErrors(next);
-    const firstBad = (["name", "email", "exam", "phone", "consent"] as Fields[]).find((k) => next[k]);
+    const firstBad = FIELD_ORDER.find((k) => next[k]);
     if (firstBad) {
-      const id = { name: "eqName", email: "eqEmail", exam: "eqExam", phone: "eqPhone", consent: "eqConsent" }[firstBad];
-      document.getElementById(id)?.focus();
+      document.getElementById(FIELD_ID[firstBad])?.focus();
       return null;
     }
     return { name: v("name"), email: v("email"), exam: v("exam"), interest, method };
@@ -160,8 +165,25 @@ export function YvoShell() {
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (pending) return;
+    setSubmitError("");
     const data = validate(e.currentTarget);
-    if (data) setSent(data); // Prototype: nothing is sent or stored yet.
+    if (!data) return;
+    const fd = new FormData(e.currentTarget);
+    fd.set("sourcePath", location.pathname);
+    startSubmit(async () => {
+      try {
+        const res = await submitExamEnquiry(fd);
+        if (res.ok) { setSent(data); return; }
+        if (res.fieldErrors && Object.keys(res.fieldErrors).length) {
+          setErrors(res.fieldErrors);
+          const first = FIELD_ORDER.find((k) => res.fieldErrors?.[k]);
+          if (first) document.getElementById(FIELD_ID[first])?.focus();
+        } else setSubmitError(res.error);
+      } catch {
+        setSubmitError("We couldn't reach the server. Check your connection and try again.");
+      }
+    });
   }
 
   const errorCount = Object.values(errors).filter(Boolean).length;
@@ -222,20 +244,22 @@ export function YvoShell() {
                   </select>
                 </label>
                 <label hidden={method === "email"}>Phone / WhatsApp number<input id="eqPhone" name="phone" type="tel" autoComplete="tel" placeholder="Include country code, e.g. +1 555 000 0000" {...err("phone")} onInput={clearOnInput("phone")} /><span className="field-error" id="phoneErr">{errors.phone}</span></label>
-                <textarea id="eqMessage" name="message" placeholder="Anything else? Your exam date, previous attempts or topics you find hard (optional)" aria-label="Message (optional)" />
+                <textarea id="eqMessage" name="message" maxLength={2000} placeholder="Anything else? Your exam date, previous attempts or topics you find hard (optional)" aria-label="Message (optional)" {...err("message")} onInput={clearOnInput("message")} />{errors.message && <span className="field-error" id="messageErr" style={{ gridColumn: "1 / -1" }}>{errors.message}</span>}
+                <label className="hp-field" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
               </div>
               <label className="consent"><input type="checkbox" id="eqConsent" name="consent" {...err("consent")} onChange={clearOnInput("consent")} /><span>I agree to be contacted about this enquiry. <span className="field-error" id="consentErr">{errors.consent}</span></span></label>
               {errorCount > 0 && <div className="form-error-summary" role="alert">Please fix {errorCount} {errorCount === 1 ? "field" : "fields"} to continue.</div>}
-              <div className="modal-actions"><button className="btn" type="submit">Talk to an Expert →</button><button className="btn secondary" type="button" onClick={closeAll}>Cancel</button></div>
-              <p className="form-hint" style={{ fontSize: 11, color: "var(--muted)" }}>Prototype: this form isn&apos;t connected yet, so nothing is sent or stored.</p>
+              {submitError && <div className="form-error-summary" role="alert" id="enquirySubmitError">{submitError}</div>}
+              <div className="modal-actions"><button className="btn" type="submit" disabled={pending} aria-busy={pending || undefined}>{pending ? "Sending…" : "Talk to an Expert →"}</button><button className="btn secondary" type="button" onClick={closeAll}>Cancel</button></div>
+              <p className="form-hint" style={{ fontSize: 11, color: "var(--muted)" }}>We use these details only to reply to this enquiry.</p>
             </form>
           </div>
           {sent && (
             <div className="enquiry-success" id="enquirySuccess">
               <div className="success-mark" aria-hidden="true">✓</div>
-              <h4 ref={successRef} tabIndex={-1}>Your enquiry is ready</h4>
-              <p>Thanks, {sent.name.split(" ")[0]}. Here&apos;s your enquiry about <b>{INTEREST_LABEL[sent.interest]}</b> for <b>{sent.exam}</b>. An expert would contact you by {METHOD_LABEL[sent.method]}.</p>
-              <div className="guarantee-note">Prototype preview: your enquiry has <b>not</b> been sent. On the live site, it will go to an expert and you&apos;ll get a confirmation by email.</div>
+              <h4 ref={successRef} tabIndex={-1}>Your enquiry has been sent</h4>
+              <p>Thanks, {sent.name.split(" ")[0]}. Here&apos;s your enquiry about <b>{INTEREST_LABEL[sent.interest]}</b> for <b>{sent.exam}</b>. An expert will contact you by {METHOD_LABEL[sent.method]}.</p>
+              <div className="guarantee-note">You haven&apos;t paid or committed to anything. The expert will take you through the full terms before anything is agreed.</div>
               <div className="modal-actions">
                 {WHATSAPP_NUMBER && <button className="btn" type="button" onClick={() => openWhatsApp(`Hello, I'm ${sent.name}. I'd like to talk to an expert about ${sent.interest === "programme" ? "the Guaranteed Pass Programme" : "exam preparation"} for ${sent.exam}.`)}>Continue on WhatsApp →</button>}
                 <button className="btn secondary" type="button" onClick={closeAll}>Done</button>

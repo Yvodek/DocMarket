@@ -49,3 +49,100 @@
 @media(max-width:650px){
  .yvo .exam-services,.yvo .related-grid{grid-template-columns:1fr}
 }
+
+/* Enquiry honeypot: off-screen for people, still present for bots. */
+.yvo .hp-field{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+.yvo .modal-actions .btn:disabled{opacity:.7;cursor:progress}
+
+/* ---- Exam guides ---- */
+.yvo .exam-hero.compact{padding:34px 0 36px}
+.yvo .inline-link{color:var(--green)}
+.yvo .inline-link:hover{text-decoration:underline}
+.yvo .content-card h3{font-size:15px;margin:18px 0 6px;color:var(--text)}
+.yvo .content-card ol{padding-left:20px}
+.yvo .toc ol{display:flex;flex-wrap:wrap;gap:8px 18px;list-style:none;padding:0;margin:10px 0 0;font-size:13px}
+.yvo .toc a{color:var(--muted)}.yvo .toc a:hover{color:var(--green)}
+.yvo .notice-card.changes ul{margin:6px 0 0;padding-left:18px;list-style:disc}
+.yvo .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+.yvo .facts div{background:#0c1210;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.yvo .facts dt{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--subtle);font-weight:800}
+.yvo .facts dd{margin:4px 0 0;font-size:13px;color:var(--text)}
+.yvo .stat-row{grid-template-columns:repeat(4,minmax(0,1fr))}.yvo .stat-row dd{font-size:22px;font-weight:800}
+.yvo .blueprint{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+.yvo .blueprint th,.yvo .blueprint td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);color:var(--muted)}
+.yvo .blueprint thead th{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--subtle)}
+.yvo .blueprint td:last-child{color:var(--text);font-weight:700;white-space:nowrap}
+.yvo .blueprint caption{text-align:left;font-size:11px;color:var(--subtle);padding-bottom:6px}
+.yvo .timeline{list-style:none;padding:0;display:grid;gap:8px}
+.yvo .timeline li{display:grid;grid-template-columns:150px 1fr;gap:12px;background:#0c1210;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--muted)}
+.yvo .timeline b{color:var(--green)}
+.yvo .practice-cta{display:flex;gap:20px;align-items:center;justify-content:space-between;border-color:#2a9c5c;background:linear-gradient(145deg,#14271c,#111816)}
+.yvo .practice-cta h2{margin:8px 0 6px}
+
+/* ---- Practice engine ---- */
+.yvo .practice{display:grid;gap:18px;max-width:880px}
+.yvo .practice h2{font-size:22px;letter-spacing:-.4px;margin:8px 0 10px}
+.yvo .practice h2:focus{outline:none}
+.yvo .mode-grid{border:0;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.yvo .mode{display:grid;gap:4px;border:1px solid var(--line);background:#0c1210;border-radius:14px;padding:14px;cursor:pointer;transition:.2s}
+.yvo .mode:hover,.yvo .mode.selected{border-color:#2a9c5c;background:#12201a}
+.yvo .mode input{position:absolute;opacity:0;pointer-events:none}
+.yvo .mode:has(input:focus-visible){outline:2px solid var(--green);outline-offset:2px}
+.yvo .mode b{font-size:14px}.yvo .mode span{font-size:12px;color:var(--muted)}
+.yvo .custom-opts fieldset{border:0;padding:0;margin:0 0 12px}
+.yvo .custom-opts legend{font-size:12px;color:var(--muted);margin-bottom:8px}
+.yvo .topic-checks{display:flex;flex-wrap:wrap;gap:8px}
+.yvo .topic-checks label{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.yvo .run-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.yvo .run-meta{font-size:12px;color:var(--subtle)}
+.yvo .timer{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;color:var(--green)}.yvo .timer.low{color:#ffb27a}
+.yvo .run-progress{height:4px;background:#0c1210;border-radius:4px;margin:12px 0 6px;overflow:hidden}
+.yvo .run-progress span{display:block;height:100%;background:var(--green);transition:width .3s}
+.yvo .q-stem{font-size:18px;line-height:1.55;font-weight:600;letter-spacing:0}
+.yvo .exhibit{max-width:520px}.yvo .exhibit th{font-weight:600}
+.yvo .choices{border:0;padding:0;margin:14px 0;display:grid;gap:8px}
+.yvo .choice{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:#0c1210;border-radius:12px;padding:13px 14px;cursor:pointer;font-size:14px;transition:.15s}
+.yvo .choice:hover{border-color:#397b55}
+.yvo .choice.selected{border-color:var(--green);background:#12201a}
+.yvo .choice.right{border-color:var(--green);background:#0f2a1b}
+.yvo .choice.wrong{border-color:#c0583f;background:#2a1511}
+.yvo .choice input{margin-top:3px;accent-color:var(--green)}
+.yvo .numeric{display:grid;gap:6px;font-size:12px;color:var(--muted);max-width:260px;margin:14px 0}
+.yvo .numeric input{border:1px solid var(--line);background:#0b110e;color:var(--text);padding:12px;border-radius:10px;font-size:16px}
+.yvo .run-actions .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.yvo .flag.on{border-color:#f0d58b;color:#f0d58b}
+.yvo .q-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.yvo .q-nav button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#0c1210;color:var(--muted);cursor:pointer;font-size:12px}
+.yvo .q-nav button.done{border-color:#2a9c5c;color:var(--text)}
+.yvo .q-nav button.flagged{box-shadow:inset 0 -3px 0 #f0d58b}
+.yvo .q-nav button[aria-current]{background:var(--green);color:#06130b;border-color:var(--green)}
+.yvo .feedback{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px;background:#0d1310;font-size:14px;color:var(--muted)}
+.yvo .feedback.is-correct{border-color:#2a9c5c}.yvo .feedback.is-wrong{border-color:#7a4436}
+.yvo .feedback-verdict{margin-top:0;color:var(--text)}
+.yvo .feedback h4{font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--subtle);margin:14px 0 6px}
+.yvo .why-list{list-style:none;padding:0;display:grid;gap:8px;margin:0}
+.yvo .why-list li{display:grid;gap:3px;border-left:3px solid #5a3a32;padding:4px 0 4px 12px}
+.yvo .why-list li.right{border-left-color:var(--green)}
+.yvo .why-list b{color:var(--text);font-weight:600}.yvo .why-list em{font-size:12px;color:var(--subtle)}
+.yvo .steps{margin:0;padding-left:20px}
+.yvo .learn-meta{display:grid;gap:6px;margin:14px 0 0;font-size:13px}
+.yvo .learn-meta div{display:grid;grid-template-columns:150px 1fr;gap:10px}
+.yvo .learn-meta dt{color:var(--subtle)}.yvo .learn-meta dd{margin:0;color:var(--text)}
+.yvo .bar{display:inline-block;min-width:44px;padding:2px 8px;border-radius:6px;background:linear-gradient(90deg,#1f6e43 var(--w),#0c1210 var(--w));border:1px solid var(--line)}
+.yvo .review-item summary{font-size:13px}
+.yvo .dash-head{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.yvo .dash-head h2{margin:0}
+.yvo .timeline.plan li{grid-template-columns:200px 1fr}
+@media(max-width:720px){
+  .yvo .facts,.yvo .stat-row{grid-template-columns:1fr 1fr}
+  .yvo .timeline li,.yvo .timeline.plan li,.yvo .learn-meta div{grid-template-columns:1fr;gap:4px}
+  .yvo .practice-cta{display:block}.yvo .practice-cta .btn{margin-top:12px}
+  .yvo .q-stem{font-size:16px}
+}
+.yvo .practice-home{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.yvo .practice-cards{display:grid;gap:12px}
+.yvo .sample-q .q-stem{font-size:16px}
+@media(max-width:900px){.yvo .practice-home{grid-template-columns:1fr}}
+.yvo .school-chip{border-style:solid;color:var(--muted);font-weight:700;white-space:nowrap}
+.yvo #institutionsNotice b{color:var(--text)}
+.yvo #institutionsNotice{font-size:12px;max-width:760px;margin:14px auto 0;line-height:1.6}

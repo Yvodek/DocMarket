@@ -58,6 +58,7 @@ const NAV: NavItem[] = [
   { href: "/admin/classes", label: "Classes", icon: GraduationCap, permission: "classes.view" },
   { href: "/admin/instructors", label: "Instructors", icon: UserSquare, permission: "instructors.manage" },
   { href: "/admin/bookings", label: "Bookings", icon: CalendarCheck, permission: "bookings.view" },
+  { href: "/admin/exam-enquiries", label: "Exam enquiries", icon: GraduationCap, permission: "bookings.view" },
   { href: "/admin/guide-sales", label: "Guide sales & payments", icon: BookOpen, permission: "settings.manage" },
   { href: "/admin/media", label: "Media", icon: ImageIcon, permission: "media.view" },
   { href: "/admin/analytics", label: "Analytics", icon: BarChart3, permission: "analytics.view" },

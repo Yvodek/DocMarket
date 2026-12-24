@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { categories, exams } from "@/lib/yvoexams/catalogue";
-import { PROGRAMME, YVO_BRAND } from "@/lib/yvoexams/config";
+import { INSTITUTIONS, INSTITUTIONS_NOTICE, PROGRAMME, YVO_BRAND } from "@/lib/yvoexams/config";
 import { HeroOrbit } from "@/components/yvoexams/hero-orbit";
 import { CatalogueExplorer } from "@/components/yvoexams/catalogue-explorer";
 import { CountUp, MarqueeToggle } from "@/components/yvoexams/small-islands";
+import { SampleQuestion } from "@/components/yvoexams/practice-engine";
+import { banks, practicePath } from "@/lib/yvoexams/learning";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: { absolute: YVO_BRAND.title },
@@ -109,15 +112,46 @@ export default function YvoExamsHome() {
 
       <section className="trusted" aria-labelledby="trustedTitle">
         <div className="wrap">
-          <h2 className="trusted-label" id="trustedTitle">Trusted by students from</h2>
+          <h2 className="trusted-label" id="trustedTitle">We work with students from schools such as</h2>
           <Marquee duration="40s">
-            {Array.from({ length: 8 }, (_, i) => <div className="logo-chip" key={i}><span aria-hidden="true">◇</span>Institution placeholder</div>)}
+            {INSTITUTIONS.map((name) => <div className="logo-chip school-chip" key={name}><span aria-hidden="true">🎓</span>{name}</div>)}
           </Marquee>
-          <p className="trusted-note">Placeholder. Institution names and logos will appear only after they are verified and we have permission to show them. Showing a name does not mean the institution endorses or partners with us.</p>
+          <p className="trusted-note" id="institutionsNotice"><b>Not affiliated:</b> {INSTITUTIONS_NOTICE}</p>
         </div>
       </section>
 
       <CatalogueExplorer categories={categories} exams={examCards} />
+
+      <section className="section alt" id="practice" aria-labelledby="practiceTitle">
+        <div className="wrap">
+          <div className="section-head">
+            <div><div className="eyebrow">Free practice</div><h2 id="practiceTitle">Practise like it&apos;s exam day.</h2></div>
+            <p>Original questions written to each exam&apos;s official outline, with an explanation for every option. Tutor, timed, custom, diagnostic and weak-area modes. No account needed.</p>
+          </div>
+          <div className="practice-home">
+            <SampleQuestion q={banks["nclex-rn"].questions[0]} href={practicePath("nclex-rn")} examName="NCLEX-RN" />
+            <div className="practice-cards">
+              {Object.values(banks).map((b) => {
+                const exam = exams.find((e) => e.slug === b.examSlug)!;
+                return (
+                  <Link key={b.examSlug} className="exam" href={practicePath(b.examSlug)}>
+                    <div className="exam-top"><span className="tag">{exam.field}</span><span className="field">{b.questions.length} questions</span></div>
+                    <h3>{exam.name}</h3>
+                    <p>{b.topics.length} topics · {b.approach.split(".")[0]}.</p>
+                    <div className="exam-foot"><span>Guide + practice</span><b>Start ↗</b></div>
+                  </Link>
+                );
+              })}
+              <Link className="exam" href="/exams/dashboard">
+                <div className="exam-top"><span className="tag">Your progress</span></div>
+                <h3>My progress & study plan</h3>
+                <p>See accuracy by topic, your weak areas and a week-by-week plan to your exam date.</p>
+                <div className="exam-foot"><span>Saved on this device</span><b>Open ↗</b></div>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="section" id="guaranteed-pass" aria-labelledby="gpTitle">
         <div className="wrap">

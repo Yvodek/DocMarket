@@ -25,3 +25,19 @@ export const YVO_BRAND = {
   description:
     "Exam preparation for professional, academic and language exams worldwide: practice questions, mock exams, study plans, expert tutors and the Guaranteed Pass Programme.",
 } as const;
+
+/**
+ * Schools whose students are eligible to use our services. Shown by name only
+ * (no logos), always with the non-affiliation notice. This is not a claim of
+ * partnership, endorsement or current enrolment.
+ */
+export const INSTITUTIONS: string[] = [
+  "Chamberlain University", "Western Governors University", "Arizona State University", "The Ohio State University",
+  "University of Texas at Arlington", "University of Central Florida", "Rutgers University", "University of Michigan",
+  "Purdue University", "Georgia Institute of Technology", "Texas A&M University", "University of Toronto",
+  "McGill University", "University of Manchester", "King's College London", "University of Melbourne",
+  "University of Sydney", "National University of Singapore",
+];
+
+export const INSTITUTIONS_NOTICE =
+  "We are an independent service and are not affiliated with, endorsed by or partnered with any institution named here. Names show schools whose students are eligible to work with us.";

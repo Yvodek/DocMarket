@@ -1,0 +1,142 @@
+import { test, expect, type Page } from "@playwright/test";
+
+function trackErrors(page: Page) {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  return errors;
+}
+
+test("NCLEX-RN guide shows verified facts, blueprint, sources and is indexable once reviewed", async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto("/exams/nclex-rn");
+  await expect(page.locator("h1")).toContainText("NCLEX-RN");
+  await expect(page.locator("#format")).toContainText("Minimum 85, maximum 150");
+  await expect(page.locator("#blueprint")).toContainText("Management of Care");
+  await expect(page.locator("#blueprint tbody tr")).toHaveCount(8);
+  await expect(page.locator(".changes")).toContainText("February 1, 2027");
+  await expect(page.locator("#sources a[href^='https://www.nclex.com/']").first()).toBeVisible();
+  await expect(page.locator("#sources")).toContainText("Reviewed by");
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  expect(await page.locator('script[type="application/ld+json"]').count()).toBeGreaterThanOrEqual(2); // breadcrumb + FAQ
+  await page.locator(".toc a[href='#scoring']").click();
+  await expect(page.locator("#scoring")).toBeInViewport();
+  // An exam without a guide keeps the honest placeholder and no practice link.
+  await page.goto("/exams/lsat");
+  await expect(page.locator(".notice-card")).toContainText("Exam guide in preparation");
+  await expect(page.getByRole("link", { name: /Start free practice/ })).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test("tutor mode: feedback with every option explained, results, saved progress", async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto("/exams/nclex-rn");
+  await page.getByRole("link", { name: /Start free practice/ }).click();
+  await expect(page).toHaveURL(/\/exams\/nclex-rn\/practice$/);
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await page.getByRole("button", { name: /Start tutor mode/ }).click();
+  const check = page.getByRole("button", { name: "Check answer" });
+  await expect(check).toBeDisabled();
+  for (let n = 0; n < 10; n++) {
+    const numeric = page.locator(".numeric input");
+    if (await numeric.count()) await numeric.fill("0.7");
+    else await page.locator(".choices .choice").first().click();
+    await check.click();
+    await expect(page.locator(".feedback")).toBeVisible();
+    await expect(page.locator(".feedback .learn-meta")).toContainText("Learning objective");
+    if (!(await numeric.count())) expect(await page.locator(".why-list li").count()).toBeGreaterThanOrEqual(4);
+    const finish = page.getByRole("button", { name: "Finish and see results" });
+    if (await finish.count()) { await finish.click(); break; }
+    await page.getByRole("button", { name: "Next →" }).click();
+  }
+  await expect(page.locator(".results h2")).toContainText(/You scored \d+%/);
+  await expect(page.locator(".results")).toContainText("not a prediction");
+  await expect(page.locator(".review-item")).toHaveCount(10);
+  const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("yvo:progress:v1") || "{}"));
+  expect(stored.exams["nclex-rn"].attempts).toHaveLength(1);
+  expect(stored.exams["nclex-rn"].attempts[0].total).toBe(10);
+  // Weak-area practice becomes available after an attempt.
+  await page.getByRole("button", { name: "New session" }).click();
+  await expect(page.getByText("Weak areas")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("timed mode with navigator and flagging; FE numeric answers", async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto("/exams/fe-exam/practice");
+  await page.getByText("Custom set").click();
+  await page.getByLabel("Fluid Mechanics").check();
+  await page.getByLabel("Statics").check();
+  await expect(page.getByText(/3 questions match/)).toBeVisible();
+  await page.getByRole("button", { name: /Start custom set/ }).click();
+  await expect(page.locator(".q-nav button")).toHaveCount(3);
+  // Answer each with the right value where it's numeric.
+  for (let n = 0; n < 3; n++) {
+    const stem = await page.locator("h2.q-stem").innerText();
+    const numeric = page.locator(".numeric input");
+    if (await numeric.count()) await numeric.fill(stem.includes("depth of 10 m") ? "98.1" : "8");
+    else await page.getByText("8 m/s", { exact: true }).click();
+    if (n < 2) await page.getByRole("button", { name: "Next →" }).click();
+  }
+  await page.getByRole("button", { name: "Finish and see results" }).click();
+  await expect(page.locator(".results h2")).toHaveText("You scored 100%");
+
+  await page.getByRole("button", { name: "New session" }).click();
+  await page.getByText("Timed practice").click();
+  await page.getByRole("button", { name: /Start timed practice/ }).click();
+  await expect(page.getByRole("timer")).toBeVisible();
+  const before = await page.getByRole("timer").innerText();
+  await page.waitForTimeout(2200);
+  expect(await page.getByRole("timer").innerText()).not.toBe(before);
+  await page.getByRole("button", { name: /Flag/ }).click();
+  await expect(page.locator(".q-nav button").first()).toHaveClass(/flagged/);
+  await page.locator(".q-nav button").nth(3).click();
+  await expect(page.locator(".run-meta")).toContainText("Question 4 of 10");
+  await page.getByRole("button", { name: "End session" }).click();
+  await expect(page.locator(".results")).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("dashboard: progress, weak topics and a study plan from the exam date", async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto("/exams/comptia-security-plus/practice");
+  await page.getByText("Diagnostic", { exact: true }).click();
+  await page.getByRole("button", { name: /Start diagnostic/ }).click();
+  await page.getByRole("button", { name: "End session" }).click();
+  await page.getByRole("link", { name: "My progress" }).first().click();
+  await expect(page).toHaveURL(/\/exams\/dashboard$/);
+  const card = page.locator(".dash-exam");
+  await expect(card).toHaveCount(1);
+  await expect(card).toContainText("CompTIA Security+");
+  await expect(card.locator(".blueprint").first()).toContainText("Security Operations");
+  await expect(card).toContainText("Focus next:");
+  const d = new Date(Date.now() + 42 * 86_400_000).toISOString().slice(0, 10);
+  await card.getByLabel("Exam date").fill(d);
+  await expect(card.locator(".timeline.plan li")).toHaveCount(6);
+  await expect(card.locator(".timeline.plan li").last()).toContainText("full timed practice set");
+  await page.reload();
+  await expect(page.locator(".dash-exam .timeline.plan li")).toHaveCount(6);
+  expect(errors).toEqual([]);
+});
+
+test("homepage sample question and practice links", async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto("/exams");
+  const sample = page.locator(".sample-q");
+  await sample.locator(".choice").nth(1).click();
+  await sample.getByRole("button", { name: "Check answer" }).click();
+  await expect(sample.locator(".feedback")).toContainText("Correct");
+  await expect(sample.getByRole("link", { name: "Keep practising →" })).toHaveAttribute("href", "/exams/nclex-rn/practice");
+  await expect(page.locator("#practice .practice-cards a")).toHaveCount(4);
+  expect(errors).toEqual([]);
+});
+
+test("school names are shown with a clear non-affiliation notice", async ({ page }) => {
+  await page.goto("/exams");
+  const strip = page.locator(".trusted");
+  await expect(strip.locator("h2")).toHaveText("We work with students from schools such as");
+  await expect(strip.locator(".school-chip", { hasText: "University of Toronto" }).first()).toBeVisible();
+  await expect(strip.locator("img")).toHaveCount(0); // names only, no logos
+  await expect(page.locator("#institutionsNotice")).toContainText("not affiliated with, endorsed by or partnered with");
+  await expect(page.locator("#institutionsNotice")).toBeVisible();
+});

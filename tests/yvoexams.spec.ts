@@ -118,7 +118,16 @@ for (const vp of [{ name: "desktop", width: 1440, height: 900 }, { name: "tablet
       await page.fill("#eqPhone", "+1 555 000 0000");
       await page.check("#eqConsent");
       await page.getByRole("button", { name: "Talk to an Expert →" }).click();
-      await expect(page.locator("#enquirySuccess")).toContainText("has not been sent");
+      if (process.env.YVO_E2E_DB === "1") {
+        // A database is available: the enquiry must really be saved.
+        await expect(page.locator("#enquirySuccess")).toContainText("Your enquiry has been sent");
+      } else {
+        // No database: the user is told it failed and keeps what they typed.
+        await expect(page.locator("#enquirySubmitError")).toContainText("couldn't send your enquiry");
+        await expect(page.locator("#enquirySuccess")).toHaveCount(0);
+        await expect(page.locator("#eqName")).toHaveValue("Test Student");
+        await expect(page.getByRole("button", { name: "Talk to an Expert →" })).toBeEnabled();
+      }
       await page.keyboard.press("Escape");
       await expect(page.locator("#enquiryModal.show")).toHaveCount(0);
       expect(errors).toEqual([]);

@@ -6,7 +6,9 @@ import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { SITE_URL } from "@/lib/config/site";
 import { REMOTE_PUBLIC } from "@/lib/remote-work";
-import { exams as yvoExams, examPath, isIndexable } from "@/lib/yvoexams/catalogue";
+import { exams as yvoExams, examPath } from "@/lib/yvoexams/catalogue";
+import { getGuide, isIndexable } from "@/lib/yvoexams/guides";
+import { banks, practicePath } from "@/lib/yvoexams/learning";
 
 export const dynamic = "force-dynamic";
 
@@ -45,9 +47,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Exam pages join the sitemap only once their facts have been reviewed.
     ...yvoExams.filter(isIndexable).map((e) => ({
       url: `${SITE_URL}${examPath(e)}`,
-      lastModified: new Date(e.content!.lastReviewed),
+      lastModified: new Date(getGuide(e)!.lastReviewed!),
       changeFrequency: "monthly" as const,
       priority: 0.7,
+    })),
+    // Practice pages join once every question in the bank is expert-reviewed.
+    ...Object.values(banks).filter((b) => b.questions.every((q) => q.review === "expert-reviewed")).map((b) => ({
+      url: `${SITE_URL}${practicePath(b.examSlug)}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
     })),
   ];
 

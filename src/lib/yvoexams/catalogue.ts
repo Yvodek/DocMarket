@@ -29,24 +29,12 @@ export type Category = {
   icon: string;
 };
 
-export type ExamContent = {
-  overview: string;
-  format?: string[];
-  eligibility?: string;
-  faqs?: { q: string; a: string }[];
-  official?: { name: string; url: string };
-  reviewedBy: string;
-  /** ISO date, e.g. "2027-01-15" */
-  lastReviewed: string;
-};
-
 export type Exam = {
   slug: string;
   name: string;
   field: CategoryName;
   note: string;
   tag: string;
-  content?: ExamContent;
 };
 
 export const categories: Category[] = [
@@ -144,8 +132,5 @@ export function getCategory(name: CategoryName): Category {
   return categories.find((c) => c.name === name)!;
 }
 
-export function isIndexable(exam: Exam): boolean {
-  return Boolean(exam.content?.reviewedBy && exam.content.lastReviewed);
-}
 
 export const examPath = (exam: Pick<Exam, "slug">) => `/exams/${exam.slug}`;

@@ -31,7 +31,8 @@
     "test:study:e2e": "playwright test tests/study-usa.spec.ts",
     "test:search:e2e": "playwright test tests/search.spec.ts",
     "yvo:css": "node scripts/build-yvoexams-css.mjs",
-    "test:yvoexams:e2e": "playwright test tests/yvoexams.spec.ts"
+    "test:yvoexams:e2e": "playwright test tests/yvoexams.spec.ts",
+    "test:yvoexams:unit": "node --import tsx --test scripts/yvoexams-enquiry.test.ts scripts/yvoexams-learning.test.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1141.0",

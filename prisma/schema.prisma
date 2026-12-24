@@ -706,3 +706,32 @@ model GuideType {
   guides Guide[]
   @@map("guide_types")
 }
+
+// YvoExams "Talk to an Expert" enquiries (/exams). Personal data: admin-only.
+enum ExamEnquiryStatus {
+  NEW
+  CONTACTED
+  CLOSED
+  SPAM
+}
+
+model ExamEnquiry {
+  id            String            @id @default(uuid())
+  name          String
+  email         String
+  exam          String
+  interest      String // programme | tutoring | general
+  contactMethod String // email | whatsapp | phone
+  phone         String?
+  message       String?
+  sourcePath    String?
+  consentAt     DateTime
+  status        ExamEnquiryStatus @default(NEW)
+  adminNote     String?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([status, createdAt])
+  @@index([email, createdAt])
+  @@map("exam_enquiries")
+}

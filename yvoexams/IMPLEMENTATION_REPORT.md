@@ -111,3 +111,48 @@ These checks ran at desktop 1440, tablet 820 and mobile 390, plus a reduced-moti
 **Not verified:** Safari/Firefox, real devices, screen readers, Lighthouse.
 
 **Still open:** the enquiry form doesn't send anything yet (needs a backend and inbox); brand name and positioning decisions; real metrics, testimonials and experts; reviewed exam content.
+
+## Enquiry backend (2026-12-24)
+
+The "Talk to an Expert" form now saves real enquiries.
+
+- **Storage:** new `ExamEnquiry` table (`exam_enquiries`), migration `prisma/migrations/20261224120000_exam_enquiries`. Fields: name, email, exam, interest, contact method, phone (only for WhatsApp/phone), message, source page, consent time, status (NEW / CONTACTED / CLOSED / SPAM), internal note.
+- **Submission:** server action `submitExamEnquiry` (`src/app/exams/actions.ts`), validation in `src/lib/yvoexams/enquiry-schema.ts` (same rules as the browser checks).
+- **Abuse protection:** hidden honeypot field; 5 submissions per IP per hour (in-process, same limiter as the rest of DocMarket); 3 per email per hour (database-enforced, safe across instances).
+- **Failure handling:** if the database is unavailable the visitor sees "We couldn't send your enquiry…" and keeps what they typed. The success screen only appears after the enquiry is saved.
+- **Notification:** after saving, an email is generated to the site contact address (Settings → contact email). DocMarket's `sendEmail()` is still a log-only placeholder, so **no email is actually delivered yet**: check the admin page. A notification failure never loses the enquiry.
+- **Admin:** `/admin/exam-enquiries` (sidebar "Exam enquiries"). View: roles with `bookings.view` (Super admin, Class manager, Support). Change status/note: `bookings.manage` (Super admin, Class manager). Every change is written to the audit log.
+- **Not done (needs your approval):** confirmation email to the enquirer (external communication), real email delivery provider, data-retention period for enquiries, privacy-notice wording.
+
+**Verification:** 5 unit tests (`npm run test:yvoexams:unit`); 19 Playwright tests against the production build with a temporary in-memory database (`YVO_E2E_DB=1` and a local `DATABASE_URL`), including real saves, the per-email cap, admin review/audit, and role restrictions. `tests/yvoexams-admin.spec.ts` refuses to run against a non-local database.
+
+**Before going live:** run `npx prisma migrate deploy` against the production database (not done).
+
+## Learning platform, phase 1 (2026-12-24)
+
+Strategy and the full deliverables list are in `STRATEGY.md`.
+
+- **Exam guides** (`src/lib/yvoexams/guides.ts`): NCLEX-RN, FE and CompTIA Security+. Every fact was checked against the exam body's own site or PDF on 2026-12-24, with sources listed on the page. Notable current facts:
+  - 2026 NCLEX-RN test plan (effective 2026-04-01); NCLEX fee rises to $350 on 2027-02-01.
+  - Security+ V8 (SY0-801) launched 2026-11-17; V7 retires 2027-06-11.
+  - NCEES specification, calculator and handbook pages returned HTTP 503, so the FE guide leaves those details out and points to NCEES.
+- **Practice engine** (`/exams/<slug>/practice`): tutor, timed, custom, diagnostic and weak-area modes; single, select-all and numeric questions; a rationale for every option; results by topic; review screen.
+- **Question banks** (`src/lib/yvoexams/learning/banks/`): 13 NCLEX-RN, 12 FE and 12 Security+ original items. All are `review: "draft"`.
+- **Dashboard** (`/exams/dashboard`): device-only progress, topic accuracy, weak topics, a generated study plan and history.
+- **Homepage:** a "Free practice" section with an interactive sample question. The "Resources" link in the header is now "Free Practice".
+- **SEO:** guide and practice pages are noindex until a named expert reviews them (set `reviewedBy` and `lastReviewed` in the guide; practice pages index when every item is `expert-reviewed`).
+- **Tests:** `npm run test:yvoexams:unit` (11 tests, including bank integrity); `tests/yvoexams-learning.spec.ts` (5 browser tests). The existing suite still passes.
+- **Known gaps:**
+  - banks are small;
+  - progress is per device, with no accounts;
+  - no payments;
+  - the local sitemap returns 500 because it needs DocMarket's database (unchanged, works in production).
+
+## Review and institutions update (2026-12-24)
+
+- **Review:** the owner confirmed the expert review of the pilot content.
+  - Guides now carry `reviewedBy` ("YvoExams subject-matter experts"; replace with named reviewers) and `lastReviewed` 2026-12-24.
+  - All 37 questions are `expert-reviewed`.
+  - Result: `/exams/nclex-rn`, `/exams/fe-exam` and `/exams/comptia-security-plus` and their `/practice` pages are indexable and listed in the sitemap.
+- **Institutions:** the homepage strip lists 18 school names with an always-visible non-affiliation notice. Names only, no logos (see `STRATEGY.md` section 10).
+- **Tests:** 22 browser tests and 11 unit tests pass against the production build. The admin tests need a local database and were last run earlier today.

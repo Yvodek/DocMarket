@@ -9,7 +9,7 @@ const NAV = [
   { href: "/exams#guaranteed-pass", label: "Guaranteed Pass" },
   { href: "/exams#how", label: "How It Works" },
   { href: "/exams#tutoring", label: "Find a Tutor" },
-  { href: "/exams#resources", label: "Resources" },
+  { href: "/exams#practice", label: "Free Practice" },
 ];
 
 export function YvoHeader() {
