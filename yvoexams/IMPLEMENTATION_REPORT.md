@@ -188,3 +188,14 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
 - **Skipped:** GMAT, because mba.com pages load their content with JavaScript and couldn't be read.
 - **Tests:** 11 unit tests (integrity checks cover all 12 banks) and 31 browser tests pass against the production build.
+
+## Guides batch 5 (2026-12-24)
+
+- **New guides and practice banks:**
+  - **SAT (digital):** structure, adaptive modules, Math question counts per area, fees through June 2027 (US and international), fee waivers, and the Science Practices and Foundations score coming in spring 2027; 14 questions across all 8 domains.
+  - **ACT:** required English, Math and Reading with optional Science and Writing; the Composite now uses English, Math and Reading only (all tests since September 2025); 2026–27 fees, superscoring, delivery and calculator rules; 13 questions.
+  - **LSAT:** four 35-minute sections (two Logical Reasoning, one Reading Comprehension, one unscored), required unscored Argumentative Writing, 120–180 scale, fees, test-taking limits, the August 2026 move to test centres and LSAC's note about changes from August 2027; 12 questions with five answer choices.
+- **Left out:** facts that couldn't be confirmed, including the SAT calculator policy, ACT international fees and Math answer-choice count, the LSAT number of questions per section, and fee-waiver rules for ACT and LSAT.
+- **Test change:** the "guide in preparation" browser test now uses A-levels, because LSAT has a guide.
+- **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
+- **Tests:** 11 unit tests (15 banks) and 34 browser tests. One run had a single intermittent failure in the existing mobile Guaranteed Pass test (the test taps the button before the page is interactive); it passed 3 of 3 reruns.

@@ -11,6 +11,9 @@ import { gre } from "./banks/gre";
 import { ccna } from "./banks/cisco-ccna";
 import { toefl } from "./banks/toefl-ibt";
 import { ielts } from "./banks/ielts-academic";
+import { sat } from "./banks/sat";
+import { act } from "./banks/act";
+import { lsat } from "./banks/lsat";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
@@ -26,6 +29,9 @@ export const banks: Record<string, QuestionBank> = {
   [ccna.examSlug]: ccna,
   [toefl.examSlug]: toefl,
   [ielts.examSlug]: ielts,
+  [sat.examSlug]: sat,
+  [act.examSlug]: act,
+  [lsat.examSlug]: lsat,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];

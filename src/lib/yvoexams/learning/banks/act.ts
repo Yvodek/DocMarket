@@ -1,0 +1,177 @@
+import type { QuestionBank } from "../types";
+
+// Original practice items for the ACT's English, Math, Reading and optional
+// Science sections, as described on act.org.
+
+const SCI = "In an experiment, students measured how far a toy car rolled after leaving ramps of different heights. Ramp height 10 cm: 50 cm rolled. 20 cm: 100 cm. 30 cm: 150 cm. 40 cm: 200 cm.";
+
+export const act: QuestionBank = {
+  examSlug: "act",
+  outlineNote: "Topics are the ACT sections described on act.org. English, Math and Reading make up the Composite; Science is optional. Shares reflect each section's number of questions.",
+  secondsPerQuestion: 55,
+  approach: "Fast, direct questions in ACT style: grammar and rhetoric in English, a broad range of high-school math, reading for detail and main idea, and data interpretation in Science.",
+  topics: [
+    { id: "eng", name: "English", weight: "50 questions", share: 0.29 },
+    { id: "math", name: "Math", weight: "45 questions", share: 0.26 },
+    { id: "read", name: "Reading", weight: "36 questions", share: 0.21 },
+    { id: "sci", name: "Science (optional)", weight: "40 questions", share: 0.24 },
+  ],
+  questions: [
+    {
+      id: "act-001", version: 1, topic: "eng", difficulty: 1, kind: "single", source: "original", review: "draft",
+      stem: "\"The team practiced every day, it won the championship.\" Which revision corrects the sentence?",
+      choices: [
+        { id: "a", text: "The team practiced every day, so it won the championship.", why: "Correct. Adding 'so' fixes the comma splice and shows cause and effect." },
+        { id: "b", text: "The team practiced every day it won the championship.", why: "A run-on sentence with no punctuation." },
+        { id: "c", text: "The team practiced, every day, it won the championship.", why: "Still a comma splice." },
+        { id: "d", text: "NO CHANGE", why: "Two independent clauses joined by only a comma is a comma splice." },
+      ],
+      answer: "a",
+      explanation: "Join independent clauses with a period, a semicolon, or a comma plus a conjunction (FANBOYS).",
+      concept: "Comma splices and run-ons", objective: "Correct sentence boundary errors.",
+    },
+    {
+      id: "act-002", version: 1, topic: "eng", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "\"Each of the volunteers brought their own lunch.\" In formal written English that requires singular agreement with 'each', which revision is best?",
+      choices: [
+        { id: "a", text: "Each of the volunteers brought his or her own lunch.", why: "Correct. It keeps the singular subject 'each' with a singular pronoun, as formal style requires here." },
+        { id: "b", text: "Each of the volunteers bring their own lunch.", why: "Introduces a verb agreement error." },
+        { id: "c", text: "Each of the volunteer brought their own lunch.", why: "'Of the' needs a plural noun." },
+        { id: "d", text: "Each of the volunteers brought its own lunch.", why: "'Its' is for things, not people." },
+      ],
+      answer: "a",
+      explanation: "Indefinite pronouns such as each, every and everyone are singular. Check the style the question asks for.",
+      concept: "Pronoun–antecedent agreement", objective: "Match pronouns to antecedents.",
+    },
+    {
+      id: "act-003", version: 1, topic: "eng", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "\"The old bridge, which was built in 1890, and which has been repaired many times over the years since then, still carries traffic.\" Which revision is most concise without losing meaning?",
+      choices: [
+        { id: "a", text: "The old bridge, built in 1890 and repaired many times since, still carries traffic.", why: "Correct. It keeps every fact and removes repetition." },
+        { id: "b", text: "The old bridge still carries traffic.", why: "Loses the date and the repair history." },
+        { id: "c", text: "The old bridge, which was built in 1890, and which has been repaired many times over the years since then, still carries traffic today now.", why: "Adds even more redundancy." },
+        { id: "d", text: "Built in 1890, traffic still uses the bridge that was repaired.", why: "A misplaced modifier: traffic wasn't built in 1890." },
+      ],
+      answer: "a",
+      explanation: "The ACT often rewards the shortest choice that keeps the meaning and is grammatically correct.",
+      concept: "Conciseness and redundancy", objective: "Eliminate wordiness.",
+    },
+    {
+      id: "act-004", version: 1, topic: "math", difficulty: 1, kind: "numeric", source: "original", review: "draft",
+      stem: "What is the slope of the line through the points (2, 3) and (6, 11)?",
+      answer: 2, tolerance: 0.001, unit: "",
+      explanation: "Slope = change in y ÷ change in x.",
+      steps: ["(11 − 3) ÷ (6 − 2) = 8 ÷ 4 = 2"],
+      concept: "Slope of a line", objective: "Calculate slope from two points.",
+    },
+    {
+      id: "act-005", version: 1, topic: "math", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "The mean of four test scores is 85. What score is needed on a fifth test to raise the mean to 87?",
+      choices: [
+        { id: "a", text: "95", why: "Correct. Total needed = 87 × 5 = 435; current total = 85 × 4 = 340; 435 − 340 = 95." },
+        { id: "b", text: "87", why: "Scoring the target mean doesn't raise the average to it." },
+        { id: "c", text: "89", why: "Adds only the 2-point difference once." },
+        { id: "d", text: "93", why: "Arithmetic error; check the totals." },
+      ],
+      answer: "a",
+      explanation: "Work with totals: sum = mean × count.",
+      steps: ["Needed total: 87 × 5 = 435", "Current total: 85 × 4 = 340", "Fifth score: 435 − 340 = 95"],
+      concept: "Averages and totals", objective: "Find a missing value to reach a target mean.",
+    },
+    {
+      id: "act-006", version: 1, topic: "math", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "In a right triangle, the side opposite angle θ is 3 and the hypotenuse is 5. What is cos θ?",
+      choices: [
+        { id: "a", text: "4/5", why: "Correct. The adjacent side is 4 (a 3-4-5 triangle), and cos = adjacent ÷ hypotenuse = 4/5." },
+        { id: "b", text: "3/5", why: "This is sin θ (opposite ÷ hypotenuse)." },
+        { id: "c", text: "3/4", why: "This is tan θ (opposite ÷ adjacent)." },
+        { id: "d", text: "5/4", why: "This is the reciprocal of cos θ (sec θ)." },
+      ],
+      answer: "a",
+      explanation: "SOH-CAH-TOA: sin = opposite/hypotenuse, cos = adjacent/hypotenuse, tan = opposite/adjacent.",
+      steps: ["Adjacent = √(5² − 3²) = √16 = 4", "cos θ = 4/5"],
+      concept: "Right-triangle trigonometry", objective: "Use trigonometric ratios.",
+    },
+    {
+      id: "act-007", version: 1, topic: "math", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      stem: "A bag has 3 red, 5 blue and 2 green marbles. One marble is picked at random. What is the probability it is blue? Give your answer as a decimal.",
+      answer: 0.5, tolerance: 0.001, unit: "",
+      explanation: "Probability = favourable outcomes ÷ total outcomes.",
+      steps: ["Total marbles = 3 + 5 + 2 = 10", "P(blue) = 5 ÷ 10 = 0.5"],
+      concept: "Basic probability", objective: "Calculate a simple probability.",
+    },
+    {
+      id: "act-008", version: 1, topic: "read", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "\"Maya had rehearsed the speech for weeks, but when she stepped onto the stage, the words seemed to vanish. She looked at the audience, took a slow breath, and began—not with the opening she had memorised, but with a story about her grandmother.\" What does the passage suggest about Maya?",
+      choices: [
+        { id: "a", text: "She adapted when her plan failed.", why: "Correct. When she forgot the memorised opening, she calmly began with a different story." },
+        { id: "b", text: "She had not prepared at all.", why: "She rehearsed for weeks." },
+        { id: "c", text: "She left the stage without speaking.", why: "She began speaking." },
+        { id: "d", text: "She disliked her grandmother.", why: "Nothing suggests this; she chose to tell a story about her." },
+      ],
+      answer: "a",
+      explanation: "Inference answers must be supported by details in the text.",
+      concept: "Character inference", objective: "Infer character traits from details.",
+    },
+    {
+      id: "act-009", version: 1, topic: "read", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "\"Although electric cars produce no tailpipe emissions, their overall environmental impact depends on how the electricity that charges them is generated. Where power comes mainly from coal, the benefit is smaller; where it comes from renewables, it is much larger.\" What is the main idea of the passage?",
+      choices: [
+        { id: "a", text: "The environmental benefit of electric cars depends on the source of their electricity.", why: "Correct. Both sentences develop this point." },
+        { id: "b", text: "Electric cars produce tailpipe emissions.", why: "The passage says the opposite." },
+        { id: "c", text: "Coal is a renewable energy source.", why: "The passage contrasts coal with renewables." },
+        { id: "d", text: "Electric cars are always worse for the environment.", why: "Too extreme, and not supported." },
+      ],
+      answer: "a",
+      explanation: "The main idea is supported by the whole passage, not just one detail.",
+      concept: "Main idea of a passage", objective: "Identify the main idea.",
+    },
+    {
+      id: "act-010", version: 1, topic: "read", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "\"The town's population, which had been shrinking for decades, began to grow again after the new rail line opened, as commuters discovered they could live there and work in the city.\" According to the passage, why did the population begin to grow?",
+      choices: [
+        { id: "a", text: "Commuters could live in the town and travel to work in the city by rail.", why: "Correct. The passage links the growth to the new rail line and commuting." },
+        { id: "b", text: "The town built new schools.", why: "Not mentioned." },
+        { id: "c", text: "Jobs moved from the city to the town.", why: "People worked in the city, not the town." },
+        { id: "d", text: "Housing prices rose sharply.", why: "Not mentioned." },
+      ],
+      answer: "a",
+      explanation: "Detail questions are answered directly by the text; find the line before choosing.",
+      concept: "Cause and effect in a passage", objective: "Identify stated causes.",
+    },
+    {
+      id: "act-011", version: 1, topic: "sci", difficulty: 1, kind: "single", source: "original", review: "draft",
+      stem: `${SCI} What relationship do the data show between ramp height and distance rolled?`,
+      choices: [
+        { id: "a", text: "As ramp height increases, distance increases proportionally.", why: "Correct. Each 10 cm of height adds 50 cm of distance; distance is 5 × height." },
+        { id: "b", text: "As ramp height increases, distance decreases.", why: "The distances go up, not down." },
+        { id: "c", text: "Distance doesn't change with height.", why: "Distance changes at every height." },
+        { id: "d", text: "Distance increases only above 30 cm.", why: "It increases at every step." },
+      ],
+      answer: "a",
+      explanation: "Look for a consistent pattern: here, a constant ratio (distance = 5 × height).",
+      concept: "Interpreting data trends", objective: "Identify relationships in data.",
+    },
+    {
+      id: "act-012", version: 1, topic: "sci", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      stem: `${SCI} If the pattern continues, how far (in cm) would the car roll from a ramp 25 cm high?`,
+      answer: 125, tolerance: 0.001, unit: "cm",
+      explanation: "The data show distance = 5 × height, so you can interpolate between the data points.",
+      steps: ["Ratio: 50 ÷ 10 = 5", "5 × 25 = 125 cm"],
+      concept: "Interpolating from data", objective: "Predict values within a data range.",
+    },
+    {
+      id: "act-013", version: 1, topic: "sci", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: `${SCI} In this experiment, what is the independent variable?`,
+      choices: [
+        { id: "a", text: "Ramp height", why: "Correct. The students chose and changed the ramp height." },
+        { id: "b", text: "Distance rolled", why: "This is the dependent variable: what was measured." },
+        { id: "c", text: "The colour of the car", why: "Not mentioned or changed." },
+        { id: "d", text: "The number of students", why: "Not a variable in the experiment." },
+      ],
+      answer: "a",
+      explanation: "The independent variable is what the experimenter changes; the dependent variable is what's measured.",
+      concept: "Experimental design variables", objective: "Identify independent and dependent variables.",
+    },
+  ],
+};

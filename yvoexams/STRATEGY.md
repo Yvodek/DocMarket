@@ -31,8 +31,8 @@ All **58** exams in `src/lib/yvoexams/catalogue.ts` are kept, each with its own 
 | Status | Exams |
 |---|---|
 | Full guide + practice bank, expert-reviewed (indexed) | NCLEX-RN, FE, CompTIA Security+ |
-| Full guide + practice bank, awaiting review (noindex) | NCLEX-PN, ATI TEAS, CompTIA A+, Microsoft Azure Fundamentals (AZ-900), AWS Solutions Architect – Associate (SAA-C03), GRE General Test, Cisco CCNA, TOEFL iBT, IELTS Academic (added 2026-12-24) |
-| Page with services + "guide in preparation" notice | the other 46 |
+| Full guide + practice bank, awaiting review (noindex) | NCLEX-PN, ATI TEAS, CompTIA A+, Microsoft Azure Fundamentals (AZ-900), AWS Solutions Architect – Associate (SAA-C03), GRE General Test, Cisco CCNA, TOEFL iBT, IELTS Academic, SAT, ACT, LSAT (added 2026-12-24) |
+| Page with services + "guide in preparation" notice | the other 43 |
 
 No exam was removed or downgraded.
 
