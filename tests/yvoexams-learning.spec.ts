@@ -127,7 +127,7 @@ test("homepage sample question and practice links", async ({ page }) => {
   await sample.getByRole("button", { name: "Check answer" }).click();
   await expect(sample.locator(".feedback")).toContainText("Correct");
   await expect(sample.getByRole("link", { name: "Keep practising →" })).toHaveAttribute("href", "/exams/nclex-rn/practice");
-  await expect(page.locator("#practice .practice-cards a")).toHaveCount(4);
+  await expect(page.locator("#practice .practice-cards a")).toHaveCount(7); // 6 practice banks + dashboard
   expect(errors).toEqual([]);
 });
 
@@ -140,3 +140,27 @@ test("school names are shown with a clear non-affiliation notice", async ({ page
   await expect(page.locator("#institutionsNotice")).toContainText("not affiliated with, endorsed by or partnered with");
   await expect(page.locator("#institutionsNotice")).toBeVisible();
 });
+
+for (const [slug, fact, topic] of [
+  ["nclex-pn", "Minimum 85, maximum 150", "Coordinated Care"],
+  ["ati-teas", "209 minutes", "Human anatomy and physiology"],
+  ["comptia-a-plus", "Core 1: 675; Core 2: 700", "Core 2 · Security"],
+] as const) {
+  test(`new guide ${slug}: facts, blueprint, unreviewed noindex, working practice`, async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(`/exams/${slug}`);
+    await expect(page.locator("#format")).toContainText(fact);
+    await expect(page.locator("#blueprint")).toContainText(topic);
+    await expect(page.locator("#sources")).toContainText("Awaiting review by a subject expert");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await page.getByRole("link", { name: /Start free practice/ }).click();
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await page.getByRole("button", { name: /Start tutor mode/ }).click();
+    const numeric = page.locator(".numeric input");
+    if (await numeric.count()) await numeric.fill("1");
+    else await page.locator(".choices .choice").first().click();
+    await page.getByRole("button", { name: "Check answer" }).click();
+    await expect(page.locator(".feedback .learn-meta")).toContainText("Learning objective");
+    expect(errors).toEqual([]);
+  });
+}

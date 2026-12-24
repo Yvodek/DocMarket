@@ -30,15 +30,18 @@ All **58** exams in `src/lib/yvoexams/catalogue.ts` are kept, each with its own 
 
 | Status | Exams |
 |---|---|
-| Full guide + practice bank (pilot) | NCLEX-RN, FE, CompTIA Security+ |
-| Page with services + "guide in preparation" notice | the other 55 |
+| Full guide + practice bank, expert-reviewed (indexed) | NCLEX-RN, FE, CompTIA Security+ |
+| Full guide + practice bank, awaiting review (noindex) | NCLEX-PN, ATI TEAS, CompTIA A+ (added 2026-12-24) |
+| Page with services + "guide in preparation" notice | the other 52 |
 
 No exam was removed or downgraded.
 
 ## 3. Catalogue expansion (proposed, prioritised)
 
 Candidates. Each needs official-source research before it is added.
-- **Next wave (high demand, clear official sources):** NCLEX-PN guide and bank; ATI TEAS; HESI A2; CompTIA A+ and Network+; AWS Certified Cloud Practitioner; PMP and CAPM; SIE / Series 7 (FINRA); MCAT; GRE / GMAT guides; IELTS / TOEFL guides.
+- **Done 2026-12-24:** NCLEX-PN, ATI TEAS, CompTIA A+.
+- **Blocked:** PMP. pmi.org refuses automated access (HTTP 403), so the official facts need to be checked manually or supplied by the owner.
+- **Next wave (high demand, clear official sources):** HESI A2; CompTIA Network+; AWS Certified Cloud Practitioner; PMP and CAPM; SIE / Series 7 (FINRA); MCAT; GRE / GMAT guides; IELTS / TOEFL guides.
 - **New categories:** Teaching (Praxis); Aviation (FAA knowledge tests); Skilled trades (EPA Section 608); Internal audit (CIA); US tax (Enrolled Agent); Legal ethics (MPRE).
 - **Rule:** an exam joins the catalogue with a services page straight away. It gets a guide only when official facts are verified, and a practice bank only when original questions pass the integrity tests.
 

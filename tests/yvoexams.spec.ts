@@ -142,7 +142,7 @@ for (const vp of [{ name: "desktop", width: 1440, height: 900 }, { name: "tablet
       await expect(page.locator(".exam-grid a.exam")).toHaveCount(6);
       await page.locator(".exam-grid a.exam", { hasText: "CompTIA A+" }).click();
       await expect(page).toHaveURL(/\/exams\/comptia-a-plus$/);
-      await expect(page.locator("h1")).toHaveText("CompTIA A+ preparation");
+      await expect(page.locator("h1")).toHaveText("CompTIA A+ exam guide");
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/exams\/comptia-a-plus$/);
       await expect(page.locator(".related-grid a.exam")).toHaveCount(5);

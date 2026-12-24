@@ -156,3 +156,13 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
   - Result: `/exams/nclex-rn`, `/exams/fe-exam` and `/exams/comptia-security-plus` and their `/practice` pages are indexable and listed in the sitemap.
 - **Institutions:** the homepage strip lists 18 school names with an always-visible non-affiliation notice. Names only, no logos (see `STRATEGY.md` section 10).
 - **Tests:** 22 browser tests and 11 unit tests pass against the production build. The admin tests need a local database and were last run earlier today.
+
+## Guides batch 2 (2026-12-24)
+
+- **New guides and practice banks:**
+  - **NCLEX-PN:** 2026 PN test plan read from NCSBN's PDF; 13 questions.
+  - **ATI TEAS:** Version 7, sections and sub-areas from atitesting.com; 15 questions, including passage-based reading and typed maths answers.
+  - **CompTIA A+:** V15, 220-1201 and 220-1202; 14 questions across all 9 domains.
+- **Review status:** all new content is `draft` with no `reviewedBy`, so these pages are noindex and stay out of the sitemap until the owner confirms the expert review.
+- **PMP skipped:** pmi.org returned HTTP 403 to automated fetches, so no facts could be verified.
+- **Tests:** 11 unit tests (integrity checks now cover all 6 banks) and 25 browser tests pass against the production build.

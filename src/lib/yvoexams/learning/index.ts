@@ -2,12 +2,18 @@ import type { QuestionBank } from "./types";
 import { nclexRn } from "./banks/nclex-rn";
 import { feExam } from "./banks/fe-exam";
 import { securityPlus } from "./banks/comptia-security-plus";
+import { nclexPn } from "./banks/nclex-pn";
+import { atiTeas } from "./banks/ati-teas";
+import { aPlus } from "./banks/comptia-a-plus";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
   [nclexRn.examSlug]: nclexRn,
   [feExam.examSlug]: feExam,
   [securityPlus.examSlug]: securityPlus,
+  [nclexPn.examSlug]: nclexPn,
+  [atiTeas.examSlug]: atiTeas,
+  [aPlus.examSlug]: aPlus,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];
