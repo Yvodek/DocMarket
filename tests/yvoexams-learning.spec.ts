@@ -127,7 +127,7 @@ test("homepage sample question and practice links", async ({ page }) => {
   await sample.getByRole("button", { name: "Check answer" }).click();
   await expect(sample.locator(".feedback")).toContainText("Correct");
   await expect(sample.getByRole("link", { name: "Keep practising →" })).toHaveAttribute("href", "/exams/nclex-rn/practice");
-  await expect(page.locator("#practice .practice-cards a")).toHaveCount(38); // 37 practice banks + dashboard
+  await expect(page.locator("#practice .practice-cards a")).toHaveCount(41); // 40 practice banks + dashboard
   expect(errors).toEqual([]);
 });
 
@@ -176,6 +176,9 @@ for (const [slug, fact, topic] of [
   ["us-bar-exam", "Three 3-hour sections over one and a half days", "Integrated question sets"],
   ["nmc-cbt", "115: Part A numeracy (15) and Part B clinical (100)", "Part A: Numeracy"],
   ["ap-exams", "60 multiple-choice (50%) and 6 free-response (50%)", "Unit 7: Natural Selection"],
+  ["cpnre", "160–170 four-option multiple-choice questions", "Foundations of practice (25 competencies)"],
+  ["acca", "36 months' relevant experience and 9 performance objectives", "Strategic Professional: SBL and SBR"],
+  ["six-sigma-green-belt", "110 multiple-choice (100 scored, 10 unscored)", "VI. Control phase"],
 ] as const) {
   test(`new guide ${slug}: facts, blueprint, unreviewed noindex, working practice`, async ({ page }) => {
     const errors = trackErrors(page);

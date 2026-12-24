@@ -283,3 +283,14 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Left out:** bar exam fees and passing scores for individual jurisdictions (each jurisdiction sets its own; the guide points to the bar authority), the NMC CBT pass mark (not published), and per-subject details for AP exams other than Biology.
 - **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
 - **Tests:** 11 unit tests (37 banks) pass, and 56 browser tests pass against the production build.
+
+## Guides batch 13 (2026-12-24)
+
+- **New guides and practice banks (3 this batch):**
+  - **CPNRE (Canada):** 160–170 multiple-choice questions in 4 hours, 40–60% independent and 40–60% case-based. The blueprint weights (professional, ethical and legal practice 15–25%; foundations of practice 60–70%; collaborative practice 10–20%) and the thinking-level limits come from the CPNRE Examination Blueprint PDF, read in full. Also covers the modified Angoff pass mark with equated forms, Pearson VUE delivery, and the regulators listed on the CPNRE site. 12 questions.
+  - **ACCA:** the current 13-exam structure, delivery (all computer-based; on-demand or session), the four sessions, the March 2027 dates, GBP fees, the PER (36 months, 9 performance objectives), the seven-year Strategic Professional limit, exemptions, and the 2027 redesign start dates (July and September 2027). 12 questions on IFRS, management accounting, financial management, audit, ethics and governance; no country-specific tax.
+  - **Six Sigma Green Belt (ASQ CSSGB):** 110 questions (100 scored) in 4h18m, open book, eligibility (3 years' experience), fees, Prometric delivery, the 2027 testing windows and lifetime certification. Section question counts (11/20/20/18/16/15) come from the ASQ Body of Knowledge brochure PDF. The catalogue entry is generic; the guide says clearly that it covers the ASQ exam. 12 questions, including DPMO, Cp and takt-time calculations.
+- **Could not be researched:** HESI A2. Elsevier's public pages give no sections, question counts, timing or scoring, so it is now on the blocked list.
+- **Left out:** the ACCA pass mark and per-exam durations (not stated on the pages read), the ACCA Strategic Professional fees (summary-only figures), and the 2027 exam list; the CPNRE fees, attempt limits and current exam windows (all set by regulators; the dates on the CPNRE site are from 2024); and the CSSGB passing score (not published on the pages read).
+- **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
+- **Tests:** 11 unit tests (40 banks) pass, and 59 browser tests pass against the production build (145 pages).
