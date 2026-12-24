@@ -305,3 +305,12 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Test change:** the "exam without a guide" check now uses `ib-diploma`, since `a-levels` has a guide.
 - **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
 - **Tests:** 11 unit tests (42 banks) pass, and 61 browser tests pass against the production build (147 pages).
+
+## Guides batch 15 (2026-12-24)
+
+- **New guide and practice bank (1 this batch):**
+  - **REx-PN (BC and Ontario):** researched through rexpn.com (earlier NCSBN URLs returned 404). From the 2027 REx-PN Test Plan, read in full from the official PDF: 90–150 items (30 pretest) in 4 hours, CAT, item formats, partial credit, and the eight client-needs weights effective January 1, 2027. From the site: the three pass/fail rules, the new passing standard (−0.09 logits from 2027, up from −0.32), the $350 CAD fee and other fees, the retake policy (60 days, six times a year), scheduling and results through BCCNM or CNO. 12 questions, one or more per client-needs subcategory, including a drip-rate calculation.
+- **Related fixes:** the catalogue note for `rex-pn` wrongly read "Registered Examination"; it now uses the official name, "Regulatory Exam – Practical Nurse". The CPNRE guide now says BC and Ontario use the REx-PN.
+- **Retried and still blocked:** USMLE (usmle.org, nbme.org, fsmb.org and ecfmg.org all return 403), the PE exam (ncees.org returns 520), SQE (sra.org.uk gives the qualifying route but no exam structure, fees or dates, and the assessment site returns empty pages) and the IB Diploma (403).
+- **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
+- **Tests:** 11 unit tests (43 banks) pass, and 62 browser tests pass against the production build (148 pages).

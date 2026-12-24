@@ -127,7 +127,7 @@ test("homepage sample question and practice links", async ({ page }) => {
   await sample.getByRole("button", { name: "Check answer" }).click();
   await expect(sample.locator(".feedback")).toContainText("Correct");
   await expect(sample.getByRole("link", { name: "Keep practising →" })).toHaveAttribute("href", "/exams/nclex-rn/practice");
-  await expect(page.locator("#practice .practice-cards a")).toHaveCount(43); // 42 practice banks + dashboard
+  await expect(page.locator("#practice .practice-cards a")).toHaveCount(44); // 43 practice banks + dashboard
   expect(errors).toEqual([]);
 });
 
@@ -181,6 +181,7 @@ for (const [slug, fact, topic] of [
   ["six-sigma-green-belt", "110 multiple-choice (100 scored, 10 unscored)", "VI. Control phase"],
   ["a-levels", "Three 2-hour papers, 100 marks each", "Paper 2: Paper 1 content plus vectors and mechanics"],
   ["nclex-ngn-case-studies", "3 per exam, 6 items each (18 items)", "Prioritize hypotheses"],
+  ["rex-pn", "90–150, of which 30 are unscored pretest items", "Pharmacological and Parenteral Therapies"],
 ] as const) {
   test(`new guide ${slug}: facts, blueprint, unreviewed noindex, working practice`, async ({ page }) => {
     const errors = trackErrors(page);

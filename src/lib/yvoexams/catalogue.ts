@@ -65,7 +65,7 @@ export const exams: Exam[] = [
   { slug: "pance", name: "PANCE", field: H, note: "Physician Assistant National Certifying Examination", tag: "Certification" },
   { slug: "fnp-certification", name: "AANP / ANCC FNP", field: H, note: "Family Nurse Practitioner certification preparation", tag: "Nursing" },
   { slug: "cpnre", name: "CPNRE", field: H, note: "Canadian Practical Nurse Registration Examination", tag: "Licensing" },
-  { slug: "rex-pn", name: "REx-PN", field: H, note: "Registered Examination for practical nurses in participating Canadian provinces", tag: "Licensing" },
+  { slug: "rex-pn", name: "REx-PN", field: H, note: "Regulatory Exam – Practical Nurse, used in British Columbia and Ontario", tag: "Licensing" },
   { slug: "nclex-ngn-case-studies", name: "NCLEX-RN NGN Case Studies", field: H, note: "Next Generation NCLEX clinical judgement practice", tag: "Practice" },
   { slug: "naplex", name: "NAPLEX", field: H, note: "North American Pharmacist Licensure Examination", tag: "Pharmacy" },
   { slug: "mpje", name: "MPJE", field: H, note: "Multistate Pharmacy Jurisprudence Examination", tag: "Pharmacy" },
