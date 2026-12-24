@@ -1,0 +1,141 @@
+import type { QuestionBank } from "../types";
+
+// Original practice items for USMLE Step 3, grouped by its two exam days.
+
+export const usmleStep3: QuestionBank = {
+  examSlug: "usmle-step-3",
+  outlineNote: "Topics follow Step 3's two days: Foundations of Independent Practice (Day 1) and Advanced Clinical Medicine (Day 2). The shares are a practice mix, not official weights.",
+  secondsPerQuestion: 95,
+  approach: "Questions on biostatistics, ethics, prevention and diagnosis (Day 1) and on management decisions for adult and pediatric patients (Day 2).",
+  topics: [
+    { id: "fip", name: "Foundations of Independent Practice (Day 1)", weight: "Practice mix", share: 0.5 },
+    { id: "acm", name: "Advanced Clinical Medicine (Day 2)", weight: "Practice mix", share: 0.5 },
+  ],
+  questions: [
+    {
+      id: "s3-001", version: 1, topic: "fip", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      stem: "In a trial, 20% of patients in the control group and 15% in the treatment group have a stroke. What is the number needed to treat to prevent one stroke?",
+      answer: 20, tolerance: 0.001, unit: "patients",
+      explanation: "NNT = 1 ÷ absolute risk reduction.",
+      steps: ["ARR = 20% − 15% = 5% = 0.05", "NNT = 1 ÷ 0.05 = 20"],
+      concept: "Number needed to treat", objective: "Interpret clinical trial results.",
+    },
+    {
+      id: "s3-002", version: 1, topic: "fip", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "At what age does the US Preventive Services Task Force recommend average-risk adults start colorectal cancer screening?",
+      choices: [
+        { id: "a", text: "45", why: "Correct. The USPSTF lowered the starting age to 45 in 2021." },
+        { id: "b", text: "30", why: "This is too early for average-risk adults." },
+        { id: "c", text: "60", why: "This would miss many years of recommended screening." },
+        { id: "d", text: "75", why: "Screening from 76 to 85 is an individual decision." },
+      ],
+      answer: "a",
+      explanation: "Screening is recommended for ages 45 to 75 in average-risk adults.",
+      concept: "Colorectal cancer screening", objective: "Apply preventive care guidelines.",
+    },
+    {
+      id: "s3-003", version: 1, topic: "fip", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A study compares people with a rare disease with people without it, looking back at past exposures. Which measure of association is most appropriate?",
+      choices: [
+        { id: "a", text: "Odds ratio", why: "Correct. Case-control studies estimate the odds ratio." },
+        { id: "b", text: "Relative risk", why: "Relative risk needs incidence data from a cohort study." },
+        { id: "c", text: "Incidence rate", why: "Case-control studies can't measure incidence directly." },
+        { id: "d", text: "Number needed to treat", why: "This comes from intervention trials." },
+      ],
+      answer: "a",
+      explanation: "For rare diseases, the odds ratio approximates the relative risk.",
+      concept: "Case-control study measures", objective: "Choose appropriate epidemiological measures.",
+    },
+    {
+      id: "s3-004", version: 1, topic: "fip", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "What is a type II error in hypothesis testing?",
+      choices: [
+        { id: "a", text: "Failing to reject a null hypothesis that is actually false", why: "Correct. This is a false negative." },
+        { id: "b", text: "Rejecting a null hypothesis that is actually true", why: "This is a type I error." },
+        { id: "c", text: "Choosing the wrong statistical test", why: "This isn't the definition of a type II error." },
+        { id: "d", text: "Having a sample that's too large", why: "Large samples reduce type II error." },
+      ],
+      answer: "a",
+      explanation: "Power (1 − β) is the probability of avoiding a type II error.",
+      concept: "Type I and type II errors", objective: "Interpret statistical results.",
+    },
+    {
+      id: "s3-005", version: 1, topic: "fip", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "During a session, a patient credibly threatens to kill a specific, named person. What is the physician's obligation?",
+      choices: [
+        { id: "a", text: "Take reasonable steps to protect the person, such as warning them and notifying the police", why: "Correct. The duty to protect is an exception to confidentiality." },
+        { id: "b", text: "Keep it confidential in all circumstances", why: "Confidentiality has limits when there's serious risk to an identifiable person." },
+        { id: "c", text: "Tell the patient's employer", why: "This doesn't protect the person at risk." },
+        { id: "d", text: "Do nothing unless the patient repeats the threat", why: "A credible threat requires action." },
+      ],
+      answer: "a",
+      explanation: "State laws vary; follow local requirements and document carefully.",
+      concept: "Duty to protect third parties", objective: "Apply limits of confidentiality.",
+    },
+    {
+      id: "s3-006", version: 1, topic: "acm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A haemodynamically stable patient has sudden breathlessness and a high clinical probability of pulmonary embolism. Kidney function is normal. Which test is most appropriate to confirm the diagnosis?",
+      choices: [
+        { id: "a", text: "CT pulmonary angiography", why: "Correct. CTPA is the main diagnostic test in stable patients without contraindications." },
+        { id: "b", text: "D-dimer only", why: "D-dimer is used to rule out PE when probability is low, not to confirm it." },
+        { id: "c", text: "Chest X-ray only", why: "It can't confirm PE." },
+        { id: "d", text: "Spirometry", why: "This doesn't diagnose PE." },
+      ],
+      answer: "a",
+      explanation: "Consider starting anticoagulation while awaiting imaging if probability is high and bleeding risk is low.",
+      concept: "Diagnosing pulmonary embolism", objective: "Choose diagnostic tests for acute conditions.",
+    },
+    {
+      id: "s3-007", version: 1, topic: "acm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A patient with kidney failure has potassium 7.1 mmol/L and peaked T waves on the ECG. What should be given first?",
+      choices: [
+        { id: "a", text: "IV calcium gluconate", why: "Correct. Calcium stabilises the cardiac membrane immediately." },
+        { id: "b", text: "Oral potassium binder only", why: "This acts too slowly for an emergency." },
+        { id: "c", text: "IV potassium chloride", why: "This would worsen hyperkalaemia." },
+        { id: "d", text: "Observation", why: "ECG changes need immediate treatment." },
+      ],
+      answer: "a",
+      explanation: "Then shift potassium into cells (insulin with glucose) and remove it from the body.",
+      concept: "Hyperkalaemia emergency treatment", objective: "Manage life-threatening electrolyte disorders.",
+    },
+    {
+      id: "s3-008", version: 1, topic: "acm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A healthy 35-year-old with no comorbidities or recent antibiotic use has community-acquired pneumonia and is well enough to be treated at home. What is an appropriate first-line antibiotic?",
+      choices: [
+        { id: "a", text: "Amoxicillin", why: "Correct. Amoxicillin is a recommended first-line option for healthy outpatients." },
+        { id: "b", text: "IV vancomycin", why: "This is for hospitalised patients with MRSA risk." },
+        { id: "c", text: "No antibiotics", why: "Bacterial pneumonia needs treatment." },
+        { id: "d", text: "Fluconazole", why: "This is an antifungal." },
+      ],
+      answer: "a",
+      explanation: "Doxycycline is an alternative; local resistance patterns matter.",
+      concept: "Outpatient pneumonia treatment", objective: "Select appropriate antimicrobial therapy.",
+    },
+    {
+      id: "s3-009", version: 1, topic: "acm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A man vomiting blood has blood pressure 84/50 and heart rate 128. What is the first priority?",
+      choices: [
+        { id: "a", text: "Secure two large-bore IV lines and start resuscitation", why: "Correct. Haemodynamic stabilisation comes first." },
+        { id: "b", text: "Immediate endoscopy before any fluids", why: "Resuscitate before endoscopy." },
+        { id: "c", text: "Oral proton pump inhibitor and discharge", why: "This patient is in shock." },
+        { id: "d", text: "Abdominal X-ray", why: "This doesn't address the bleeding or shock." },
+      ],
+      answer: "a",
+      explanation: "Transfuse as needed, then arrange endoscopy once stabilised.",
+      concept: "Upper GI bleed resuscitation", objective: "Prioritise management of unstable patients.",
+    },
+    {
+      id: "s3-010", version: 1, topic: "acm", difficulty: 1, kind: "single", source: "original", review: "draft",
+      stem: "Minutes after a bee sting, a patient has wheezing, hypotension and widespread hives. What is the first-line treatment?",
+      choices: [
+        { id: "a", text: "Intramuscular epinephrine", why: "Correct. IM epinephrine is first-line for anaphylaxis." },
+        { id: "b", text: "Oral antihistamine only", why: "Antihistamines are adjuncts, not first-line." },
+        { id: "c", text: "IV steroids only", why: "Steroids act too slowly for initial treatment." },
+        { id: "d", text: "Observation", why: "Anaphylaxis is life-threatening." },
+      ],
+      answer: "a",
+      explanation: "Give it into the anterolateral thigh; repeat if needed.",
+      concept: "Anaphylaxis treatment", objective: "Manage acute allergic emergencies.",
+    },
+  ],
+};

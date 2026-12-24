@@ -1,0 +1,150 @@
+import type { QuestionBank } from "../types";
+
+// Original practice items for USMLE Step 2 CK. Topics are a practice mix across the core
+// clinical disciplines, not official USMLE content weights.
+
+export const usmleStep2Ck: QuestionBank = {
+  examSlug: "usmle-step-2-ck",
+  outlineNote: "Topics are a practice mix across the core clinical disciplines tested on Step 2 CK. The shares are not official USMLE weights.",
+  secondsPerQuestion: 90,
+  approach: "Clinical vignettes asking for the diagnosis, the next best step in management or the most appropriate treatment.",
+  topics: [
+    { id: "im", name: "Internal medicine", weight: "Practice mix", share: 0.2 },
+    { id: "surg", name: "Surgery and emergency care", weight: "Practice mix", share: 0.2 },
+    { id: "peds", name: "Pediatrics", weight: "Practice mix", share: 0.2 },
+    { id: "obgyn", name: "Obstetrics and gynecology", weight: "Practice mix", share: 0.2 },
+    { id: "psych", name: "Psychiatry", weight: "Practice mix", share: 0.2 },
+  ],
+  questions: [
+    {
+      id: "s2-001", version: 1, topic: "im", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A 58-year-old man has 40 minutes of crushing chest pain. The ECG shows ST elevation in leads II, III and aVF. The hospital has a cardiac catheterisation lab. Besides aspirin, what is the most appropriate next step?",
+      choices: [
+        { id: "a", text: "Emergency percutaneous coronary intervention", why: "Correct. Primary PCI is preferred for STEMI when it can be done promptly." },
+        { id: "b", text: "Outpatient stress test", why: "A STEMI needs immediate reperfusion." },
+        { id: "c", text: "Repeat troponin in 6 hours before deciding", why: "Reperfusion shouldn't wait for biomarkers in STEMI." },
+        { id: "d", text: "Start a beta-blocker and discharge", why: "This patient needs urgent reperfusion." },
+      ],
+      answer: "a",
+      explanation: "Inferior ST elevation (II, III, aVF) suggests right coronary artery occlusion.",
+      concept: "STEMI reperfusion", objective: "Manage acute coronary syndromes.",
+    },
+    {
+      id: "s2-002", version: 1, topic: "im", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A 19-year-old with type 1 diabetes has vomiting, Kussmaul breathing, glucose 520 mg/dL, an anion-gap metabolic acidosis and positive ketones. What is the first step in management?",
+      choices: [
+        { id: "a", text: "IV isotonic fluids", why: "Correct. Fluid resuscitation comes first in diabetic ketoacidosis." },
+        { id: "b", text: "IV sodium bicarbonate", why: "Bicarbonate is reserved for severe acidosis." },
+        { id: "c", text: "Subcutaneous long-acting insulin only", why: "DKA needs IV fluids and IV insulin." },
+        { id: "d", text: "Oral glucose", why: "Glucose is already very high." },
+      ],
+      answer: "a",
+      explanation: "Then start IV insulin (after checking potassium) and replace electrolytes.",
+      concept: "Diabetic ketoacidosis management", objective: "Manage endocrine emergencies.",
+    },
+    {
+      id: "s2-003", version: 1, topic: "surg", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A 30-year-old man has pain that started near the umbilicus and moved to the right lower quadrant, with fever and leukocytosis. The diagnosis is unclear on examination. Which imaging is most appropriate?",
+      choices: [
+        { id: "a", text: "CT of the abdomen and pelvis with contrast", why: "Correct. CT is the preferred test for suspected appendicitis in non-pregnant adults." },
+        { id: "b", text: "Plain chest X-ray", why: "This doesn't evaluate the appendix." },
+        { id: "c", text: "Upper endoscopy", why: "This isn't useful for appendicitis." },
+        { id: "d", text: "No imaging; observe for 1 week", why: "Delay risks perforation." },
+      ],
+      answer: "a",
+      explanation: "Ultrasound is preferred first in children and pregnant patients.",
+      concept: "Imaging for appendicitis", objective: "Choose appropriate diagnostic imaging.",
+    },
+    {
+      id: "s2-004", version: 1, topic: "surg", difficulty: 1, kind: "single", source: "original", review: "draft",
+      stem: "A trauma patient arrives after a car crash. What is assessed first in the primary survey?",
+      choices: [
+        { id: "a", text: "Airway, with cervical spine protection", why: "Correct. The primary survey follows ABCDE, starting with the airway." },
+        { id: "b", text: "Extremity fractures", why: "These are assessed later." },
+        { id: "c", text: "Full medical history", why: "History comes in the secondary survey." },
+        { id: "d", text: "Abdominal CT", why: "Imaging follows stabilisation." },
+      ],
+      answer: "a",
+      explanation: "ABCDE: airway, breathing, circulation, disability, exposure.",
+      concept: "Trauma primary survey", objective: "Prioritise care in trauma.",
+    },
+    {
+      id: "s2-005", version: 1, topic: "peds", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A 3-year-old has had fever for 6 days, with bilateral non-exudative conjunctivitis, cracked lips, a rash, swollen hands and cervical lymphadenopathy. What is the most appropriate treatment?",
+      choices: [
+        { id: "a", text: "IV immunoglobulin and aspirin", why: "Correct. This is the standard treatment for Kawasaki disease, to lower the risk of coronary aneurysms." },
+        { id: "b", text: "Oral amoxicillin", why: "This isn't a bacterial infection." },
+        { id: "c", text: "Observation only", why: "Untreated Kawasaki disease risks coronary aneurysms." },
+        { id: "d", text: "Topical steroids for the rash", why: "This doesn't treat the vasculitis." },
+      ],
+      answer: "a",
+      explanation: "An echocardiogram is needed to check the coronary arteries.",
+      concept: "Kawasaki disease treatment", objective: "Diagnose and treat pediatric vasculitis.",
+    },
+    {
+      id: "s2-006", version: 1, topic: "peds", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A 10-month-old has bouts of crying with drawn-up legs, a sausage-shaped abdominal mass and red-currant-jelly stools. What is the most likely diagnosis?",
+      choices: [
+        { id: "a", text: "Intussusception", why: "Correct. These are classic features." },
+        { id: "b", text: "Pyloric stenosis", why: "This causes projectile non-bilious vomiting in early infancy." },
+        { id: "c", text: "Infant colic", why: "Colic doesn't cause bloody stools or a mass." },
+        { id: "d", text: "Hirschsprung disease", why: "This usually causes delayed meconium and constipation." },
+      ],
+      answer: "a",
+      explanation: "An air or contrast enema can be diagnostic and therapeutic.",
+      concept: "Intussusception presentation", objective: "Recognise pediatric surgical emergencies.",
+    },
+    {
+      id: "s2-007", version: 1, topic: "obgyn", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A woman at 35 weeks' gestation has blood pressure 168/112, proteinuria and a severe headache. Which medication is given to prevent seizures?",
+      choices: [
+        { id: "a", text: "Magnesium sulfate", why: "Correct. Magnesium sulfate is the drug of choice for seizure prophylaxis in preeclampsia with severe features." },
+        { id: "b", text: "Phenytoin", why: "Magnesium is superior for eclampsia prevention." },
+        { id: "c", text: "Lisinopril", why: "ACE inhibitors are contraindicated in pregnancy." },
+        { id: "d", text: "Diazepam as maintenance", why: "This isn't the standard prophylactic agent." },
+      ],
+      answer: "a",
+      explanation: "Monitor reflexes, breathing and urine output for magnesium toxicity.",
+      concept: "Preeclampsia seizure prophylaxis", objective: "Manage hypertensive disorders of pregnancy.",
+    },
+    {
+      id: "s2-008", version: 1, topic: "obgyn", difficulty: 3, kind: "single", source: "original", review: "draft",
+      stem: "A woman with a positive pregnancy test has abdominal pain, hypotension and tachycardia. Transvaginal ultrasound shows no intrauterine pregnancy and free fluid in the pelvis. What is the next step?",
+      choices: [
+        { id: "a", text: "Emergency surgery", why: "Correct. A haemodynamically unstable patient with suspected ruptured ectopic pregnancy needs surgery." },
+        { id: "b", text: "Methotrexate", why: "Methotrexate is only for stable patients who meet the criteria." },
+        { id: "c", text: "Repeat hCG in 48 hours", why: "Waiting is unsafe in an unstable patient." },
+        { id: "d", text: "Discharge with follow-up", why: "This patient is in shock." },
+      ],
+      answer: "a",
+      explanation: "Resuscitate while arranging surgery.",
+      concept: "Ruptured ectopic pregnancy", objective: "Manage gynecologic emergencies.",
+    },
+    {
+      id: "s2-009", version: 1, topic: "psych", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A patient starting lithium for bipolar disorder needs baseline and ongoing monitoring of which tests, besides lithium levels?",
+      choices: [
+        { id: "a", text: "Renal function and thyroid function", why: "Correct. Lithium can cause kidney problems and hypothyroidism." },
+        { id: "b", text: "Liver enzymes only", why: "Liver monitoring matters more for valproate." },
+        { id: "c", text: "Complete blood count only", why: "This is key for clozapine and carbamazepine." },
+        { id: "d", text: "No monitoring is needed", why: "Lithium has a narrow therapeutic range." },
+      ],
+      answer: "a",
+      explanation: "Lithium is renally cleared; dehydration and some drugs raise levels.",
+      concept: "Lithium monitoring", objective: "Monitor psychiatric medications safely.",
+    },
+    {
+      id: "s2-010", version: 1, topic: "psych", difficulty: 3, kind: "single", source: "original", review: "draft",
+      stem: "Two days after starting haloperidol, a patient develops a high fever, severe muscle rigidity, confusion, unstable blood pressure and a very high creatine kinase. What is the most likely diagnosis?",
+      choices: [
+        { id: "a", text: "Neuroleptic malignant syndrome", why: "Correct. Fever, lead-pipe rigidity, altered mental status and autonomic instability after an antipsychotic suggest NMS." },
+        { id: "b", text: "Serotonin syndrome", why: "This usually has clonus and hyperreflexia after serotonergic drugs." },
+        { id: "c", text: "Tardive dyskinesia", why: "This is a late, chronic movement disorder." },
+        { id: "d", text: "Acute dystonia", why: "Dystonia doesn't cause fever or autonomic instability." },
+      ],
+      answer: "a",
+      explanation: "Stop the antipsychotic, give supportive care, and consider dantrolene or bromocriptine.",
+      concept: "Neuroleptic malignant syndrome", objective: "Recognise medication-induced emergencies.",
+    },
+  ],
+};

@@ -1,6 +1,7 @@
-// Exam guides. Every factual statement here was checked against the official
-// exam body's website on `verifiedOn`. Unverifiable details are left out or the
-// reader is pointed to the official source instead. A page is indexed by search
+// Exam guides. Most were checked against the official exam body's website on
+// `verifiedOn`. Guides marked `unverified` were written from general published
+// information because the official site could not be read; the page says so, and
+// readers are pointed to the official source. A page is indexed by search
 // engines only after a named subject expert reviews it (reviewedBy + lastReviewed).
 
 export type ExamGuide = {
@@ -23,6 +24,8 @@ export type ExamGuide = {
   faqs: { q: string; a: string }[];
   sources: { name: string; url: string }[];
   verifiedOn: string;
+  /** Written without reading the official site (blocked); the page shows a notice. */
+  unverified?: boolean;
   reviewedBy?: string;
   lastReviewed?: string;
 };
@@ -3607,6 +3610,298 @@ export const guides: Record<string, ExamGuide> = {
       { name: "REx-PN: Results", url: "https://www.rexpn.com/results.page" },
     ],
     verifiedOn: "2026-12-24",
+  },
+
+  usmle: {
+    summary: "The United States Medical Licensing Examination (USMLE) is the three-step exam for medical licensure in the US, sponsored by the Federation of State Medical Boards (FSMB) and the National Board of Medical Examiners (NBME). It has Step 1, Step 2 Clinical Knowledge (CK) and Step 3, all taken on computer at Prometric test centres.",
+    administeredBy: { name: "FSMB and NBME", url: "https://www.usmle.org/" },
+    whatItIs: [
+      "The USMLE assesses whether a physician can apply knowledge, concepts and principles that are important in health and disease and that form the basis of safe, effective patient care.",
+      "State medical boards use USMLE results as part of licensing MD graduates, and international medical graduates need Step 1 and Step 2 CK for ECFMG certification.",
+      "Step 2 Clinical Skills (CS) was permanently discontinued in 2021.",
+    ],
+    whoTakesIt: ["Students and graduates of US and Canadian MD programmes, international medical graduates, and some DO students and graduates."],
+    eligibility: [
+      "Step 1 and Step 2 CK: register through NBME if you're a student or graduate of a US or Canadian medical school, or through ECFMG if you're an international medical student or graduate.",
+      "Step 3: register through FSMB after passing Step 1 and Step 2 CK and earning your MD or DO degree (international graduates also need ECFMG certification).",
+    ],
+    facts: [
+      { label: "Steps", value: "Step 1, Step 2 CK and Step 3" },
+      { label: "Step 1", value: "One day, up to 280 questions; pass/fail" },
+      { label: "Step 2 CK", value: "One day, up to 318 questions; three-digit score" },
+      { label: "Step 3", value: "Two days: Foundations of Independent Practice and Advanced Clinical Medicine" },
+      { label: "Delivery", value: "Computer-based at Prometric test centres" },
+      { label: "Attempts", value: "Up to 4 attempts per Step" },
+    ],
+    blueprint: {
+      title: "The three USMLE Steps",
+      note: "Approximate structure; check the USMLE bulletin for current details.",
+      rows: [
+        { area: "Step 1: foundational sciences applied to medicine (one 8-hour day, seven 60-minute blocks)", weight: "Pass/fail" },
+        { area: "Step 2 CK: clinical knowledge for supervised practice (one 9-hour day, eight 60-minute blocks)", weight: "Three-digit score" },
+        { area: "Step 3: knowledge for unsupervised practice, including computer-based case simulations (two days)", weight: "Three-digit score" },
+      ],
+    },
+    scoring: [
+      "Step 1 has been reported as pass/fail since January 26, 2022.",
+      "Step 2 CK and Step 3 report a three-digit score with a minimum passing score set by USMLE.",
+      "Results are usually released several weeks after the exam.",
+    ],
+    retakes: [
+      "You can take each Step up to 4 times, including incomplete attempts.",
+      "You can't take the same Step more than 3 times in 12 months. Further attempts must wait at least 12 months from your first attempt and 6 months from your most recent attempt.",
+      "You can't retake a Step you have passed, except to meet a time-limit rule.",
+    ],
+    fees: ["Fees are set by the registering organisation (NBME, ECFMG or FSMB) and change from year to year. Check the current fee before you apply."],
+    delivery: ["All Steps are taken on computer at Prometric test centres. After registering, you schedule within a set eligibility period."],
+    challenges: [
+      "Huge breadth of content across basic and clinical sciences.",
+      "Long, multi-block exam days that test stamina.",
+      "Clinical vignettes that need several reasoning steps.",
+      "Step 1 being pass/fail puts more emphasis on Step 2 CK scores in residency applications.",
+    ],
+    strategy: [
+      "Plan the order and timing of Steps around your medical school and residency timeline.",
+      "Use NBME self-assessments and official practice materials to gauge readiness.",
+      "Do timed, mixed question blocks to build stamina.",
+      "Review every explanation, including why the wrong options are wrong.",
+    ],
+    timeline: [
+      { phase: "Pre-clinical years", focus: "Build Step 1 foundations alongside coursework" },
+      { phase: "Dedicated Step 1 period", focus: "Mixed question blocks and self-assessments" },
+      { phase: "Clinical years", focus: "Step 2 CK preparation through clerkships" },
+      { phase: "Residency (PGY-1)", focus: "Step 3, including case simulations" },
+    ],
+    faqs: [
+      { q: "How many Steps does the USMLE have?", a: "Three: Step 1, Step 2 CK and Step 3." },
+      { q: "Is Step 1 pass/fail?", a: "Yes, since January 26, 2022." },
+      { q: "How many times can I take a USMLE Step?", a: "Up to 4 times per Step, including incomplete attempts." },
+      { q: "Where are USMLE exams taken?", a: "At Prometric test centres." },
+      { q: "Is Step 2 CS still required?", a: "No. Step 2 CS was discontinued in 2021." },
+    ],
+    sources: [
+      { name: "USMLE", url: "https://www.usmle.org/" },
+      { name: "USMLE Bulletin of Information", url: "https://www.usmle.org/bulletin-information" },
+      { name: "NBME: USMLE", url: "https://www.nbme.org/examinees/united-states-medical-licensing-exam-usmle" },
+      { name: "ECFMG: USMLE", url: "https://www.ecfmg.org/usmle/" },
+      { name: "FSMB: Step 3", url: "https://www.fsmb.org/step-3/" },
+    ],
+    verifiedOn: "2026-12-24",
+    unverified: true,
+  },
+
+  "usmle-step-1": {
+    summary: "USMLE Step 1 tests how well you understand and apply the foundational sciences to medicine. It's a one-day, 8-hour computer-based exam of up to 280 multiple-choice questions in seven 60-minute blocks, reported as pass/fail.",
+    administeredBy: { name: "FSMB and NBME", url: "https://www.usmle.org/step-exams/step-1" },
+    whatItIs: [
+      "Step 1 assesses whether you can apply important concepts of the basic sciences to the practice of medicine, with an emphasis on the principles and mechanisms of health, disease and treatment.",
+      "Questions are organised by organ system and by discipline, such as pathology, physiology, pharmacology, biochemistry, microbiology, immunology, anatomy and behavioural science.",
+    ],
+    whoTakesIt: ["Medical students, usually after the pre-clinical curriculum, and international medical graduates."],
+    eligibility: [
+      "Students and graduates of US or Canadian MD programmes register through NBME; international medical students and graduates register through ECFMG.",
+      "You schedule within a three-month eligibility period after registering.",
+    ],
+    facts: [
+      { label: "Questions", value: "Up to 280 multiple-choice questions" },
+      { label: "Time", value: "One 8-hour day: seven 60-minute blocks" },
+      { label: "Per block", value: "Up to 40 questions" },
+      { label: "Break time", value: "At least 45 minutes, plus a 15-minute tutorial" },
+      { label: "Result", value: "Pass/fail (since January 26, 2022)" },
+      { label: "Delivery", value: "Prometric test centres" },
+    ],
+    blueprint: {
+      title: "What Step 1 covers",
+      note: "Step 1 content is organised by system and by discipline. Weights aren't listed here; see the USMLE content outline for current ranges.",
+      rows: [
+        { area: "Organ systems, e.g. cardiovascular, respiratory, renal, gastrointestinal, nervous system, reproductive, musculoskeletal" },
+        { area: "Disciplines: pathology, physiology, pharmacology, biochemistry and nutrition, microbiology, immunology" },
+        { area: "Disciplines: gross anatomy, histology and cell biology, genetics, behavioural sciences" },
+        { area: "Also: communication, professionalism, ethics, biostatistics and epidemiology" },
+      ],
+    },
+    scoring: [
+      "Step 1 has been reported only as pass or fail since January 26, 2022; no three-digit score is shown.",
+      "Failing candidates receive a performance profile showing relative strengths and weaknesses.",
+    ],
+    retakes: ["Up to 4 attempts, no more than 3 in 12 months, with waiting rules for later attempts. You can't retake Step 1 after passing it."],
+    fees: ["The fee depends on whether you register through NBME or ECFMG and changes yearly. Check the current amount before you apply."],
+    delivery: ["Taken on computer at Prometric test centres. You can review answers within a block, but not after leaving it."],
+    challenges: [
+      "Volume of basic science detail and how it connects to disease.",
+      "Multi-step vignettes that test mechanisms, not just facts.",
+      "Stamina across seven hour-long blocks.",
+      "Pass/fail can make it harder to judge how much preparation is enough.",
+    ],
+    strategy: [
+      "Study by system, connecting physiology, pathology and pharmacology.",
+      "Take NBME self-assessments to check readiness before booking.",
+      "Do timed blocks of 40 questions.",
+      "Learn high-yield biostatistics and ethics; they're quick marks.",
+    ],
+    timeline: [
+      { phase: "Weeks 1–2", focus: "Review the content outline and take a baseline self-assessment" },
+      { phase: "Weeks 3–6", focus: "System-by-system review with daily question blocks" },
+      { phase: "Weeks 7–8", focus: "Mixed timed blocks and self-assessments" },
+      { phase: "Final week", focus: "Weak areas and rest before exam day" },
+    ],
+    faqs: [
+      { q: "How many questions are on Step 1?", a: "Up to 280, in seven 60-minute blocks." },
+      { q: "How long is Step 1?", a: "One 8-hour testing day." },
+      { q: "Is Step 1 scored?", a: "It has been reported as pass/fail since January 26, 2022." },
+      { q: "Where do I take Step 1?", a: "At a Prometric test centre." },
+      { q: "How many attempts do I get?", a: "Up to 4 attempts in total." },
+    ],
+    sources: [
+      { name: "USMLE: Step 1", url: "https://www.usmle.org/step-exams/step-1" },
+      { name: "USMLE Bulletin of Information", url: "https://www.usmle.org/bulletin-information" },
+      { name: "NBME: USMLE", url: "https://www.nbme.org/examinees/united-states-medical-licensing-exam-usmle" },
+      { name: "ECFMG: USMLE", url: "https://www.ecfmg.org/usmle/" },
+    ],
+    verifiedOn: "2026-12-24",
+    unverified: true,
+  },
+
+  "usmle-step-2-ck": {
+    summary: "USMLE Step 2 Clinical Knowledge (CK) tests the medical knowledge and clinical science needed for supervised patient care. It's a one-day, 9-hour computer-based exam of up to 318 multiple-choice questions in eight 60-minute blocks, with a three-digit score.",
+    administeredBy: { name: "FSMB and NBME", url: "https://www.usmle.org/step-exams/step-2-ck" },
+    whatItIs: [
+      "Step 2 CK assesses whether you can apply medical knowledge, skills and understanding of clinical science to patient care under supervision, with an emphasis on health promotion and disease prevention.",
+      "Questions are mainly clinical vignettes across medicine, surgery, pediatrics, obstetrics and gynecology, psychiatry and other disciplines.",
+    ],
+    whoTakesIt: ["Medical students, usually during or after core clerkships, and international medical graduates."],
+    eligibility: [
+      "Students and graduates of US or Canadian MD programmes register through NBME; international medical students and graduates register through ECFMG.",
+      "Passing Step 2 CK is required before Step 3.",
+    ],
+    facts: [
+      { label: "Questions", value: "Up to 318 multiple-choice questions" },
+      { label: "Time", value: "One 9-hour day: eight 60-minute blocks" },
+      { label: "Per block", value: "Up to 40 questions" },
+      { label: "Break time", value: "At least 45 minutes, plus a 15-minute tutorial" },
+      { label: "Score", value: "Three-digit score with a minimum passing score" },
+      { label: "Delivery", value: "Prometric test centres" },
+    ],
+    blueprint: {
+      title: "What Step 2 CK covers",
+      note: "Content is organised by discipline, system and physician task. Weights aren't listed here; see the USMLE content outline for current ranges.",
+      rows: [
+        { area: "Disciplines: medicine, surgery, pediatrics, obstetrics and gynecology, psychiatry" },
+        { area: "Organ systems across the lifespan" },
+        { area: "Physician tasks: diagnosis, management, prevention and applying science" },
+        { area: "Also: ethics, communication, patient safety and biostatistics" },
+      ],
+    },
+    scoring: [
+      "Step 2 CK reports a three-digit score. USMLE sets and periodically reviews the minimum passing score; check usmle.org for the current figure.",
+      "With Step 1 now pass/fail, Step 2 CK scores often carry more weight in residency applications.",
+    ],
+    retakes: ["Up to 4 attempts, no more than 3 in 12 months, with waiting rules for later attempts. You can't retake Step 2 CK after passing it."],
+    fees: ["The fee depends on whether you register through NBME or ECFMG and changes yearly. Check the current amount before you apply."],
+    delivery: ["Taken on computer at Prometric test centres."],
+    challenges: [
+      "Choosing the next best step in management, not just the diagnosis.",
+      "Long, detailed vignettes under time pressure.",
+      "A nine-hour testing day.",
+      "Score expectations for competitive specialties.",
+    ],
+    strategy: [
+      "Study alongside clerkships and use shelf-exam preparation.",
+      "Focus on management algorithms and guidelines.",
+      "Use NBME self-assessments to track readiness.",
+      "Practise eight-block days before the exam.",
+    ],
+    timeline: [
+      { phase: "During clerkships", focus: "Discipline-specific questions with each rotation" },
+      { phase: "Dedicated weeks 1–3", focus: "Mixed timed blocks and weak-area review" },
+      { phase: "Dedicated weeks 4–5", focus: "Self-assessments and full practice days" },
+      { phase: "Final days", focus: "Light review and rest" },
+    ],
+    faqs: [
+      { q: "How many questions are on Step 2 CK?", a: "Up to 318, in eight 60-minute blocks." },
+      { q: "How long is Step 2 CK?", a: "One 9-hour testing day." },
+      { q: "Is Step 2 CK pass/fail?", a: "No. It reports a three-digit score with a minimum passing score." },
+      { q: "Do I need Step 2 CK for Step 3?", a: "Yes. You must pass Step 1 and Step 2 CK first." },
+      { q: "How many attempts do I get?", a: "Up to 4 attempts in total." },
+    ],
+    sources: [
+      { name: "USMLE: Step 2 CK", url: "https://www.usmle.org/step-exams/step-2-ck" },
+      { name: "USMLE Bulletin of Information", url: "https://www.usmle.org/bulletin-information" },
+      { name: "NBME: USMLE", url: "https://www.nbme.org/examinees/united-states-medical-licensing-exam-usmle" },
+      { name: "ECFMG: USMLE", url: "https://www.ecfmg.org/usmle/" },
+    ],
+    verifiedOn: "2026-12-24",
+    unverified: true,
+  },
+
+  "usmle-step-3": {
+    summary: "USMLE Step 3 is the final USMLE exam. It tests whether you can apply medical knowledge to the unsupervised practice of general medicine. It's a two-day computer-based exam: Foundations of Independent Practice (Day 1) and Advanced Clinical Medicine (Day 2), which includes computer-based case simulations.",
+    administeredBy: { name: "FSMB and NBME", url: "https://www.usmle.org/step-exams/step-3" },
+    whatItIs: [
+      "Step 3 assesses whether you can apply medical knowledge and understanding of biomedical and clinical science to the unsupervised practice of medicine, with an emphasis on patient management in ambulatory settings.",
+      "Day 1 focuses on foundations such as biostatistics, epidemiology, ethics and diagnosis. Day 2 focuses on clinical management, including computer-based case simulations (CCS).",
+    ],
+    whoTakesIt: ["Physicians, usually during the first or second year of residency."],
+    eligibility: [
+      "You must have passed Step 1 and Step 2 CK and earned an MD or DO degree (international graduates also need ECFMG certification).",
+      "Register through FSMB. Some state boards have additional requirements.",
+    ],
+    facts: [
+      { label: "Days", value: "Two days: Foundations of Independent Practice and Advanced Clinical Medicine" },
+      { label: "Day 1", value: "About 7 hours: around 232 multiple-choice questions in 6 blocks" },
+      { label: "Day 2", value: "About 9 hours: around 180 multiple-choice questions plus 13 case simulations" },
+      { label: "Score", value: "Three-digit score with a minimum passing score" },
+      { label: "Registration", value: "Through FSMB" },
+      { label: "Delivery", value: "Prometric test centres" },
+    ],
+    blueprint: {
+      title: "Step 3 structure",
+      note: "Approximate structure; check the USMLE bulletin for current details.",
+      rows: [
+        { area: "Day 1, Foundations of Independent Practice: multiple-choice questions on biostatistics, epidemiology, ethics, diagnosis and the science behind practice" },
+        { area: "Day 2, Advanced Clinical Medicine: multiple-choice questions on prognosis, management and treatment" },
+        { area: "Day 2, Computer-based case simulations: managing simulated patients in real time" },
+      ],
+    },
+    scoring: [
+      "Step 3 reports a single three-digit score covering both days. USMLE sets the minimum passing score; check usmle.org for the current figure.",
+      "You must complete both days for a result.",
+    ],
+    retakes: ["Up to 4 attempts, no more than 3 in 12 months, with waiting rules for later attempts. Some state boards set a time limit for passing all Steps."],
+    fees: ["Step 3 fees are set by FSMB and change yearly. Check the current amount before you apply."],
+    delivery: ["Taken on computer at Prometric test centres in the US."],
+    challenges: [
+      "Computer-based case simulations, which need practice with the software.",
+      "Preparing during residency with limited time.",
+      "Biostatistics and ethics on Day 1.",
+      "Two long testing days.",
+    ],
+    strategy: [
+      "Practise CCS cases with the official software before exam day.",
+      "Review biostatistics formulas and study designs.",
+      "Focus on outpatient management and prevention guidelines.",
+      "Plan the exam around a lighter rotation.",
+    ],
+    timeline: [
+      { phase: "Weeks 1–2", focus: "Biostatistics, epidemiology and ethics" },
+      { phase: "Weeks 3–4", focus: "Clinical management questions across disciplines" },
+      { phase: "Weeks 5–6", focus: "CCS practice and timed blocks" },
+      { phase: "Final week", focus: "Self-assessment and rest" },
+    ],
+    faqs: [
+      { q: "How long is Step 3?", a: "Two testing days: about 7 hours on Day 1 and 9 hours on Day 2." },
+      { q: "What are CCS cases?", a: "Computer-based case simulations, where you manage a simulated patient over time." },
+      { q: "Who can take Step 3?", a: "Physicians who have passed Step 1 and Step 2 CK and earned an MD or DO degree." },
+      { q: "How do I register for Step 3?", a: "Through the FSMB." },
+      { q: "Is Step 3 pass/fail?", a: "No. It reports a three-digit score with a minimum passing score." },
+    ],
+    sources: [
+      { name: "USMLE: Step 3", url: "https://www.usmle.org/step-exams/step-3" },
+      { name: "USMLE Bulletin of Information", url: "https://www.usmle.org/bulletin-information" },
+      { name: "FSMB: Step 3", url: "https://www.fsmb.org/step-3/" },
+    ],
+    verifiedOn: "2026-12-24",
+    unverified: true,
   },
 };
 

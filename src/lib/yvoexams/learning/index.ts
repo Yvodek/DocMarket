@@ -42,6 +42,10 @@ import { sixSigmaGreenBelt } from "./banks/six-sigma-green-belt";
 import { aLevels } from "./banks/a-levels";
 import { nclexNgnCaseStudies } from "./banks/nclex-ngn-case-studies";
 import { rexPn } from "./banks/rex-pn";
+import { usmle } from "./banks/usmle";
+import { usmleStep1 } from "./banks/usmle-step-1";
+import { usmleStep2Ck } from "./banks/usmle-step-2-ck";
+import { usmleStep3 } from "./banks/usmle-step-3";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
@@ -88,6 +92,10 @@ export const banks: Record<string, QuestionBank> = {
   [aLevels.examSlug]: aLevels,
   [nclexNgnCaseStudies.examSlug]: nclexNgnCaseStudies,
   [rexPn.examSlug]: rexPn,
+  [usmle.examSlug]: usmle,
+  [usmleStep1.examSlug]: usmleStep1,
+  [usmleStep2Ck.examSlug]: usmleStep2Ck,
+  [usmleStep3.examSlug]: usmleStep3,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];

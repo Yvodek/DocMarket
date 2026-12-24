@@ -1,0 +1,135 @@
+import type { QuestionBank } from "../types";
+
+// Original practice items for USMLE Step 1. Topics are a practice mix across the basic
+// sciences, not official USMLE content weights.
+
+export const usmleStep1: QuestionBank = {
+  examSlug: "usmle-step-1",
+  outlineNote: "Topics are a practice mix across the foundational sciences tested on Step 1. The shares are not official USMLE weights.",
+  secondsPerQuestion: 90,
+  approach: "Single-best-answer and short calculation items on how the basic sciences apply to clinical medicine.",
+  topics: [
+    { id: "biochem", name: "Biochemistry and genetics", weight: "Practice mix", share: 0.2 },
+    { id: "micro", name: "Microbiology and immunology", weight: "Practice mix", share: 0.2 },
+    { id: "pharm", name: "Pharmacology", weight: "Practice mix", share: 0.2 },
+    { id: "systems", name: "Pathology and physiology by system", weight: "Practice mix", share: 0.2 },
+    { id: "behav", name: "Behavioural science, ethics and biostatistics", weight: "Practice mix", share: 0.2 },
+  ],
+  questions: [
+    {
+      id: "s1-001", version: 1, topic: "biochem", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A man with long-standing alcohol use disorder presents with confusion, ataxia and ophthalmoplegia. Which enzyme's activity is most directly impaired by the vitamin deficiency causing this?",
+      choices: [
+        { id: "a", text: "Pyruvate dehydrogenase", why: "Correct. Thiamine (B1) is a cofactor for pyruvate dehydrogenase, α-ketoglutarate dehydrogenase and transketolase; deficiency causes Wernicke encephalopathy." },
+        { id: "b", text: "Lactate dehydrogenase", why: "This uses NADH, not thiamine." },
+        { id: "c", text: "Glucose-6-phosphatase", why: "This gluconeogenic enzyme doesn't need thiamine." },
+        { id: "d", text: "HMG-CoA reductase", why: "This is the rate-limiting step of cholesterol synthesis, unrelated to thiamine." },
+      ],
+      answer: "a",
+      explanation: "Give thiamine before glucose in at-risk patients to avoid precipitating Wernicke encephalopathy.",
+      concept: "Thiamine-dependent enzymes", objective: "Link vitamin deficiencies to enzyme function.",
+    },
+    {
+      id: "s1-002", version: 1, topic: "biochem", difficulty: 1, kind: "numeric", source: "original", review: "draft",
+      stem: "Both parents are carriers of an autosomal recessive disease. What is the probability, in percent, that their next child is affected?",
+      answer: 25, tolerance: 0.001, unit: "%",
+      explanation: "Each parent passes on the recessive allele with probability ½.",
+      steps: ["½ × ½ = ¼", "¼ = 25%"],
+      concept: "Autosomal recessive inheritance", objective: "Calculate inheritance risks.",
+    },
+    {
+      id: "s1-003", version: 1, topic: "micro", difficulty: 1, kind: "single", source: "original", review: "draft",
+      stem: "A skin abscess grows gram-positive cocci in clusters that are catalase-positive and coagulase-positive. What is the most likely organism?",
+      choices: [
+        { id: "a", text: "Staphylococcus aureus", why: "Correct. S. aureus is the coagulase-positive staphylococcus." },
+        { id: "b", text: "Staphylococcus epidermidis", why: "This is coagulase-negative." },
+        { id: "c", text: "Streptococcus pyogenes", why: "Streptococci grow in chains and are catalase-negative." },
+        { id: "d", text: "Enterococcus faecalis", why: "Enterococci are catalase-negative." },
+      ],
+      answer: "a",
+      explanation: "Catalase separates staphylococci from streptococci; coagulase identifies S. aureus.",
+      concept: "Identifying gram-positive cocci", objective: "Identify bacteria from laboratory features.",
+    },
+    {
+      id: "s1-004", version: 1, topic: "micro", difficulty: 1, kind: "single", source: "original", review: "draft",
+      stem: "Which antibody mediates type I (immediate) hypersensitivity reactions such as anaphylaxis?",
+      choices: [
+        { id: "a", text: "IgE", why: "Correct. IgE bound to mast cells triggers degranulation on antigen cross-linking." },
+        { id: "b", text: "IgG", why: "IgG is central to type II and III reactions." },
+        { id: "c", text: "IgA", why: "IgA protects mucosal surfaces." },
+        { id: "d", text: "IgM", why: "IgM is the first antibody in a primary response." },
+      ],
+      answer: "a",
+      explanation: "Type IV reactions are T-cell mediated and involve no antibody.",
+      concept: "Hypersensitivity reaction types", objective: "Classify hypersensitivity mechanisms.",
+    },
+    {
+      id: "s1-005", version: 1, topic: "pharm", difficulty: 1, kind: "single", source: "original", review: "draft",
+      stem: "What is the mechanism of action of penicillin?",
+      choices: [
+        { id: "a", text: "It binds penicillin-binding proteins and blocks cell wall cross-linking", why: "Correct. β-lactams inhibit transpeptidation of peptidoglycan." },
+        { id: "b", text: "It inhibits the 30S ribosomal subunit", why: "This describes aminoglycosides and tetracyclines." },
+        { id: "c", text: "It inhibits DNA gyrase", why: "This describes fluoroquinolones." },
+        { id: "d", text: "It inhibits folate synthesis", why: "This describes sulfonamides and trimethoprim." },
+      ],
+      answer: "a",
+      explanation: "Resistance often comes from β-lactamases or altered penicillin-binding proteins.",
+      concept: "β-lactam mechanism", objective: "Explain antimicrobial mechanisms of action.",
+    },
+    {
+      id: "s1-006", version: 1, topic: "pharm", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      stem: "A drug follows first-order elimination with a half-life of 4 hours. After a single dose, what percentage remains in the body after 12 hours?",
+      answer: 12.5, tolerance: 0.01, unit: "%",
+      explanation: "12 hours is three half-lives.",
+      steps: ["100% → 50% → 25% → 12.5%"],
+      concept: "First-order elimination", objective: "Apply pharmacokinetic principles.",
+    },
+    {
+      id: "s1-007", version: 1, topic: "systems", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "A child has generalised oedema, proteinuria over 3.5 g/day, low serum albumin and high cholesterol. Which syndrome does this describe?",
+      choices: [
+        { id: "a", text: "Nephrotic syndrome", why: "Correct. Heavy proteinuria, hypoalbuminaemia, oedema and hyperlipidaemia define it." },
+        { id: "b", text: "Nephritic syndrome", why: "Nephritic syndrome features haematuria, hypertension and less proteinuria." },
+        { id: "c", text: "Acute tubular necrosis", why: "This presents with acute kidney injury and muddy brown casts." },
+        { id: "d", text: "Renal tubular acidosis", why: "This is a disorder of acid handling, not heavy proteinuria." },
+      ],
+      answer: "a",
+      explanation: "In children, minimal change disease is the most common cause.",
+      concept: "Nephrotic syndrome features", objective: "Recognise renal syndromes.",
+    },
+    {
+      id: "s1-008", version: 1, topic: "systems", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "Which change shifts the oxygen–haemoglobin dissociation curve to the right?",
+      choices: [
+        { id: "a", text: "Increased 2,3-bisphosphoglycerate", why: "Correct. 2,3-BPG lowers haemoglobin's oxygen affinity, releasing oxygen to tissues." },
+        { id: "b", text: "Decreased temperature", why: "Cooling shifts the curve to the left." },
+        { id: "c", text: "Alkalosis", why: "A higher pH shifts the curve to the left." },
+        { id: "d", text: "Fetal haemoglobin", why: "HbF has higher affinity, shifting the curve to the left." },
+      ],
+      answer: "a",
+      explanation: "Right shifts: more CO₂, acid, 2,3-BPG, exercise and temperature.",
+      concept: "Oxygen dissociation curve shifts", objective: "Apply respiratory physiology.",
+    },
+    {
+      id: "s1-009", version: 1, topic: "behav", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      stem: "A new test detects a disease in 90 of 100 people who have it (10 false negatives). What is its sensitivity, in percent?",
+      answer: 90, tolerance: 0.001, unit: "%",
+      explanation: "Sensitivity = true positives ÷ (true positives + false negatives).",
+      steps: ["90 ÷ (90 + 10) = 0.9", "= 90%"],
+      concept: "Test sensitivity", objective: "Calculate diagnostic test characteristics.",
+    },
+    {
+      id: "s1-010", version: 1, topic: "behav", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "An adult patient with decision-making capacity refuses a recommended blood transfusion for religious reasons. What should the physician do?",
+      choices: [
+        { id: "a", text: "Respect the refusal after making sure it's informed, and offer alternatives", why: "Correct. A capable adult can refuse any treatment, even life-saving treatment." },
+        { id: "b", text: "Transfuse anyway because it's life-saving", why: "This would violate the patient's autonomy." },
+        { id: "c", text: "Ask the family to consent instead", why: "Family can't override a capable patient." },
+        { id: "d", text: "Seek a court order immediately", why: "A court order isn't appropriate for a capable adult's informed refusal." },
+      ],
+      answer: "a",
+      explanation: "Document the discussion, the risks explained and the patient's decision.",
+      concept: "Informed refusal and autonomy", objective: "Apply ethical principles to patient care.",
+    },
+  ],
+};

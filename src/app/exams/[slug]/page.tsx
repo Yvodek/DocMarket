@@ -107,10 +107,12 @@ function GuideSections({ name, g }: { name: string; g: ExamGuide }) {
       </article>
 
       <article className="content-card" id="sources">
-        <h2>Official sources</h2>
+        <h2>{g.unverified ? "Official sources to check" : "Official sources"}</h2>
         <ul>{g.sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener" target="_blank" className="inline-link">{s.name} ↗</a></li>)}</ul>
         <p className="reviewed">
-          Facts checked against the official sources above on {g.verifiedOn}.{" "}
+          {g.unverified
+            ? `Compiled on ${g.verifiedOn} from general published information. The official site could not be checked directly, so some details may have changed.`
+            : `Facts checked against the official sources above on ${g.verifiedOn}.`}{" "}
           {g.reviewedBy && g.lastReviewed ? `Reviewed by ${g.reviewedBy} on ${g.lastReviewed}.` : "Awaiting review by a subject expert."}{" "}
           Exam bodies change their rules, so always confirm details with them before you register.
         </p>

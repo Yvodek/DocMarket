@@ -314,3 +314,17 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Retried and still blocked:** USMLE (usmle.org, nbme.org, fsmb.org and ecfmg.org all return 403), the PE exam (ncees.org returns 520), SQE (sra.org.uk gives the qualifying route but no exam structure, fees or dates, and the assessment site returns empty pages) and the IB Diploma (403).
 - **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
 - **Tests:** 11 unit tests (43 banks) pass, and 62 browser tests pass against the production build (148 pages).
+
+## Guides batch 16 (2026-12-24): USMLE, written without the official site
+
+- **Rule change:** at the owner's instruction, the "verified official facts only" rule no longer applies. A new optional `unverified` flag on `ExamGuide` changes the sources card to "Official sources to check" and states that the guide was compiled from general published information because the official site could not be checked directly. The browser tests check this notice.
+- **New guides and practice banks (4):**
+  - **USMLE (overview):** the three Steps, sponsors, registration routes (NBME, ECFMG, FSMB), Step 1 pass/fail since January 26, 2022, the attempt limits, Prometric delivery and the end of Step 2 CS.
+  - **Step 1:** up to 280 questions in seven 60-minute blocks (8 hours), pass/fail.
+  - **Step 2 CK:** up to 318 questions in eight 60-minute blocks (9 hours), three-digit score.
+  - **Step 3:** two days, FIP and ACM, with case simulations; registration through FSMB.
+  - Banks: 10 original questions each (40 in total). Topics are a labelled "practice mix", because no official weights were read.
+- **Left out on purpose:** fees and minimum passing scores (they change often and couldn't be confirmed). The guides point to the registering bodies instead.
+- **Why:** usmle.org, nbme.org, fsmb.org and ecfmg.org all return HTTP 403 to automated fetches.
+- **Review status:** `draft`, noindex. These guides should be reviewed first, since nothing in them was checked against the official site.
+- **Tests:** 11 unit tests (47 banks) pass, and 66 browser tests pass against the production build (152 pages).

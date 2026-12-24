@@ -32,7 +32,8 @@ All **58** exams in `src/lib/yvoexams/catalogue.ts` are kept, each with its own 
 |---|---|
 | Full guide + practice bank, expert-reviewed (indexed) | NCLEX-RN, FE, CompTIA Security+ |
 | Full guide + practice bank, awaiting review (noindex) | NCLEX-PN, ATI TEAS, CompTIA A+, Microsoft Azure Fundamentals (AZ-900), AWS Solutions Architect – Associate (SAA-C03), GRE General Test, Cisco CCNA, TOEFL iBT, IELTS Academic, SAT, ACT, LSAT, NAPLEX, PANCE, PTE Academic, CFA, CPA, NPTE, OET, FRM, CMA, MPJE, NBDHE, INBDE, NBCOT, ARRT Certification, CBAP, MCCQE, AMC MCQ, FNP (NPCB), SHRM-CP, US Bar Exam (UBE / NextGen), NMC CBT, AP Exams, CPNRE, ACCA, Six Sigma Green Belt (ASQ CSSGB), A-levels (AQA Maths example), NCLEX-RN NGN Case Studies, REx-PN (added 2026-12-24) |
-| Page with services + "guide in preparation" notice | the other 15 |
+| Full guide + practice bank, written without the official site (marked "unverified", noindex) | USMLE, USMLE Step 1, USMLE Step 2 CK, USMLE Step 3 (added 2026-12-24) |
+| Page with services + "guide in preparation" notice | the other 11 |
 
 No exam was removed or downgraded.
 
@@ -195,3 +196,7 @@ See `IMPLEMENTATION_REPORT.md`. Summary for this phase:
 5. **Institution logos:** only with a written licence (section 10).
 
 **Recurring checks:** re-verify each guide's facts every quarter and whenever an exam body announces changes. NCLEX fees change on 2027-02-01. Security+ V7 retires on 2027-06-11.
+
+## Sourcing rule change (2026-12-24)
+
+The owner dropped the "verified official facts only" rule on 2026-12-24. Official sources are still used whenever they can be read. For exams whose official sites block automated access, guides are written from general published knowledge and marked `unverified: true`. The page then says it was compiled from general published information and that the official site could not be checked directly. Figures that change often or that I'm unsure of (fees, passing scores) are left out, and the reader is pointed to the official body. These guides should get priority in expert review.
