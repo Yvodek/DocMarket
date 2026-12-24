@@ -489,6 +489,219 @@ export const guides: Record<string, ExamGuide> = {
     verifiedOn: "2026-12-24",
   },
 
+  "azure-fundamentals": {
+    summary: "Microsoft Azure Fundamentals (exam AZ-900) proves foundational knowledge of cloud concepts, core Azure services and Azure management and governance. The exam lasts 45 minutes and the passing score is 700.",
+    administeredBy: { name: "Microsoft", url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/" },
+    whatItIs: [
+      "AZ-900 is Microsoft's entry-level Azure exam. It tests understanding of cloud concepts and Azure services rather than hands-on administration.",
+      "It covers three skill areas: cloud concepts, Azure architecture and services, and Azure management and governance.",
+    ],
+    whoTakesIt: [
+      "People new to the cloud, students, and professionals who work with Azure and want to show foundational knowledge.",
+      "Candidates preparing for role-based Azure certifications who want a foundation first.",
+    ],
+    eligibility: ["Check Microsoft Learn for any recommended experience and the current requirements before you schedule."],
+    facts: [
+      { label: "Exam code", value: "AZ-900" },
+      { label: "Length", value: "45 minutes" },
+      { label: "Passing score", value: "700" },
+      { label: "Skill areas", value: "Cloud concepts; Azure architecture and services; Azure management and governance" },
+      { label: "Delivery", value: "Proctored exam, scheduled through Pearson VUE (or Certiport for eligible students and educators)" },
+      { label: "Languages", value: "English, Japanese, Chinese (Simplified), Korean, Spanish, German, French, Indonesian, Arabic, Chinese (Traditional), Italian, Portuguese (Brazil) and Russian" },
+    ],
+    blueprint: {
+      title: "Skills measured (as of July 20, 2026)",
+      note: "Percentage ranges published by Microsoft in the AZ-900 study guide.",
+      rows: [
+        { area: "Describe cloud concepts", weight: "25–30%" },
+        { area: "Describe Azure architecture and services", weight: "35–40%" },
+        { area: "Describe Azure management and governance", weight: "30–35%" },
+      ],
+    },
+    scoring: ["Microsoft states a passing score of 700. See Microsoft Learn for how scores are reported."],
+    retakes: ["If you don't pass, you can retake the exam 24 hours after your first attempt. Waiting periods for later retakes differ; see Microsoft's exam retake policy."],
+    fees: ["The price depends on the country or region where you take the exam. Microsoft shows the price for your location when you schedule."],
+    delivery: [
+      "Scheduled through Pearson VUE. Students and educators may be able to schedule through Certiport.",
+      "Microsoft notes that the certification may be eligible for college credit recommendations (ACE).",
+    ],
+    changes: ["Microsoft's study guide lists the skills measured as of July 20, 2026. Check it for the most recent update before you start studying."],
+    challenges: [
+      "Similar-sounding services (for example Azure Policy vs resource locks vs tags) that do different jobs.",
+      "Wide coverage in a short exam: 45 minutes.",
+      "The architecture and services area is the largest (35–40%).",
+    ],
+    strategy: [
+      "Work through the official study guide and the free Microsoft Learn training path for AZ-900.",
+      "Build a comparison sheet of governance tools: Azure Policy, resource locks, tags, role-based access control.",
+      "Use a free or trial Azure account to see services such as virtual machines, storage accounts and resource groups.",
+      "Take timed practice tests and review why each wrong option describes a different service.",
+    ],
+    timeline: [
+      { phase: "Week 1", focus: "Cloud concepts: models, service types, benefits, shared responsibility" },
+      { phase: "Week 2", focus: "Azure architecture, compute, networking, storage, identity" },
+      { phase: "Week 3", focus: "Management and governance: cost, policy, locks, monitoring; then timed practice" },
+    ],
+    faqs: [
+      { q: "How long is the AZ-900 exam?", a: "45 minutes." },
+      { q: "What score do I need to pass AZ-900?", a: "700." },
+      { q: "How much does AZ-900 cost?", a: "The price varies by country or region. Microsoft shows the price when you schedule." },
+      { q: "Can I retake AZ-900?", a: "Yes. You can retake it 24 hours after a first failed attempt; later waiting periods are set out in Microsoft's retake policy." },
+    ],
+    sources: [
+      { name: "Microsoft Certified: Azure Fundamentals", url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/" },
+      { name: "AZ-900 study guide", url: "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-900" },
+      { name: "Microsoft exam retake policy", url: "https://learn.microsoft.com/en-us/credentials/support/retake-policy" },
+    ],
+    verifiedOn: "2026-12-24",
+  },
+
+  "aws-solutions-architect": {
+    summary: "AWS Certified Solutions Architect – Associate (SAA-C03) tests your ability to design secure, resilient, high-performing and cost-optimized solutions on AWS. The exam has 65 questions in 130 minutes, and the passing score is 720 on a scale of 100–1,000.",
+    administeredBy: { name: "Amazon Web Services (AWS)", url: "https://aws.amazon.com/certification/certified-solutions-architect-associate/" },
+    whatItIs: [
+      "An associate-level AWS certification focused on designing architectures that meet requirements using AWS services.",
+      "Questions are mostly scenarios: you choose the design that best satisfies the stated security, resilience, performance or cost requirements.",
+    ],
+    whoTakesIt: ["Cloud architects, engineers and developers who design solutions on AWS. AWS recommends at least 1 year of hands-on experience designing cloud solutions that use AWS services."],
+    eligibility: ["AWS recommends at least 1 year of hands-on experience designing cloud solutions with AWS services. Check AWS for current requirements."],
+    facts: [
+      { label: "Exam code", value: "SAA-C03" },
+      { label: "Questions", value: "65 (50 scored and 15 unscored)" },
+      { label: "Length", value: "130 minutes" },
+      { label: "Question types", value: "Multiple choice (one correct of four) and multiple response (two or more correct of five or more)" },
+      { label: "Passing score", value: "720 (scaled score of 100–1,000)" },
+      { label: "Fee", value: "150 USD" },
+      { label: "Validity", value: "3 years" },
+    ],
+    blueprint: {
+      title: "Exam domains (SAA-C03)",
+      note: "Weights published in the AWS exam guide (version 1.1).",
+      rows: [
+        { area: "Design Secure Architectures", weight: "30%" },
+        { area: "Design Resilient Architectures", weight: "26%" },
+        { area: "Design High-Performing Architectures", weight: "24%" },
+        { area: "Design Cost-Optimized Architectures", weight: "20%" },
+      ],
+    },
+    scoring: [
+      "Results are reported as a scaled score from 100 to 1,000. The minimum passing score is 720.",
+      "15 of the 65 questions are unscored and are used by AWS to evaluate future questions. They are not identified, so treat every question as scored.",
+    ],
+    fees: ["150 USD. See AWS for taxes, exchange rates and any discounts."],
+    delivery: ["Taken at a Pearson VUE testing centre or as an online proctored exam."],
+    changes: [
+      "AWS published version 1.1 of the SAA-C03 exam guide on October 29, 2026. Use it to check the current task statements.",
+      "AWS states the Italian-language exam will be retired after December 31, 2026.",
+    ],
+    challenges: [
+      "Long scenarios with several plausible answers. The best answer is the one that meets every requirement, often with the least operational overhead.",
+      "Multiple-response questions, which need every correct option.",
+      "A broad range of services across compute, storage, databases, networking and security.",
+    ],
+    strategy: [
+      "Read the exam guide's task statements and map each to the services involved.",
+      "Underline the key requirement words in each scenario: 'most cost-effective', 'least operational overhead', 'highly available'.",
+      "Practise in an AWS account (watch the free tier limits): VPCs, security groups, IAM roles, S3 and RDS.",
+      "Learn the trade-offs: Multi-AZ vs read replicas, SQS vs direct calls, S3 storage classes, EC2 purchasing options.",
+      "Take full timed practice tests; at about 2 minutes per question, pace matters.",
+    ],
+    timeline: [
+      { phase: "Weeks 1–2", focus: "Secure architectures: IAM, encryption, network security" },
+      { phase: "Weeks 3–4", focus: "Resilient architectures: Multi-AZ, decoupling, backup and recovery" },
+      { phase: "Week 5", focus: "High-performing architectures: caching, databases, storage, content delivery" },
+      { phase: "Week 6", focus: "Cost optimization, then full timed practice exams" },
+    ],
+    faqs: [
+      { q: "How many questions are on the AWS Solutions Architect – Associate exam?", a: "65 questions, of which 50 are scored and 15 are unscored." },
+      { q: "What is the passing score for SAA-C03?", a: "720 on a scale of 100–1,000." },
+      { q: "How much does the exam cost?", a: "150 USD." },
+      { q: "How long is the certification valid?", a: "3 years." },
+    ],
+    sources: [
+      { name: "AWS Certified Solutions Architect – Associate", url: "https://aws.amazon.com/certification/certified-solutions-architect-associate/" },
+      { name: "SAA-C03 exam guide", url: "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html" },
+    ],
+    verifiedOn: "2026-12-24",
+  },
+
+  gre: {
+    summary: "The GRE General Test is a graduate and business school admissions test from ETS. It takes about 1 hour and 58 minutes, with five sections: Analytical Writing, two Verbal Reasoning sections and two Quantitative Reasoning sections.",
+    administeredBy: { name: "ETS", url: "https://www.ets.org/gre/test-takers/general-test/about.html" },
+    whatItIs: [
+      "The GRE General Test measures verbal reasoning, quantitative reasoning and analytical writing skills.",
+      "Since September 22, 2023, it has been shorter (about 1 hour and 58 minutes), with one essay task.",
+    ],
+    whoTakesIt: ["Applicants to graduate programmes, including many master's, doctoral and business programmes. Check each programme's admissions requirements."],
+    eligibility: ["Check ETS for registration and identification requirements for the country where you test."],
+    facts: [
+      { label: "Length", value: "About 1 hour and 58 minutes" },
+      { label: "Sections", value: "Analytical Writing (1), Verbal Reasoning (2), Quantitative Reasoning (2)" },
+      { label: "Analytical Writing", value: "One 'Analyze an Issue' task, 30 minutes, always first" },
+      { label: "Verbal Reasoning", value: "Section 1: 12 questions, 18 minutes. Section 2: 15 questions, 23 minutes" },
+      { label: "Quantitative Reasoning", value: "Section 1: 12 questions, 21 minutes. Section 2: 15 questions, 26 minutes" },
+      { label: "Fee", value: "$249 in most areas ($237.86 in China), effective August 1, 2026" },
+      { label: "Score validity", value: "5 years" },
+    ],
+    blueprint: {
+      title: "Test structure",
+      note: "Sections and timing published by ETS. Verbal and Quantitative are adaptive by section. There may also be an unscored or research section.",
+      rows: [
+        { area: "Analytical Writing · Analyze an Issue (30 minutes)" },
+        { area: "Verbal Reasoning · Reading Comprehension, Text Completion, Sentence Equivalence" },
+        { area: "Quantitative Reasoning · Quantitative Comparison, Multiple Choice, Numeric Entry" },
+        { area: "Quantitative content · Arithmetic, algebra, geometry, data analysis" },
+      ],
+    },
+    scoring: [
+      "Analytical Writing is scored on a 6-point holistic scale.",
+      "Verbal and Quantitative Reasoning are adaptive by section: your performance on the first section determines the difficulty of the second.",
+      "ScoreSelect lets you choose which test scores to send to schools. Scores are reported in about 8–10 days.",
+    ],
+    retakes: ["You can take the GRE General Test once every 21 days, up to five times within any continuous rolling 12-month period."],
+    fees: [
+      "Test fee: $249 in most areas; $237.86 in China (effective August 1, 2026).",
+      "Rescheduling fee: $55. Additional score reports: $40 each. Four free score recipients are included.",
+    ],
+    delivery: ["Available at a test centre or at home, around the clock, every day. An on-screen calculator is provided for the Quantitative sections."],
+    changes: ["Since September 22, 2023, the test has been about 1 hour and 58 minutes long, with one Analytical Writing task ('Analyze an Issue')."],
+    challenges: [
+      "Advanced vocabulary used in context in Text Completion and Sentence Equivalence.",
+      "Sentence Equivalence needs two answers that give sentences alike in meaning.",
+      "Quantitative Comparison traps, such as assuming a variable is a positive whole number.",
+      "No spellchecker in Analytical Writing.",
+      "Time pressure: about 1.5 minutes per Verbal question and under 2 minutes per Quant question.",
+    ],
+    strategy: [
+      "Use ETS's free official practice materials to get used to the interface and question types.",
+      "Build vocabulary from reading, learning words in context and in synonym groups.",
+      "For Quantitative Comparison, test several kinds of numbers: negatives, fractions, zero and one.",
+      "Practise timed Issue essays with a clear position and specific examples, and proofread without a spellchecker.",
+      "Take full-length timed practice to build stamina and pacing.",
+    ],
+    timeline: [
+      { phase: "Weeks 1–2", focus: "Diagnostic test; quant fundamentals; vocabulary routine" },
+      { phase: "Weeks 3–5", focus: "Verbal question types; quant problem solving and comparison" },
+      { phase: "Weeks 6–7", focus: "Timed Issue essays; mixed timed sections" },
+      { phase: "Week 8", focus: "Full-length practice tests and review" },
+    ],
+    faqs: [
+      { q: "How long is the GRE General Test?", a: "About 1 hour and 58 minutes, with five sections." },
+      { q: "How much does the GRE cost?", a: "$249 in most areas and $237.86 in China, effective August 1, 2026." },
+      { q: "How often can I retake the GRE?", a: "Once every 21 days, up to five times in any rolling 12-month period." },
+      { q: "How long are GRE scores valid?", a: "5 years." },
+      { q: "Can I choose which scores schools see?", a: "Yes. ScoreSelect lets you choose which scores to send." },
+    ],
+    sources: [
+      { name: "About the GRE General Test", url: "https://www.ets.org/gre/test-takers/general-test/about.html" },
+      { name: "GRE test structure", url: "https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html" },
+      { name: "GRE registration", url: "https://www.ets.org/gre/test-takers/general-test/register.html" },
+      { name: "GRE fees", url: "https://www.ets.org/gre/test-takers/general-test/register/fees.html" },
+      { name: "Sending GRE scores", url: "https://www.ets.org/gre/test-takers/general-test/scores/send-scores.html" },
+    ],
+    verifiedOn: "2026-12-24",
+  },
+
 };
 
 export const getGuide = (exam: { slug: string }): ExamGuide | undefined => guides[exam.slug];

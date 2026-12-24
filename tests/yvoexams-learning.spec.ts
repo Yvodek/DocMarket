@@ -127,7 +127,7 @@ test("homepage sample question and practice links", async ({ page }) => {
   await sample.getByRole("button", { name: "Check answer" }).click();
   await expect(sample.locator(".feedback")).toContainText("Correct");
   await expect(sample.getByRole("link", { name: "Keep practising →" })).toHaveAttribute("href", "/exams/nclex-rn/practice");
-  await expect(page.locator("#practice .practice-cards a")).toHaveCount(7); // 6 practice banks + dashboard
+  await expect(page.locator("#practice .practice-cards a")).toHaveCount(10); // 9 practice banks + dashboard
   expect(errors).toEqual([]);
 });
 
@@ -145,6 +145,9 @@ for (const [slug, fact, topic] of [
   ["nclex-pn", "Minimum 85, maximum 150", "Coordinated Care"],
   ["ati-teas", "209 minutes", "Human anatomy and physiology"],
   ["comptia-a-plus", "Core 1: 675; Core 2: 700", "Core 2 · Security"],
+  ["azure-fundamentals", "45 minutes", "Describe Azure management and governance"],
+  ["aws-solutions-architect", "720 (scaled score of 100–1,000)", "Design Cost-Optimized Architectures"],
+  ["gre", "About 1 hour and 58 minutes", "Quantitative Comparison"],
 ] as const) {
   test(`new guide ${slug}: facts, blueprint, unreviewed noindex, working practice`, async ({ page }) => {
     const errors = trackErrors(page);

@@ -5,6 +5,9 @@ import { securityPlus } from "./banks/comptia-security-plus";
 import { nclexPn } from "./banks/nclex-pn";
 import { atiTeas } from "./banks/ati-teas";
 import { aPlus } from "./banks/comptia-a-plus";
+import { azureFundamentals } from "./banks/azure-fundamentals";
+import { awsSaa } from "./banks/aws-solutions-architect";
+import { gre } from "./banks/gre";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
@@ -14,6 +17,9 @@ export const banks: Record<string, QuestionBank> = {
   [nclexPn.examSlug]: nclexPn,
   [atiTeas.examSlug]: atiTeas,
   [aPlus.examSlug]: aPlus,
+  [azureFundamentals.examSlug]: azureFundamentals,
+  [awsSaa.examSlug]: awsSaa,
+  [gre.examSlug]: gre,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];

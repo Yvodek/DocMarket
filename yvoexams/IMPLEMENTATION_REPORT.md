@@ -166,3 +166,13 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Review status:** all new content is `draft` with no `reviewedBy`, so these pages are noindex and stay out of the sitemap until the owner confirms the expert review.
 - **PMP skipped:** pmi.org returned HTTP 403 to automated fetches, so no facts could be verified.
 - **Tests:** 11 unit tests (integrity checks now cover all 6 banks) and 25 browser tests pass against the production build.
+
+## Guides batch 3 (2026-12-24)
+
+- **New guides and practice banks:**
+  - **Microsoft Azure Fundamentals (AZ-900):** skills measured as of July 20, 2026, from Microsoft Learn; 13 questions across the 3 skill areas.
+  - **AWS Solutions Architect – Associate (SAA-C03):** format, scoring and domain weights from the AWS exam page and exam guide v1.1; 13 scenario questions across the 4 domains.
+  - **GRE General Test:** structure, timing, fees and retake rules from ets.org; 12 Verbal and Quant questions (Analytical Writing is covered in the guide only). Numeric score ranges were not verified, so they are left out.
+- **Review status:** all new content is `draft` with no `reviewedBy`, so these pages are noindex and stay out of the sitemap until the owner confirms the expert review.
+- **Skipped:** CISSP (isc2.org returned HTTP 403). PMP is still blocked.
+- **Tests:** 11 unit tests (integrity checks now cover all 9 banks) and 28 browser tests pass against the production build.
