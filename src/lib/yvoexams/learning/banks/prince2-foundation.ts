@@ -15,7 +15,7 @@ export const prince2Foundation: QuestionBank = {
   ],
   questions: [
     {
-      id: "p2-001", version: 1, topic: "principles", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "p2-001", version: 1, topic: "principles", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which PRINCE2 principle says a project must remain desirable, viable and achievable throughout?",
       choices: [
         { id: "a", text: "Ensure continued business justification", why: "Correct. The project must stay justified at every stage." },
@@ -28,7 +28,7 @@ export const prince2Foundation: QuestionBank = {
       concept: "Continued business justification", objective: "Identify the PRINCE2 principles.",
     },
     {
-      id: "p2-002", version: 1, topic: "principles", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "p2-002", version: 1, topic: "principles", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What does \"manage by exception\" mean in PRINCE2?",
       choices: [
         { id: "a", text: "Tolerances are set for each level, and issues are escalated only if a tolerance is forecast to be exceeded", why: "Correct. This lets each level manage within its limits." },
@@ -41,7 +41,7 @@ export const prince2Foundation: QuestionBank = {
       concept: "Manage by exception", objective: "Explain the PRINCE2 principles.",
     },
     {
-      id: "p2-003", version: 1, topic: "principles", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "p2-003", version: 1, topic: "principles", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "How many principles does PRINCE2 have?",
       choices: [
         { id: "a", text: "Seven", why: "Correct. PRINCE2 has seven principles." },
@@ -54,7 +54,7 @@ export const prince2Foundation: QuestionBank = {
       concept: "Number of PRINCE2 principles", objective: "Recall the structure of PRINCE2.",
     },
     {
-      id: "p2-004", version: 1, topic: "practices", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "p2-004", version: 1, topic: "practices", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which role on the project board represents those who will use the project's products?",
       choices: [
         { id: "a", text: "Senior user", why: "Correct. The senior user represents user interests and benefits." },
@@ -67,7 +67,7 @@ export const prince2Foundation: QuestionBank = {
       concept: "Project board roles", objective: "Describe the PRINCE2 organisation.",
     },
     {
-      id: "p2-005", version: 1, topic: "practices", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "p2-005", version: 1, topic: "practices", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which PRINCE2 practice deals with uncertain events that could affect objectives?",
       choices: [
         { id: "a", text: "Risk", why: "Correct. The risk practice identifies, assesses and controls uncertainty." },
@@ -80,7 +80,7 @@ export const prince2Foundation: QuestionBank = {
       concept: "Risk practice purpose", objective: "Describe the PRINCE2 practices.",
     },
     {
-      id: "p2-006", version: 1, topic: "practices", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "p2-006", version: 1, topic: "practices", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Who is ultimately accountable for a PRINCE2 project?",
       choices: [
         { id: "a", text: "The executive", why: "Correct. The executive is accountable for the project's success." },
@@ -93,7 +93,7 @@ export const prince2Foundation: QuestionBank = {
       concept: "Executive accountability", objective: "Describe PRINCE2 roles.",
     },
     {
-      id: "p2-007", version: 1, topic: "practices", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "p2-007", version: 1, topic: "practices", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is a product description used for?",
       choices: [
         { id: "a", text: "To define a product's purpose, composition and quality criteria", why: "Correct. It sets out what the product must be and how it will be checked." },
@@ -106,7 +106,7 @@ export const prince2Foundation: QuestionBank = {
       concept: "Product descriptions", objective: "Apply the quality and plans practices.",
     },
     {
-      id: "p2-008", version: 1, topic: "processes", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "p2-008", version: 1, topic: "processes", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which process ensures there's a viable and worthwhile project before it's initiated?",
       choices: [
         { id: "a", text: "Starting up a project", why: "Correct. It checks the prerequisites before initiation." },
@@ -119,7 +119,7 @@ export const prince2Foundation: QuestionBank = {
       concept: "Starting up a project", objective: "Describe the PRINCE2 processes.",
     },
     {
-      id: "p2-009", version: 1, topic: "processes", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "p2-009", version: 1, topic: "processes", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which process gives the project board what it needs to decide whether to continue at the end of each stage?",
       choices: [
         { id: "a", text: "Managing a stage boundary", why: "Correct. It updates plans and the business case for the board's review." },
@@ -132,7 +132,7 @@ export const prince2Foundation: QuestionBank = {
       concept: "Managing a stage boundary", objective: "Describe the PRINCE2 processes.",
     },
     {
-      id: "p2-010", version: 1, topic: "processes", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "p2-010", version: 1, topic: "processes", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which process runs from start-up to closure and is the project board's responsibility?",
       choices: [
         { id: "a", text: "Directing a project", why: "Correct. The board directs the project throughout." },

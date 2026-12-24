@@ -15,7 +15,7 @@ export const inbde: QuestionBank = {
   ],
   questions: [
     {
-      id: "inbde-001", version: 1, topic: "dtp", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "inbde-001", version: 1, topic: "dtp", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In the Universal Numbering System, tooth #8 is the:",
       choices: [
         { id: "a", text: "Maxillary right central incisor", why: "Correct. Numbering starts at the maxillary right third molar (#1), so #8 is the right central incisor." },
@@ -28,7 +28,7 @@ export const inbde: QuestionBank = {
       concept: "Universal tooth numbering", objective: "Identify teeth using the Universal system.",
     },
     {
-      id: "inbde-002", version: 1, topic: "dtp", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "inbde-002", version: 1, topic: "dtp", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A tooth has sharp pain to cold that lingers for over a minute after the stimulus is removed. Which pulpal diagnosis is most likely?",
       choices: [
         { id: "a", text: "Symptomatic irreversible pulpitis", why: "Correct. Lingering pain after the stimulus is removed points to irreversible pulpitis." },
@@ -41,7 +41,7 @@ export const inbde: QuestionBank = {
       concept: "Pulpal diagnosis", objective: "Interpret clinical findings to reach a diagnosis.",
     },
     {
-      id: "inbde-003", version: 1, topic: "dtp", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "inbde-003", version: 1, topic: "dtp", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient's hypertension is well controlled with medication and they have no other conditions. Under the ASA Physical Status Classification, they are:",
       choices: [
         { id: "a", text: "ASA II", why: "Correct. ASA II is a patient with mild systemic disease without substantive functional limitations." },
@@ -54,7 +54,7 @@ export const inbde: QuestionBank = {
       concept: "ASA Physical Status Classification", objective: "Assess medical risk for dental treatment.",
     },
     {
-      id: "inbde-004", version: 1, topic: "dtp", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "inbde-004", version: 1, topic: "dtp", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which radiograph is most useful for detecting interproximal caries on posterior teeth?",
       choices: [
         { id: "a", text: "Bitewing", why: "Correct. Bitewings show the proximal surfaces of upper and lower posterior teeth with little overlap." },
@@ -67,7 +67,7 @@ export const inbde: QuestionBank = {
       concept: "Radiographic selection", objective: "Select appropriate diagnostic imaging.",
     },
     {
-      id: "inbde-005", version: 1, topic: "ohm", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "inbde-005", version: 1, topic: "ohm", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "How many milligrams of lidocaine are in one 1.8 mL cartridge of 2% lidocaine with epinephrine?",
       answer: 36, tolerance: 0.001, unit: "mg",
       explanation: "A 2% solution contains 2 g per 100 mL, which is 20 mg/mL.",
@@ -76,7 +76,7 @@ export const inbde: QuestionBank = {
       misconception: "Treating 2% as 2 mg/mL instead of 20 mg/mL.",
     },
     {
-      id: "inbde-006", version: 1, topic: "ohm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "inbde-006", version: 1, topic: "ohm", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "An adult with a prosthetic heart valve needs a dental extraction and has no penicillin allergy. Under the AHA's 2021 scientific statement, what is the standard oral prophylaxis?",
       choices: [
         { id: "a", text: "Amoxicillin 2 g, 30–60 minutes before the procedure", why: "Correct. This is the standard adult oral regimen." },
@@ -89,7 +89,7 @@ export const inbde: QuestionBank = {
       concept: "Infective endocarditis prophylaxis", objective: "Apply antibiotic prophylaxis guidelines.",
     },
     {
-      id: "inbde-007", version: 1, topic: "ohm", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "inbde-007", version: 1, topic: "ohm", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient feels light-headed, pale and sweaty in the chair just after an injection, then briefly loses consciousness. What is the first step?",
       choices: [
         { id: "a", text: "Place the patient supine with the legs slightly raised", why: "Correct. This is vasovagal syncope; positioning restores blood flow to the brain." },
@@ -102,7 +102,7 @@ export const inbde: QuestionBank = {
       concept: "Managing syncope", objective: "Manage medical emergencies in the dental office.",
     },
     {
-      id: "inbde-008", version: 1, topic: "ohm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "inbde-008", version: 1, topic: "ohm", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In the 2017 classification of periodontitis, what does the grade describe?",
       choices: [
         { id: "a", text: "The rate of disease progression and risk factors", why: "Correct. Grades A to C reflect progression rate and risk factors such as smoking and diabetes." },
@@ -115,7 +115,7 @@ export const inbde: QuestionBank = {
       concept: "Periodontal staging and grading", objective: "Classify periodontal disease.",
     },
     {
-      id: "inbde-009", version: 1, topic: "ohm", difficulty: 2, kind: "multi", source: "original", review: "draft",
+      id: "inbde-009", version: 1, topic: "ohm", difficulty: 2, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "Which are appropriate uses or features of silver diamine fluoride (SDF)? Select all that apply.",
       choices: [
         { id: "a", text: "Arresting active caries lesions", why: "Correct. SDF is used to arrest caries non-invasively." },
@@ -128,7 +128,7 @@ export const inbde: QuestionBank = {
       concept: "Silver diamine fluoride", objective: "Select caries management strategies.",
     },
     {
-      id: "inbde-010", version: 1, topic: "pp", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "inbde-010", version: 1, topic: "pp", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Obtaining informed consent before treatment most directly reflects which ethical principle?",
       choices: [
         { id: "a", text: "Patient autonomy", why: "Correct. Informed consent respects the patient's right to decide about their care." },
@@ -141,7 +141,7 @@ export const inbde: QuestionBank = {
       concept: "Ethics: autonomy and informed consent", objective: "Apply ethical principles to practice.",
     },
     {
-      id: "inbde-011", version: 1, topic: "pp", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "inbde-011", version: 1, topic: "pp", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "According to CDC infection-control guidance for dental settings, how often should steam sterilisers be checked with a biological (spore) indicator?",
       choices: [
         { id: "a", text: "At least weekly", why: "Correct. The CDC recommends at least weekly spore testing." },
@@ -154,7 +154,7 @@ export const inbde: QuestionBank = {
       concept: "Sterilisation monitoring", objective: "Apply infection-control standards.",
     },
     {
-      id: "inbde-012", version: 1, topic: "pp", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "inbde-012", version: 1, topic: "pp", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In a negligence claim, which element links the dentist's breach of duty to the patient's injury?",
       choices: [
         { id: "a", text: "Causation", why: "Correct. The breach must have caused the injury." },

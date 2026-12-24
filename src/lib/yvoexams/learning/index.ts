@@ -54,6 +54,9 @@ import { plab } from "./banks/plab";
 import { sqe } from "./banks/sqe";
 import { peExam } from "./banks/pe-exam";
 import { ibDiploma } from "./banks/ib-diploma";
+import { hesiA2 } from "./banks/hesi-a2";
+import { hesiExitExam } from "./banks/hesi-exit-exam";
+import { ascpBoc } from "./banks/ascp-boc";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
@@ -112,6 +115,9 @@ export const banks: Record<string, QuestionBank> = {
   [sqe.examSlug]: sqe,
   [peExam.examSlug]: peExam,
   [ibDiploma.examSlug]: ibDiploma,
+  [hesiA2.examSlug]: hesiA2,
+  [hesiExitExam.examSlug]: hesiExitExam,
+  [ascpBoc.examSlug]: ascpBoc,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];

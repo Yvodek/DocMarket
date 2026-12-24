@@ -20,7 +20,7 @@ export const gre: QuestionBank = {
   ],
   questions: [
     {
-      id: "gre-001", version: 1, topic: "rc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "gre-001", version: 1, topic: "rc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read the passage: "${RC_PASSAGE}" The passage is primarily concerned with`,
       choices: [
         { id: "a", text: "describing a more nuanced explanation of how urban birds adapt their songs", why: "Correct. It moves from the old assumption (louder) to a subtler finding (higher pitch) and its effect." },
@@ -35,7 +35,7 @@ export const gre: QuestionBank = {
       misconception: "Picking an answer that overstates the passage (option C).",
     },
     {
-      id: "gre-002", version: 1, topic: "rc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "gre-002", version: 1, topic: "rc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Based on the passage: "${RC_PASSAGE}" Which of the following can most reasonably be inferred?`,
       choices: [
         { id: "a", text: "A higher-pitched song is likely to be heard over a shorter distance than a lower-pitched one", why: "Correct. The passage states that 'higher notes carry less far'." },
@@ -49,7 +49,7 @@ export const gre: QuestionBank = {
       concept: "Reading comprehension: inference", objective: "Draw a supported inference from a passage.",
     },
     {
-      id: "gre-003", version: 1, topic: "tc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "gre-003", version: 1, topic: "tc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Although the findings were initially hailed as groundbreaking, later attempts to reproduce them showed the results to be ______.",
       choices: [
         { id: "a", text: "spurious", why: "Correct. 'Although … hailed' signals a contrast; failed replication shows the results were false or unreliable." },
@@ -63,7 +63,7 @@ export const gre: QuestionBank = {
       concept: "Text completion: contrast signals", objective: "Use signal words to predict the missing word.",
     },
     {
-      id: "gre-004", version: 1, topic: "tc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "gre-004", version: 1, topic: "tc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "The senator's explanation was so ______ that even her own advisers struggled to follow its many qualifications and digressions.",
       choices: [
         { id: "a", text: "convoluted", why: "Correct. 'Many qualifications and digressions' that are hard to follow describe something convoluted." },
@@ -77,7 +77,7 @@ export const gre: QuestionBank = {
       concept: "Text completion: cause and effect", objective: "Use the sentence's logic to choose a word.",
     },
     {
-      id: "gre-005", version: 1, topic: "se", difficulty: 2, kind: "multi", source: "original", review: "draft",
+      id: "gre-005", version: 1, topic: "se", difficulty: 2, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "Select the TWO answers that complete the sentence and produce sentences alike in meaning. \"The scientist was ______ about the early data, refusing to draw conclusions until further trials were complete.\"",
       choices: [
         { id: "a", text: "circumspect", why: "Correct. Means cautious and careful; fits refusing to draw early conclusions." },
@@ -93,7 +93,7 @@ export const gre: QuestionBank = {
       misconception: "Picking two words that each fit but mean different things.",
     },
     {
-      id: "gre-006", version: 1, topic: "se", difficulty: 3, kind: "multi", source: "original", review: "draft",
+      id: "gre-006", version: 1, topic: "se", difficulty: 3, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "Select the TWO answers that complete the sentence and produce sentences alike in meaning. \"Known for his ______ style, the editor rarely used two words where one would do.\"",
       choices: [
         { id: "a", text: "laconic", why: "Correct. Means using very few words." },
@@ -108,7 +108,7 @@ export const gre: QuestionBank = {
       concept: "Sentence equivalence", objective: "Use a definitional clue to find a synonym pair.",
     },
     {
-      id: "gre-007", version: 1, topic: "qc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "gre-007", version: 1, topic: "qc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "x > 0. Quantity A: x². Quantity B: x. Which is true?",
       choices: [
         { id: "a", text: "Quantity A is greater.", why: "True for x = 2 but not for x = 0.5." },
@@ -123,7 +123,7 @@ export const gre: QuestionBank = {
       misconception: "Assuming x is a whole number.",
     },
     {
-      id: "gre-008", version: 1, topic: "qc", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "gre-008", version: 1, topic: "qc", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Quantity A: 15% of 80. Quantity B: 80% of 15. Which is true?",
       choices: [
         { id: "a", text: "Quantity A is greater.", why: "Both equal 12." },
@@ -137,7 +137,7 @@ export const gre: QuestionBank = {
       concept: "Percent comparisons", objective: "Compare percent expressions efficiently.",
     },
     {
-      id: "gre-009", version: 1, topic: "ps", difficulty: 1, kind: "numeric", source: "original", review: "draft",
+      id: "gre-009", version: 1, topic: "ps", difficulty: 1, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "The average (arithmetic mean) of five numbers is 12. Four of the numbers are 10, 11, 13 and 14. What is the fifth number?",
       answer: 12, tolerance: 0.001, unit: "",
       explanation: "Use sum = average × count.",
@@ -145,7 +145,7 @@ export const gre: QuestionBank = {
       concept: "Averages and sums", objective: "Find a missing value from an average.",
     },
     {
-      id: "gre-010", version: 1, topic: "ps", difficulty: 1, kind: "numeric", source: "original", review: "draft",
+      id: "gre-010", version: 1, topic: "ps", difficulty: 1, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "If 2x − 5 = 3x + 4, what is the value of x?",
       answer: -9, tolerance: 0.001, unit: "",
       explanation: "Collect the x terms on one side and the constants on the other.",
@@ -154,7 +154,7 @@ export const gre: QuestionBank = {
       misconception: "Losing the negative sign in the last step.",
     },
     {
-      id: "gre-011", version: 1, topic: "ps", difficulty: 1, kind: "numeric", source: "original", review: "draft",
+      id: "gre-011", version: 1, topic: "ps", difficulty: 1, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A right triangle has legs of length 6 and 8. What is the length of the hypotenuse?",
       answer: 10, tolerance: 0.001, unit: "",
       explanation: "Use the Pythagorean theorem, or recognise the 3-4-5 triple scaled by 2.",
@@ -162,7 +162,7 @@ export const gre: QuestionBank = {
       concept: "Pythagorean theorem", objective: "Find a side of a right triangle.",
     },
     {
-      id: "gre-012", version: 1, topic: "ps", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "gre-012", version: 1, topic: "ps", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "The price of an item rises by 20% and then falls by 20%. What is the overall change from the original price?",
       choices: [
         { id: "a", text: "No change", why: "The 20% decrease applies to a larger amount, so the changes don't cancel." },

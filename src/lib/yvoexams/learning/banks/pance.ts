@@ -20,7 +20,7 @@ export const pance: QuestionBank = {
   ],
   questions: [
     {
-      id: "pance-001", version: 1, topic: "hx", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pance-001", version: 1, topic: "hx", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 62-year-old man has crushing substernal chest pain spreading to his left arm, with sweating. Which is the most important next step during the initial assessment?",
       choices: [
         { id: "a", text: "Obtain a 12-lead ECG promptly", why: "Correct. An early ECG identifies ST-elevation myocardial infarction and guides urgent treatment." },
@@ -33,7 +33,7 @@ export const pance: QuestionBank = {
       concept: "Chest pain evaluation", objective: "Prioritise assessment in suspected ACS.",
     },
     {
-      id: "pance-002", version: 1, topic: "hx", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pance-002", version: 1, topic: "hx", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient has right lower quadrant pain. Pressing on the left lower quadrant causes pain in the right lower quadrant. What is this finding called?",
       choices: [
         { id: "a", text: "Rovsing sign", why: "Correct. Pain in the RLQ when the LLQ is palpated suggests appendicitis." },
@@ -46,7 +46,7 @@ export const pance: QuestionBank = {
       concept: "Abdominal examination signs", objective: "Interpret physical examination findings.",
     },
     {
-      id: "pance-003", version: 1, topic: "dx-studies", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pance-003", version: 1, topic: "dx-studies", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient has fatigue, weight gain and cold intolerance. Which is the best initial laboratory test?",
       choices: [
         { id: "a", text: "Serum TSH", why: "Correct. TSH is the most sensitive initial screening test for primary thyroid dysfunction." },
@@ -59,7 +59,7 @@ export const pance: QuestionBank = {
       concept: "Thyroid function testing", objective: "Select appropriate initial tests.",
     },
     {
-      id: "pance-004", version: 1, topic: "dx-studies", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pance-004", version: 1, topic: "dx-studies", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which laboratory pattern is most consistent with iron deficiency anemia?",
       choices: [
         { id: "a", text: "Low ferritin, low MCV", why: "Correct. Iron deficiency causes low iron stores (ferritin) and small red cells (microcytosis)." },
@@ -72,7 +72,7 @@ export const pance: QuestionBank = {
       concept: "Anemia laboratory patterns", objective: "Interpret laboratory studies.",
     },
     {
-      id: "pance-005", version: 1, topic: "dx", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pance-005", version: 1, topic: "dx", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 24-year-old has a sudden severe headache described as the worst of their life, with neck stiffness. What is the most likely diagnosis to rule out urgently?",
       choices: [
         { id: "a", text: "Subarachnoid hemorrhage", why: "Correct. A sudden 'thunderclap' worst-ever headache needs urgent evaluation for subarachnoid hemorrhage." },
@@ -85,7 +85,7 @@ export const pance: QuestionBank = {
       concept: "Headache red flags", objective: "Identify the most likely diagnosis.",
     },
     {
-      id: "pance-006", version: 1, topic: "dx", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pance-006", version: 1, topic: "dx", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A child has a barking cough, inspiratory stridor and a low-grade fever after a few days of cold symptoms. What is the most likely diagnosis?",
       choices: [
         { id: "a", text: "Croup (laryngotracheobronchitis)", why: "Correct. A barking cough and stridor after a viral prodrome are classic for croup." },
@@ -98,7 +98,7 @@ export const pance: QuestionBank = {
       concept: "Pediatric respiratory diagnosis", objective: "Diagnose from classic presentations.",
     },
     {
-      id: "pance-007", version: 1, topic: "dx", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pance-007", version: 1, topic: "dx", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A sexually active woman has dysuria, urinary frequency and urgency without fever or flank pain. What is the most likely diagnosis?",
       choices: [
         { id: "a", text: "Uncomplicated cystitis (lower UTI)", why: "Correct. Lower urinary symptoms without systemic signs suggest cystitis." },
@@ -111,7 +111,7 @@ export const pance: QuestionBank = {
       concept: "Urinary tract infection", objective: "Differentiate UTI types.",
     },
     {
-      id: "pance-008", version: 1, topic: "hm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pance-008", version: 1, topic: "hm", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient with newly diagnosed hypertension asks about lifestyle changes. Which recommendation is most appropriate?",
       choices: [
         { id: "a", text: "Reduce sodium intake, exercise regularly and limit alcohol", why: "Correct. These are standard lifestyle measures that lower blood pressure." },
@@ -124,7 +124,7 @@ export const pance: QuestionBank = {
       concept: "Hypertension lifestyle counselling", objective: "Provide preventive education.",
     },
     {
-      id: "pance-009", version: 1, topic: "hm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pance-009", version: 1, topic: "hm", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which is a key counselling point for a patient with type 2 diabetes about foot care?",
       choices: [
         { id: "a", text: "Inspect your feet daily for cuts, blisters or sores", why: "Correct. Neuropathy can hide injuries, so daily inspection helps prevent ulcers." },
@@ -137,7 +137,7 @@ export const pance: QuestionBank = {
       concept: "Diabetic foot care education", objective: "Educate on preventive measures.",
     },
     {
-      id: "pance-010", version: 1, topic: "ci", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pance-010", version: 1, topic: "ci", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient has a tension pneumothorax with hypotension and tracheal deviation. What is the immediate intervention?",
       choices: [
         { id: "a", text: "Needle decompression followed by chest tube placement", why: "Correct. Tension pneumothorax is life-threatening and needs immediate decompression." },
@@ -150,7 +150,7 @@ export const pance: QuestionBank = {
       concept: "Emergency interventions", objective: "Select an urgent clinical intervention.",
     },
     {
-      id: "pance-011", version: 1, topic: "ci", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pance-011", version: 1, topic: "ci", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient has a deep laceration that is bleeding heavily from an extremity. What is the first step?",
       choices: [
         { id: "a", text: "Apply direct pressure to the wound", why: "Correct. Direct pressure is the first-line method of controlling bleeding." },
@@ -163,7 +163,7 @@ export const pance: QuestionBank = {
       concept: "Hemorrhage control", objective: "Perform initial wound management.",
     },
     {
-      id: "pance-012", version: 1, topic: "pharm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pance-012", version: 1, topic: "pharm", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient with type 2 diabetes and normal kidney function needs first-line drug therapy. Which medication is commonly used first?",
       choices: [
         { id: "a", text: "Metformin", why: "Correct. Metformin is a common first-line drug for type 2 diabetes when there's no contraindication." },
@@ -176,7 +176,7 @@ export const pance: QuestionBank = {
       concept: "Type 2 diabetes pharmacotherapy", objective: "Select first-line medications.",
     },
     {
-      id: "pance-013", version: 1, topic: "pharm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pance-013", version: 1, topic: "pharm", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which is the antidote for an opioid overdose with respiratory depression?",
       choices: [
         { id: "a", text: "Naloxone", why: "Correct. Naloxone is an opioid antagonist that reverses respiratory depression." },
@@ -189,7 +189,7 @@ export const pance: QuestionBank = {
       concept: "Toxicology antidotes", objective: "Match toxicities to antidotes.",
     },
     {
-      id: "pance-014", version: 1, topic: "sci", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pance-014", version: 1, topic: "sci", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Why do loop diuretics such as furosemide cause potassium loss?",
       choices: [
         { id: "a", text: "More sodium reaches the distal nephron, which increases potassium secretion", why: "Correct. Increased distal sodium delivery and flow promote potassium excretion." },
@@ -202,7 +202,7 @@ export const pance: QuestionBank = {
       concept: "Renal physiology and diuretics", objective: "Apply basic science to clinical effects.",
     },
     {
-      id: "pance-015", version: 1, topic: "prof", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pance-015", version: 1, topic: "prof", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A competent adult patient refuses a recommended procedure after its risks and benefits are explained. What should the PA do?",
       choices: [
         { id: "a", text: "Respect the decision, document the discussion and offer alternatives", why: "Correct. Competent adults may refuse treatment; this respects patient autonomy." },

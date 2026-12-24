@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { examPath, getExam } from "@/lib/yvoexams/catalogue";
 import { banks, getBank, practicePath } from "@/lib/yvoexams/learning";
-import { YVO_BRAND } from "@/lib/yvoexams/config";
+import { YVO_BRAND, examKeywords } from "@/lib/yvoexams/config";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { PracticeEngine } from "@/components/yvoexams/practice-engine";
 
@@ -19,7 +19,8 @@ export async function generateMetadata({ params }: PageProps<"/exams/[slug]/prac
   const title = `Free ${exam.name} Practice Questions with Rationales | ${YVO_BRAND.name}`;
   return {
     title: { absolute: title },
-    description: `Practise original ${exam.name} questions in tutor, timed, custom and diagnostic modes, with an explanation for every answer option.`,
+    description: `Prepare for the proctored ${exam.name} exam with original practice questions in tutor, timed, custom and diagnostic modes, with an explanation for every option.`,
+    keywords: examKeywords(exam.name),
     alternates: { canonical: practicePath(slug) },
     // Practice items are drafts awaiting expert review; keep them out of search until then.
     robots: bank.questions.every((q) => q.review === "expert-reviewed") ? undefined : { index: false, follow: true },

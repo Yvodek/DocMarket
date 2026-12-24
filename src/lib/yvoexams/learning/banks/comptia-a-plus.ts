@@ -22,7 +22,7 @@ export const aPlus: QuestionBank = {
   ],
   questions: [
     {
-      id: "aplus-001", version: 1, topic: "c1-mobile", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "aplus-001", version: 1, topic: "c1-mobile", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A laptop screen appears black, but when a flashlight is held close to it the user can faintly see the desktop. What is the most likely cause?",
       choices: [
         { id: "a", text: "Failed backlight", why: "Correct. The LCD is still drawing an image, but nothing is lighting it from behind." },
@@ -35,7 +35,7 @@ export const aPlus: QuestionBank = {
       concept: "Laptop display troubleshooting", objective: "Diagnose a laptop display fault from symptoms.",
     },
     {
-      id: "aplus-002", version: 1, topic: "c1-net", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "aplus-002", version: 1, topic: "c1-net", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A firewall must allow secure web (HTTPS) traffic to a server. Which TCP port should be open?",
       choices: [
         { id: "a", text: "80", why: "Port 80 is unencrypted HTTP." },
@@ -48,7 +48,7 @@ export const aPlus: QuestionBank = {
       concept: "Common TCP/UDP ports", objective: "Match services to their default ports.",
     },
     {
-      id: "aplus-003", version: 1, topic: "c1-net", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "aplus-003", version: 1, topic: "c1-net", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A Windows PC cannot reach the internet. Running ipconfig shows the address 169.254.23.10. What is the most likely problem?",
       choices: [
         { id: "a", text: "The PC could not get an address from a DHCP server", why: "Correct. 169.254.x.x is an APIPA (link-local) address that Windows assigns itself when DHCP fails." },
@@ -61,7 +61,7 @@ export const aPlus: QuestionBank = {
       concept: "APIPA and DHCP", objective: "Recognise APIPA addresses and their cause.",
     },
     {
-      id: "aplus-004", version: 1, topic: "c1-hw", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "aplus-004", version: 1, topic: "c1-hw", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A small office wants two drives to hold identical copies of data, so the system keeps running if one drive fails. Which RAID level does this?",
       choices: [
         { id: "a", text: "RAID 0", why: "RAID 0 stripes data for speed with no redundancy; one failure loses everything." },
@@ -75,7 +75,7 @@ export const aPlus: QuestionBank = {
       misconception: "Treating RAID as a backup. RAID protects against drive failure, not deletion or ransomware.",
     },
     {
-      id: "aplus-005", version: 1, topic: "c1-hw", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "aplus-005", version: 1, topic: "c1-hw", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A technician is installing an NVMe solid-state drive in a modern desktop. Which motherboard connector is it most likely to use?",
       choices: [
         { id: "a", text: "M.2 slot", why: "Correct. NVMe SSDs commonly use the M.2 form factor connected over PCIe." },
@@ -88,7 +88,7 @@ export const aPlus: QuestionBank = {
       concept: "Storage interfaces", objective: "Identify connectors for storage devices.",
     },
     {
-      id: "aplus-006", version: 1, topic: "c1-virt", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "aplus-006", version: 1, topic: "c1-virt", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A company switches to a web-based email service that it uses through a browser, with the provider managing everything. Which cloud model is this?",
       choices: [
         { id: "a", text: "Infrastructure as a Service (IaaS)", why: "IaaS provides virtual machines and storage that the customer manages." },
@@ -101,7 +101,7 @@ export const aPlus: QuestionBank = {
       concept: "Cloud service models", objective: "Distinguish IaaS, PaaS and SaaS.",
     },
     {
-      id: "aplus-007", version: 1, topic: "c1-trouble", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "aplus-007", version: 1, topic: "c1-trouble", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Following the CompTIA troubleshooting methodology, a technician has tested a theory and confirmed the cause of a problem. What is the next step?",
       choices: [
         { id: "a", text: "Establish a plan of action to resolve the problem and implement the solution", why: "Correct. Once the cause is confirmed, plan the fix (considering its impact) and implement it." },
@@ -114,7 +114,7 @@ export const aPlus: QuestionBank = {
       concept: "Troubleshooting methodology", objective: "Apply the troubleshooting steps in order.",
     },
     {
-      id: "aplus-008", version: 1, topic: "c1-trouble", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "aplus-008", version: 1, topic: "c1-trouble", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Right after a RAM upgrade, a desktop powers on but shows no display and beeps repeatedly. What should the technician check first?",
       choices: [
         { id: "a", text: "That the new memory modules are fully seated and compatible", why: "Correct. A recent RAM change plus POST beeps points to improperly seated or incompatible memory." },
@@ -127,7 +127,7 @@ export const aPlus: QuestionBank = {
       concept: "POST and beep codes", objective: "Troubleshoot boot failures after a hardware change.",
     },
     {
-      id: "aplus-009", version: 1, topic: "c2-os", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "aplus-009", version: 1, topic: "c2-os", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which Windows command scans protected system files and replaces corrupted ones?",
       choices: [
         { id: "a", text: "sfc /scannow", why: "Correct. System File Checker verifies and repairs protected system files." },
@@ -140,7 +140,7 @@ export const aPlus: QuestionBank = {
       concept: "Windows command-line tools", objective: "Choose the right Windows repair command.",
     },
     {
-      id: "aplus-010", version: 1, topic: "c2-os", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "aplus-010", version: 1, topic: "c2-os", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "On a Linux system, which command changes a file's permissions?",
       choices: [
         { id: "a", text: "chmod", why: "Correct. chmod changes read, write and execute permissions." },
@@ -153,7 +153,7 @@ export const aPlus: QuestionBank = {
       concept: "Linux commands", objective: "Use basic Linux permission commands.",
     },
     {
-      id: "aplus-011", version: 1, topic: "c2-sec", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "aplus-011", version: 1, topic: "c2-sec", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which login method is an example of multifactor authentication?",
       choices: [
         { id: "a", text: "A password and a security question", why: "Both are something you know: one factor used twice." },
@@ -167,7 +167,7 @@ export const aPlus: QuestionBank = {
       misconception: "Counting two knowledge-based items as two factors.",
     },
     {
-      id: "aplus-012", version: 1, topic: "c2-sec", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "aplus-012", version: 1, topic: "c2-sec", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A user receives an email that appears to be from the IT department, asking them to confirm their password through a link to a look-alike website. What is this?",
       choices: [
         { id: "a", text: "Phishing", why: "Correct. A fraudulent message tricks the user into revealing credentials." },
@@ -180,7 +180,7 @@ export const aPlus: QuestionBank = {
       concept: "Social engineering", objective: "Recognise phishing attempts.",
     },
     {
-      id: "aplus-013", version: 1, topic: "c2-soft", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "aplus-013", version: 1, topic: "c2-soft", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A Windows PC has become very slow. Which built-in tool shows which running process is using the most CPU?",
       choices: [
         { id: "a", text: "Task Manager", why: "Correct. The Processes tab shows CPU, memory, disk and network use per process." },
@@ -193,7 +193,7 @@ export const aPlus: QuestionBank = {
       concept: "Performance troubleshooting", objective: "Use Task Manager to find resource-heavy processes.",
     },
     {
-      id: "aplus-014", version: 1, topic: "c2-ops", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "aplus-014", version: 1, topic: "c2-ops", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Before handling memory modules inside a PC, what should a technician do to protect the components?",
       choices: [
         { id: "a", text: "Use an ESD wrist strap connected to a proper ground", why: "Correct. It equalises static charge and prevents electrostatic discharge damage." },

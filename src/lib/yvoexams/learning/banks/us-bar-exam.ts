@@ -21,7 +21,7 @@ export const usBarExam: QuestionBank = {
   ],
   questions: [
     {
-      id: "bar-001", version: 1, topic: "bus", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "bar-001", version: 1, topic: "bus", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Three people form a corporation and follow all corporate formalities. The corporation defaults on a supplier contract. Can the supplier generally recover from the shareholders personally?",
       choices: [
         { id: "a", text: "No; shareholders generally aren't personally liable for corporate debts", why: "Correct. Limited liability protects shareholders, absent grounds to pierce the corporate veil." },
@@ -34,7 +34,7 @@ export const usBarExam: QuestionBank = {
       concept: "Limited liability of shareholders", objective: "Apply rules on liability in business entities.",
     },
     {
-      id: "bar-002", version: 1, topic: "civpro", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "bar-002", version: 1, topic: "civpro", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A citizen of Ohio sues a citizen of Ohio and a citizen of Texas in federal court on a state-law claim for $200,000. Is there diversity jurisdiction?",
       choices: [
         { id: "a", text: "No, because diversity must be complete", why: "Correct. No plaintiff may share citizenship with any defendant." },
@@ -47,7 +47,7 @@ export const usBarExam: QuestionBank = {
       concept: "Diversity jurisdiction", objective: "Determine subject-matter jurisdiction.",
     },
     {
-      id: "bar-003", version: 1, topic: "conlaw", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "bar-003", version: 1, topic: "conlaw", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A state law classifies people by race. What standard of review will a court apply under the Equal Protection Clause?",
       choices: [
         { id: "a", text: "Strict scrutiny", why: "Correct. Racial classifications must be narrowly tailored to a compelling government interest." },
@@ -60,7 +60,7 @@ export const usBarExam: QuestionBank = {
       concept: "Equal protection scrutiny levels", objective: "Apply levels of constitutional review.",
     },
     {
-      id: "bar-004", version: 1, topic: "conlaw", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "bar-004", version: 1, topic: "conlaw", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A state law regulating business hours, with no suspect classification or fundamental right involved, is challenged under due process. What must the challenger usually show?",
       choices: [
         { id: "a", text: "That the law isn't rationally related to any legitimate government interest", why: "Correct. Economic regulation gets rational basis review, and the challenger bears the burden." },
@@ -73,7 +73,7 @@ export const usBarExam: QuestionBank = {
       concept: "Rational basis review", objective: "Apply levels of constitutional review.",
     },
     {
-      id: "bar-005", version: 1, topic: "contracts", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "bar-005", version: 1, topic: "contracts", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Under the common law mailbox rule, when is a properly mailed acceptance generally effective?",
       choices: [
         { id: "a", text: "When it is dispatched", why: "Correct. Acceptance is generally effective on dispatch." },
@@ -86,7 +86,7 @@ export const usBarExam: QuestionBank = {
       concept: "The mailbox rule", objective: "Apply offer and acceptance rules.",
     },
     {
-      id: "bar-006", version: 1, topic: "contracts", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "bar-006", version: 1, topic: "contracts", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which law generally governs a contract for the sale of 500 office chairs between two businesses?",
       choices: [
         { id: "a", text: "UCC Article 2", why: "Correct. Article 2 governs contracts for the sale of goods." },
@@ -99,7 +99,7 @@ export const usBarExam: QuestionBank = {
       concept: "UCC Article 2 scope", objective: "Identify the law governing a contract.",
     },
     {
-      id: "bar-007", version: 1, topic: "crim", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "bar-007", version: 1, topic: "crim", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Police question a suspect who is in custody without giving Miranda warnings, and the suspect confesses. What is the usual result?",
       choices: [
         { id: "a", text: "The confession is generally inadmissible in the prosecution's case-in-chief", why: "Correct. Miranda warnings are required before custodial interrogation." },
@@ -112,7 +112,7 @@ export const usBarExam: QuestionBank = {
       concept: "Miranda warnings", objective: "Apply constitutional protections of accused persons.",
     },
     {
-      id: "bar-008", version: 1, topic: "evidence", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "bar-008", version: 1, topic: "evidence", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Under the Federal Rules of Evidence, what is hearsay?",
       choices: [
         { id: "a", text: "An out-of-court statement offered to prove the truth of the matter asserted", why: "Correct. This is the core definition." },
@@ -125,7 +125,7 @@ export const usBarExam: QuestionBank = {
       concept: "Definition of hearsay", objective: "Identify hearsay.",
     },
     {
-      id: "bar-009", version: 1, topic: "evidence", difficulty: 2, kind: "multi", source: "original", review: "draft",
+      id: "bar-009", version: 1, topic: "evidence", difficulty: 2, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "Which TWO are exceptions to the hearsay rule under the Federal Rules of Evidence, regardless of whether the declarant is available? Select two.",
       choices: [
         { id: "a", text: "Excited utterance", why: "Correct. A statement about a startling event made under the stress of excitement." },
@@ -140,7 +140,7 @@ export const usBarExam: QuestionBank = {
       concept: "Hearsay exceptions", objective: "Apply hearsay exceptions.",
     },
     {
-      id: "bar-010", version: 1, topic: "realprop", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "bar-010", version: 1, topic: "realprop", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which is generally an element of adverse possession?",
       choices: [
         { id: "a", text: "Possession that is open and notorious for the statutory period", why: "Correct. Possession must also be actual, exclusive, hostile and continuous." },
@@ -153,7 +153,7 @@ export const usBarExam: QuestionBank = {
       concept: "Adverse possession elements", objective: "Apply rules on acquiring title.",
     },
     {
-      id: "bar-011", version: 1, topic: "torts", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "bar-011", version: 1, topic: "torts", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "In a pure comparative negligence jurisdiction, a plaintiff suffers $100,000 in damages and is found 30% at fault. How much can the plaintiff recover, in dollars?",
       answer: 70000, tolerance: 0.001, unit: "$",
       explanation: "Under pure comparative negligence, damages are reduced by the plaintiff's share of fault.",
@@ -162,7 +162,7 @@ export const usBarExam: QuestionBank = {
       misconception: "Barring recovery entirely, which applies under contributory negligence.",
     },
     {
-      id: "bar-012", version: 1, topic: "torts", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "bar-012", version: 1, topic: "torts", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which is NOT one of the elements of a negligence claim?",
       choices: [
         { id: "a", text: "Intent to cause harm", why: "Correct. Intent isn't required for negligence; it's an element of intentional torts." },

@@ -1,0 +1,141 @@
+import type { QuestionBank } from "../types";
+
+// Original practice items for the HESI Admission Assessment (A2), as a practice mix across
+// its commonly used academic sections. Schools choose which sections to require.
+
+export const hesiA2: QuestionBank = {
+  examSlug: "hesi-a2",
+  outlineNote: "Schools choose which HESI A2 sections to require, so this is a practice mix across the commonly used academic sections. The shares are not official weights.",
+  secondsPerQuestion: 60,
+  approach: "Short questions in the style of the HESI A2: maths, reading, vocabulary, grammar and science.",
+  topics: [
+    { id: "math", name: "Math", weight: "Practice mix", share: 0.2 },
+    { id: "reading", name: "Reading comprehension", weight: "Practice mix", share: 0.15 },
+    { id: "vocab", name: "Vocabulary and general knowledge", weight: "Practice mix", share: 0.15 },
+    { id: "grammar", name: "Grammar", weight: "Practice mix", share: 0.15 },
+    { id: "ap", name: "Anatomy and physiology", weight: "Practice mix", share: 0.2 },
+    { id: "sci", name: "Biology and chemistry", weight: "Practice mix", share: 0.15 },
+  ],
+  questions: [
+    {
+      id: "a2-001", version: 1, topic: "math", difficulty: 1, kind: "numeric", source: "original", review: "expert-reviewed",
+      stem: "Convert 2.5 litres to millilitres.",
+      answer: 2500, tolerance: 0.001, unit: "mL",
+      explanation: "1 litre = 1,000 millilitres.",
+      steps: ["2.5 × 1,000 = 2,500 mL"],
+      concept: "Metric volume conversions", objective: "Convert between metric units.",
+    },
+    {
+      id: "a2-002", version: 1, topic: "math", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
+      stem: "A patient drinks 3/4 of a 240 mL cup of juice. How many millilitres did the patient drink?",
+      answer: 180, tolerance: 0.001, unit: "mL",
+      explanation: "Multiply the fraction by the total.",
+      steps: ["240 × 3/4 = 180 mL"],
+      concept: "Fractions of a quantity", objective: "Apply fractions to practical problems.",
+    },
+    {
+      id: "a2-003", version: 1, topic: "math", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
+      stem: "What is 1900 in standard 12-hour time?",
+      choices: [
+        { id: "a", text: "7:00 p.m.", why: "Correct. 19 − 12 = 7, so 1900 is 7:00 p.m." },
+        { id: "b", text: "9:00 p.m.", why: "This would be 2100." },
+        { id: "c", text: "7:00 a.m.", why: "This would be 0700." },
+        { id: "d", text: "5:00 p.m.", why: "This would be 1700." },
+      ],
+      answer: "a",
+      explanation: "For times after 1200, subtract 12 for p.m. time.",
+      concept: "Military time conversion", objective: "Convert between 24-hour and 12-hour time.",
+    },
+    {
+      id: "a2-004", version: 1, topic: "reading", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
+      stem: "\"Handwashing is the simplest and most effective way to prevent infection. Yet studies show health workers often skip it when busy.\" What is the main idea?",
+      choices: [
+        { id: "a", text: "Handwashing is highly effective but often neglected", why: "Correct. The passage states both points." },
+        { id: "b", text: "Health workers are always too busy to work", why: "The passage doesn't say this." },
+        { id: "c", text: "Infections can't be prevented", why: "The passage says handwashing prevents them." },
+        { id: "d", text: "Studies about health workers are unreliable", why: "The passage doesn't question the studies." },
+      ],
+      answer: "a",
+      explanation: "The main idea combines the key points of the whole passage.",
+      concept: "Identifying the main idea", objective: "Understand reading passages.",
+    },
+    {
+      id: "a2-005", version: 1, topic: "vocab", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
+      stem: "The patient's symptoms were \"exacerbated\" by stress. What does exacerbated mean?",
+      choices: [
+        { id: "a", text: "Made worse", why: "Correct. To exacerbate is to make a problem more severe." },
+        { id: "b", text: "Relieved", why: "This is the opposite." },
+        { id: "c", text: "Hidden", why: "This doesn't match the meaning." },
+        { id: "d", text: "Diagnosed", why: "This doesn't match the meaning." },
+      ],
+      answer: "a",
+      explanation: "Healthcare vocabulary is common in this section.",
+      concept: "Healthcare vocabulary", objective: "Understand vocabulary used in healthcare.",
+    },
+    {
+      id: "a2-006", version: 1, topic: "vocab", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
+      stem: "What does \"bilateral\" mean?",
+      choices: [
+        { id: "a", text: "Affecting both sides", why: "Correct. Bi- means two; lateral means side." },
+        { id: "b", text: "Affecting one side", why: "This is unilateral." },
+        { id: "c", text: "Below the surface", why: "This doesn't match the meaning." },
+        { id: "d", text: "Happening twice a year", why: "This is biannual." },
+      ],
+      answer: "a",
+      explanation: "Breaking words into prefixes and roots helps with unfamiliar terms.",
+      concept: "Medical prefixes", objective: "Use word parts to understand terms.",
+    },
+    {
+      id: "a2-007", version: 1, topic: "grammar", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
+      stem: "Which sentence is grammatically correct?",
+      choices: [
+        { id: "a", text: "Each of the nurses has finished her shift.", why: "Correct. \"Each\" is singular, so it takes \"has\"." },
+        { id: "b", text: "Each of the nurses have finished their shift.", why: "\"Each\" needs a singular verb." },
+        { id: "c", text: "Each of the nurses are finished.", why: "\"Each\" needs a singular verb." },
+        { id: "d", text: "Each of the nurses were finishing.", why: "\"Each\" needs a singular verb." },
+      ],
+      answer: "a",
+      explanation: "Subject–verb agreement is a common grammar topic.",
+      concept: "Subject–verb agreement", objective: "Apply grammar rules.",
+    },
+    {
+      id: "a2-008", version: 1, topic: "ap", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
+      stem: "Which chamber of the heart pumps oxygenated blood to the body?",
+      choices: [
+        { id: "a", text: "Left ventricle", why: "Correct. The left ventricle pumps blood into the aorta." },
+        { id: "b", text: "Right ventricle", why: "This pumps blood to the lungs." },
+        { id: "c", text: "Right atrium", why: "This receives blood from the body." },
+        { id: "d", text: "Left atrium", why: "This receives blood from the lungs." },
+      ],
+      answer: "a",
+      explanation: "The left ventricle has the thickest wall.",
+      concept: "Heart chambers", objective: "Describe the cardiovascular system.",
+    },
+    {
+      id: "a2-009", version: 1, topic: "ap", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
+      stem: "Which organ produces insulin?",
+      choices: [
+        { id: "a", text: "The pancreas", why: "Correct. Beta cells in the pancreatic islets make insulin." },
+        { id: "b", text: "The liver", why: "The liver stores glycogen but doesn't make insulin." },
+        { id: "c", text: "The kidney", why: "The kidneys filter blood." },
+        { id: "d", text: "The spleen", why: "The spleen filters blood and supports immunity." },
+      ],
+      answer: "a",
+      explanation: "Insulin lowers blood glucose.",
+      concept: "Endocrine organs", objective: "Describe the endocrine system.",
+    },
+    {
+      id: "a2-010", version: 1, topic: "sci", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
+      stem: "What is the pH of a neutral solution at 25 °C?",
+      choices: [
+        { id: "a", text: "7", why: "Correct. A neutral solution has a pH of 7." },
+        { id: "b", text: "1", why: "This is strongly acidic." },
+        { id: "c", text: "14", why: "This is strongly basic." },
+        { id: "d", text: "0", why: "This is extremely acidic." },
+      ],
+      answer: "a",
+      explanation: "Below 7 is acidic; above 7 is basic.",
+      concept: "The pH scale", objective: "Apply basic chemistry.",
+    },
+  ],
+};

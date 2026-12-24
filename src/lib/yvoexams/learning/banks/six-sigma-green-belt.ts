@@ -18,7 +18,7 @@ export const sixSigmaGreenBelt: QuestionBank = {
   ],
   questions: [
     {
-      id: "ssgb-001", version: 1, topic: "org", difficulty: 1, kind: "numeric", source: "original", review: "draft",
+      id: "ssgb-001", version: 1, topic: "org", difficulty: 1, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "Customer demand is 480 units per day. The line runs one shift with 480 minutes of available production time. What is the takt time, in minutes per unit?",
       answer: 1, tolerance: 0.001, unit: "min/unit",
       explanation: "Takt time = available production time ÷ customer demand.",
@@ -26,7 +26,7 @@ export const sixSigmaGreenBelt: QuestionBank = {
       concept: "Takt time calculation", objective: "Apply lean concepts such as takt time.",
     },
     {
-      id: "ssgb-002", version: 1, topic: "org", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "ssgb-002", version: 1, topic: "org", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In lean thinking, which of these is an example of waste?",
       choices: [
         { id: "a", text: "Parts waiting in a queue between two process steps", why: "Correct. Waiting and excess inventory are both forms of waste." },
@@ -39,7 +39,7 @@ export const sixSigmaGreenBelt: QuestionBank = {
       concept: "Lean waste identification", objective: "Identify value-added and non-value-added activity.",
     },
     {
-      id: "ssgb-003", version: 1, topic: "define", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "ssgb-003", version: 1, topic: "define", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which document formally authorises a Six Sigma project and records its problem statement, scope, goals and team?",
       choices: [
         { id: "a", text: "The project charter", why: "Correct. The charter defines and authorises the project." },
@@ -52,7 +52,7 @@ export const sixSigmaGreenBelt: QuestionBank = {
       concept: "Project charter contents", objective: "Develop a project charter in the Define phase.",
     },
     {
-      id: "ssgb-004", version: 1, topic: "define", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ssgb-004", version: 1, topic: "define", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A team wants to show the process at a high level, from suppliers and inputs to outputs and customers, to agree project scope. Which tool fits best?",
       choices: [
         { id: "a", text: "SIPOC diagram", why: "Correct. SIPOC maps suppliers, inputs, process, outputs and customers." },
@@ -65,7 +65,7 @@ export const sixSigmaGreenBelt: QuestionBank = {
       concept: "SIPOC for scoping", objective: "Use Define-phase tools to scope a project.",
     },
     {
-      id: "ssgb-005", version: 1, topic: "define", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ssgb-005", version: 1, topic: "define", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In the Kano model, what happens with a basic (must-be) requirement?",
       choices: [
         { id: "a", text: "Meeting it doesn't delight customers, but failing to meet it causes strong dissatisfaction", why: "Correct. Basic requirements are expected." },
@@ -78,7 +78,7 @@ export const sixSigmaGreenBelt: QuestionBank = {
       concept: "Kano model categories", objective: "Classify customer requirements.",
     },
     {
-      id: "ssgb-006", version: 1, topic: "measure", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "ssgb-006", version: 1, topic: "measure", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A process produced 2,000 units, each with 5 opportunities for a defect. 50 defects were found. What is the DPMO (defects per million opportunities)?",
       answer: 5000, tolerance: 0.5, unit: "DPMO",
       explanation: "DPMO = defects ÷ (units × opportunities per unit) × 1,000,000.",
@@ -86,7 +86,7 @@ export const sixSigmaGreenBelt: QuestionBank = {
       concept: "DPMO calculation", objective: "Calculate process performance metrics.",
     },
     {
-      id: "ssgb-007", version: 1, topic: "measure", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "ssgb-007", version: 1, topic: "measure", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A characteristic has an upper specification limit of 10.6 and a lower specification limit of 9.4. The process standard deviation is 0.1. What is Cp?",
       answer: 2, tolerance: 0.001, unit: "",
       explanation: "Cp = (USL − LSL) ÷ (6σ).",
@@ -95,7 +95,7 @@ export const sixSigmaGreenBelt: QuestionBank = {
       misconception: "Cp ignores centring; Cpk accounts for where the mean sits.",
     },
     {
-      id: "ssgb-008", version: 1, topic: "measure", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ssgb-008", version: 1, topic: "measure", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A gauge R&R study is used mainly to determine what?",
       choices: [
         { id: "a", text: "How much observed variation comes from the measurement system", why: "Correct. It separates repeatability and reproducibility from part variation." },
@@ -108,7 +108,7 @@ export const sixSigmaGreenBelt: QuestionBank = {
       concept: "Measurement system analysis", objective: "Evaluate measurement system capability.",
     },
     {
-      id: "ssgb-009", version: 1, topic: "analyze", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ssgb-009", version: 1, topic: "analyze", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A hypothesis test gives a p-value of 0.02 with a significance level (α) of 0.05. What is the correct conclusion?",
       choices: [
         { id: "a", text: "Reject the null hypothesis", why: "Correct. The p-value is below α." },
@@ -121,7 +121,7 @@ export const sixSigmaGreenBelt: QuestionBank = {
       concept: "Hypothesis test conclusions", objective: "Interpret the results of hypothesis tests.",
     },
     {
-      id: "ssgb-010", version: 1, topic: "analyze", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ssgb-010", version: 1, topic: "analyze", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A correlation coefficient (r) between oven temperature and defect rate is −0.92. What does this show?",
       choices: [
         { id: "a", text: "A strong negative linear relationship: as temperature rises, defects tend to fall", why: "Correct. Values near −1 indicate a strong negative linear association." },
@@ -134,7 +134,7 @@ export const sixSigmaGreenBelt: QuestionBank = {
       concept: "Correlation interpretation", objective: "Interpret correlation and regression.",
     },
     {
-      id: "ssgb-011", version: 1, topic: "improve", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ssgb-011", version: 1, topic: "improve", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A full factorial experiment has 3 factors, each at 2 levels. How many runs are needed for one replicate?",
       choices: [
         { id: "a", text: "8", why: "Correct. 2³ = 8 runs." },
@@ -147,7 +147,7 @@ export const sixSigmaGreenBelt: QuestionBank = {
       concept: "Full factorial experiments", objective: "Plan designed experiments.",
     },
     {
-      id: "ssgb-012", version: 1, topic: "control", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ssgb-012", version: 1, topic: "control", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "On a control chart, one point falls above the upper control limit. What does this most likely indicate?",
       choices: [
         { id: "a", text: "A special cause of variation that should be investigated", why: "Correct. Points outside control limits signal special-cause variation." },

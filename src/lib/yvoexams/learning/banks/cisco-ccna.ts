@@ -18,7 +18,7 @@ export const ccna: QuestionBank = {
   ],
   questions: [
     {
-      id: "ccna-001", version: 1, topic: "fund", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "ccna-001", version: 1, topic: "fund", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "How many usable host addresses are available in an IPv4 /27 subnet?",
       answer: 30, tolerance: 0.001, unit: "hosts",
       explanation: "Usable hosts = 2^(host bits) − 2, because the network and broadcast addresses can't be assigned.",
@@ -27,7 +27,7 @@ export const ccna: QuestionBank = {
       misconception: "Forgetting to subtract the network and broadcast addresses (answering 32).",
     },
     {
-      id: "ccna-002", version: 1, topic: "fund", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ccna-002", version: 1, topic: "fund", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Host 192.168.10.77 has a /26 mask. What is its subnet's broadcast address?",
       choices: [
         { id: "a", text: "192.168.10.63", why: "This is the broadcast of the previous subnet (.0–.63)." },
@@ -41,7 +41,7 @@ export const ccna: QuestionBank = {
       concept: "IPv4 subnetting: broadcast address", objective: "Find a subnet's network and broadcast addresses.",
     },
     {
-      id: "ccna-003", version: 1, topic: "fund", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "ccna-003", version: 1, topic: "fund", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A video-streaming application prefers speed over guaranteed delivery and can tolerate occasional lost packets. Which transport protocol suits it best?",
       choices: [
         { id: "a", text: "UDP", why: "Correct. UDP is connectionless with low overhead and no retransmission, which suits real-time media." },
@@ -54,7 +54,7 @@ export const ccna: QuestionBank = {
       concept: "TCP vs UDP transport", objective: "Compare TCP and UDP.",
     },
     {
-      id: "ccna-004", version: 1, topic: "fund", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "ccna-004", version: 1, topic: "fund", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which IPv4 address is a private (RFC 1918) address?",
       choices: [
         { id: "a", text: "172.20.5.9", why: "Correct. 172.16.0.0–172.31.255.255 is a private range." },
@@ -67,7 +67,7 @@ export const ccna: QuestionBank = {
       concept: "Private IPv4 addressing", objective: "Identify private IPv4 ranges.",
     },
     {
-      id: "ccna-005", version: 1, topic: "access", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ccna-005", version: 1, topic: "access", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Two switches must carry traffic for VLANs 10, 20 and 30 over a single link between them. How should the link be configured?",
       choices: [
         { id: "a", text: "As an 802.1Q trunk", why: "Correct. A trunk tags frames with their VLAN ID so several VLANs can share one link." },
@@ -80,7 +80,7 @@ export const ccna: QuestionBank = {
       concept: "VLAN trunking", objective: "Configure interswitch connectivity for multiple VLANs.",
     },
     {
-      id: "ccna-006", version: 1, topic: "access", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ccna-006", version: 1, topic: "access", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the main purpose of Spanning Tree Protocol (such as Rapid PVST+) in a switched network?",
       choices: [
         { id: "a", text: "To prevent Layer 2 loops while allowing redundant links", why: "Correct. STP blocks redundant paths so frames don't loop endlessly, and unblocks them if the active path fails." },
@@ -93,7 +93,7 @@ export const ccna: QuestionBank = {
       concept: "Spanning Tree Protocol", objective: "Interpret the basic operation of Rapid PVST+.",
     },
     {
-      id: "ccna-007", version: 1, topic: "access", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "ccna-007", version: 1, topic: "access", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which protocol should be used for secure, encrypted command-line management of a switch?",
       choices: [
         { id: "a", text: "SSH", why: "Correct. SSH encrypts the whole session, including credentials." },
@@ -106,7 +106,7 @@ export const ccna: QuestionBank = {
       concept: "Device management access", objective: "Choose secure management protocols.",
     },
     {
-      id: "ccna-008", version: 1, topic: "ipconn", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ccna-008", version: 1, topic: "ipconn", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A router has routes to 10.1.0.0/16, 10.1.1.0/24 and 0.0.0.0/0. Which route does it use for a packet to 10.1.1.50?",
       choices: [
         { id: "a", text: "10.1.1.0/24", why: "Correct. The router chooses the most specific match: the longest prefix that contains the destination." },
@@ -120,7 +120,7 @@ export const ccna: QuestionBank = {
       misconception: "Choosing by administrative distance before prefix length.",
     },
     {
-      id: "ccna-009", version: 1, topic: "ipconn", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ccna-009", version: 1, topic: "ipconn", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "The same destination network is learned through OSPF and configured as a static route (default settings). Which route is installed in the routing table, and why?",
       choices: [
         { id: "a", text: "The static route, because its administrative distance (1) is lower than OSPF's (110)", why: "Correct. With equal prefixes, the lower administrative distance is preferred." },
@@ -133,7 +133,7 @@ export const ccna: QuestionBank = {
       concept: "Administrative distance", objective: "Interpret the components of the routing table.",
     },
     {
-      id: "ccna-010", version: 1, topic: "ipconn", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ccna-010", version: 1, topic: "ipconn", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the purpose of a first hop redundancy protocol such as HSRP?",
       choices: [
         { id: "a", text: "To give hosts a virtual default gateway that stays available if one router fails", why: "Correct. Routers share a virtual IP; if the active router fails, a standby takes over." },
@@ -146,7 +146,7 @@ export const ccna: QuestionBank = {
       concept: "First hop redundancy", objective: "Describe the purpose of FHRPs.",
     },
     {
-      id: "ccna-011", version: 1, topic: "ipsvc", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "ccna-011", version: 1, topic: "ipsvc", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Hosts on a separate subnet need to get IP addresses from a central DHCP server. What must be configured on the router interface facing those hosts?",
       choices: [
         { id: "a", text: "A DHCP relay (ip helper-address pointing to the DHCP server)", why: "Correct. The relay forwards the hosts' broadcast DHCP requests to the server as unicast." },
@@ -159,7 +159,7 @@ export const ccna: QuestionBank = {
       concept: "DHCP relay agents", objective: "Configure and verify DHCP client and relay.",
     },
     {
-      id: "ccna-012", version: 1, topic: "sec", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ccna-012", version: 1, topic: "sec", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Where should a standard IPv4 access control list (which matches only source addresses) generally be placed?",
       choices: [
         { id: "a", text: "As close to the destination as possible", why: "Correct. Because it can only match the source, placing it near the destination avoids blocking that source's traffic to other places." },
@@ -172,7 +172,7 @@ export const ccna: QuestionBank = {
       concept: "ACL placement", objective: "Configure and verify access control lists.",
     },
     {
-      id: "ccna-013", version: 1, topic: "sec", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "ccna-013", version: 1, topic: "sec", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which wireless security protocol is the most current and secure of these?",
       choices: [
         { id: "a", text: "WPA3", why: "Correct. WPA3 is the newest, adding stronger protections such as SAE." },
@@ -185,7 +185,7 @@ export const ccna: QuestionBank = {
       concept: "Wireless security protocols", objective: "Describe WPA, WPA2 and WPA3.",
     },
     {
-      id: "ccna-014", version: 1, topic: "auto", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ccna-014", version: 1, topic: "auto", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In a REST API, which HTTP method is normally used to retrieve information without changing it?",
       choices: [
         { id: "a", text: "GET", why: "Correct. GET reads a resource (the R in CRUD)." },
@@ -198,7 +198,7 @@ export const ccna: QuestionBank = {
       concept: "REST APIs and HTTP verbs", objective: "Describe characteristics of REST-based APIs.",
     },
     {
-      id: "ccna-015", version: 1, topic: "auto", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ccna-015", version: 1, topic: "auto", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In controller-based (software-defined) networking, what does the controller mainly centralise?",
       choices: [
         { id: "a", text: "The control plane: decisions about how traffic should be forwarded", why: "Correct. The controller holds network-wide logic and programs devices through APIs." },

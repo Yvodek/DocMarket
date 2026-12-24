@@ -18,7 +18,7 @@ export const act: QuestionBank = {
   ],
   questions: [
     {
-      id: "act-001", version: 1, topic: "eng", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "act-001", version: 1, topic: "eng", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"The team practiced every day, it won the championship.\" Which revision corrects the sentence?",
       choices: [
         { id: "a", text: "The team practiced every day, so it won the championship.", why: "Correct. Adding 'so' fixes the comma splice and shows cause and effect." },
@@ -31,7 +31,7 @@ export const act: QuestionBank = {
       concept: "Comma splices and run-ons", objective: "Correct sentence boundary errors.",
     },
     {
-      id: "act-002", version: 1, topic: "eng", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "act-002", version: 1, topic: "eng", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"Each of the volunteers brought their own lunch.\" In formal written English that requires singular agreement with 'each', which revision is best?",
       choices: [
         { id: "a", text: "Each of the volunteers brought his or her own lunch.", why: "Correct. It keeps the singular subject 'each' with a singular pronoun, as formal style requires here." },
@@ -44,7 +44,7 @@ export const act: QuestionBank = {
       concept: "Pronoun–antecedent agreement", objective: "Match pronouns to antecedents.",
     },
     {
-      id: "act-003", version: 1, topic: "eng", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "act-003", version: 1, topic: "eng", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"The old bridge, which was built in 1890, and which has been repaired many times over the years since then, still carries traffic.\" Which revision is most concise without losing meaning?",
       choices: [
         { id: "a", text: "The old bridge, built in 1890 and repaired many times since, still carries traffic.", why: "Correct. It keeps every fact and removes repetition." },
@@ -57,7 +57,7 @@ export const act: QuestionBank = {
       concept: "Conciseness and redundancy", objective: "Eliminate wordiness.",
     },
     {
-      id: "act-004", version: 1, topic: "math", difficulty: 1, kind: "numeric", source: "original", review: "draft",
+      id: "act-004", version: 1, topic: "math", difficulty: 1, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "What is the slope of the line through the points (2, 3) and (6, 11)?",
       answer: 2, tolerance: 0.001, unit: "",
       explanation: "Slope = change in y ÷ change in x.",
@@ -65,7 +65,7 @@ export const act: QuestionBank = {
       concept: "Slope of a line", objective: "Calculate slope from two points.",
     },
     {
-      id: "act-005", version: 1, topic: "math", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "act-005", version: 1, topic: "math", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "The mean of four test scores is 85. What score is needed on a fifth test to raise the mean to 87?",
       choices: [
         { id: "a", text: "95", why: "Correct. Total needed = 87 × 5 = 435; current total = 85 × 4 = 340; 435 − 340 = 95." },
@@ -79,7 +79,7 @@ export const act: QuestionBank = {
       concept: "Averages and totals", objective: "Find a missing value to reach a target mean.",
     },
     {
-      id: "act-006", version: 1, topic: "math", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "act-006", version: 1, topic: "math", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In a right triangle, the side opposite angle θ is 3 and the hypotenuse is 5. What is cos θ?",
       choices: [
         { id: "a", text: "4/5", why: "Correct. The adjacent side is 4 (a 3-4-5 triangle), and cos = adjacent ÷ hypotenuse = 4/5." },
@@ -93,7 +93,7 @@ export const act: QuestionBank = {
       concept: "Right-triangle trigonometry", objective: "Use trigonometric ratios.",
     },
     {
-      id: "act-007", version: 1, topic: "math", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "act-007", version: 1, topic: "math", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A bag has 3 red, 5 blue and 2 green marbles. One marble is picked at random. What is the probability it is blue? Give your answer as a decimal.",
       answer: 0.5, tolerance: 0.001, unit: "",
       explanation: "Probability = favourable outcomes ÷ total outcomes.",
@@ -101,7 +101,7 @@ export const act: QuestionBank = {
       concept: "Basic probability", objective: "Calculate a simple probability.",
     },
     {
-      id: "act-008", version: 1, topic: "read", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "act-008", version: 1, topic: "read", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"Maya had rehearsed the speech for weeks, but when she stepped onto the stage, the words seemed to vanish. She looked at the audience, took a slow breath, and began—not with the opening she had memorised, but with a story about her grandmother.\" What does the passage suggest about Maya?",
       choices: [
         { id: "a", text: "She adapted when her plan failed.", why: "Correct. When she forgot the memorised opening, she calmly began with a different story." },
@@ -114,7 +114,7 @@ export const act: QuestionBank = {
       concept: "Character inference", objective: "Infer character traits from details.",
     },
     {
-      id: "act-009", version: 1, topic: "read", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "act-009", version: 1, topic: "read", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"Although electric cars produce no tailpipe emissions, their overall environmental impact depends on how the electricity that charges them is generated. Where power comes mainly from coal, the benefit is smaller; where it comes from renewables, it is much larger.\" What is the main idea of the passage?",
       choices: [
         { id: "a", text: "The environmental benefit of electric cars depends on the source of their electricity.", why: "Correct. Both sentences develop this point." },
@@ -127,7 +127,7 @@ export const act: QuestionBank = {
       concept: "Main idea of a passage", objective: "Identify the main idea.",
     },
     {
-      id: "act-010", version: 1, topic: "read", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "act-010", version: 1, topic: "read", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"The town's population, which had been shrinking for decades, began to grow again after the new rail line opened, as commuters discovered they could live there and work in the city.\" According to the passage, why did the population begin to grow?",
       choices: [
         { id: "a", text: "Commuters could live in the town and travel to work in the city by rail.", why: "Correct. The passage links the growth to the new rail line and commuting." },
@@ -140,7 +140,7 @@ export const act: QuestionBank = {
       concept: "Cause and effect in a passage", objective: "Identify stated causes.",
     },
     {
-      id: "act-011", version: 1, topic: "sci", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "act-011", version: 1, topic: "sci", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: `${SCI} What relationship do the data show between ramp height and distance rolled?`,
       choices: [
         { id: "a", text: "As ramp height increases, distance increases proportionally.", why: "Correct. Each 10 cm of height adds 50 cm of distance; distance is 5 × height." },
@@ -153,7 +153,7 @@ export const act: QuestionBank = {
       concept: "Interpreting data trends", objective: "Identify relationships in data.",
     },
     {
-      id: "act-012", version: 1, topic: "sci", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "act-012", version: 1, topic: "sci", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: `${SCI} If the pattern continues, how far (in cm) would the car roll from a ramp 25 cm high?`,
       answer: 125, tolerance: 0.001, unit: "cm",
       explanation: "The data show distance = 5 × height, so you can interpolate between the data points.",
@@ -161,7 +161,7 @@ export const act: QuestionBank = {
       concept: "Interpolating from data", objective: "Predict values within a data range.",
     },
     {
-      id: "act-013", version: 1, topic: "sci", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "act-013", version: 1, topic: "sci", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: `${SCI} In this experiment, what is the independent variable?`,
       choices: [
         { id: "a", text: "Ramp height", why: "Correct. The students chose and changed the ramp height." },

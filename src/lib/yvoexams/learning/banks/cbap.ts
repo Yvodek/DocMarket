@@ -18,7 +18,7 @@ export const cbap: QuestionBank = {
   ],
   questions: [
     {
-      id: "cbap-001", version: 1, topic: "plan", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cbap-001", version: 1, topic: "plan", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A BA needs to clarify who will approve requirements, who must be consulted and who only needs to be kept informed. Which technique fits best?",
       choices: [
         { id: "a", text: "A RACI matrix", why: "Correct. RACI shows who is Responsible, Accountable, Consulted and Informed." },
@@ -31,7 +31,7 @@ export const cbap: QuestionBank = {
       concept: "Stakeholder roles: RACI", objective: "Plan stakeholder engagement.",
     },
     {
-      id: "cbap-002", version: 1, topic: "plan", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cbap-002", version: 1, topic: "plan", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A team delivers in short iterations and expects requirements to change often. Which business analysis approach best fits?",
       choices: [
         { id: "a", text: "An adaptive approach", why: "Correct. Adaptive approaches define requirements iteratively as the solution evolves." },
@@ -44,7 +44,7 @@ export const cbap: QuestionBank = {
       concept: "Predictive versus adaptive approaches", objective: "Plan the business analysis approach.",
     },
     {
-      id: "cbap-003", version: 1, topic: "elicit", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cbap-003", version: 1, topic: "elicit", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Before running an elicitation workshop, what should the BA do?",
       choices: [
         { id: "a", text: "Clarify the scope and goals of the session, choose techniques and arrange logistics", why: "Correct. These are part of preparing for elicitation." },
@@ -57,7 +57,7 @@ export const cbap: QuestionBank = {
       concept: "Preparing for elicitation", objective: "Prepare for elicitation.",
     },
     {
-      id: "cbap-004", version: 1, topic: "elicit", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cbap-004", version: 1, topic: "elicit", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "After an interview, the BA shares a summary with the stakeholder to check it's accurate and complete. This is an example of:",
       choices: [
         { id: "a", text: "Confirming elicitation results", why: "Correct. Checking that the information matches stakeholders' understanding confirms the results." },
@@ -70,7 +70,7 @@ export const cbap: QuestionBank = {
       concept: "Confirming elicitation results", objective: "Confirm elicitation results.",
     },
     {
-      id: "cbap-005", version: 1, topic: "rlcm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cbap-005", version: 1, topic: "rlcm", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A stakeholder asks for a change to an approved requirement late in the project. What should the BA do first?",
       choices: [
         { id: "a", text: "Assess the impact of the change on scope, cost, schedule and other requirements", why: "Correct. Assessing requirements changes comes before any decision." },
@@ -83,7 +83,7 @@ export const cbap: QuestionBank = {
       concept: "Assessing requirements changes", objective: "Assess requirements changes.",
     },
     {
-      id: "cbap-006", version: 1, topic: "rlcm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cbap-006", version: 1, topic: "rlcm", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which prioritisation technique sorts requirements into Must have, Should have, Could have and Won't have?",
       choices: [
         { id: "a", text: "MoSCoW", why: "Correct. MoSCoW groups requirements into these four categories." },
@@ -96,7 +96,7 @@ export const cbap: QuestionBank = {
       concept: "Prioritisation: MoSCoW", objective: "Prioritise requirements.",
     },
     {
-      id: "cbap-007", version: 1, topic: "strategy", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cbap-007", version: 1, topic: "strategy", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A BA documents how the organisation operates today and how it should operate after the change, then identifies the differences. This is:",
       choices: [
         { id: "a", text: "Gap analysis between the current state and the future state", why: "Correct. Strategy analysis defines both states and the gap between them." },
@@ -109,7 +109,7 @@ export const cbap: QuestionBank = {
       concept: "Current and future state", objective: "Define the current and future state.",
     },
     {
-      id: "cbap-008", version: 1, topic: "strategy", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cbap-008", version: 1, topic: "strategy", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Before recommending a change strategy, a BA identifies what could stop the organisation from reaching the future state, and how likely each event is. Which task is this?",
       choices: [
         { id: "a", text: "Assess risks", why: "Correct. Assessing risks considers the uncertainties that could affect the change." },
@@ -122,7 +122,7 @@ export const cbap: QuestionBank = {
       concept: "Assessing risks", objective: "Assess risks.",
     },
     {
-      id: "cbap-009", version: 1, topic: "radd", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cbap-009", version: 1, topic: "radd", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A requirement says data must be migrated from the old system before go-live and is not needed afterwards. In the BABOK classification, this is a:",
       choices: [
         { id: "a", text: "Transition requirement", why: "Correct. Transition requirements are temporary capabilities needed to move to the future state." },
@@ -135,7 +135,7 @@ export const cbap: QuestionBank = {
       concept: "Requirements classification", objective: "Classify requirements.",
     },
     {
-      id: "cbap-010", version: 1, topic: "radd", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cbap-010", version: 1, topic: "radd", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A BA checks that a set of requirements aligns with the business goals and will deliver the intended value. This is:",
       choices: [
         { id: "a", text: "Validating requirements", why: "Correct. Validation confirms requirements support the business need." },
@@ -148,7 +148,7 @@ export const cbap: QuestionBank = {
       concept: "Verification versus validation", objective: "Validate requirements.",
     },
     {
-      id: "cbap-011", version: 1, topic: "radd", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "cbap-011", version: 1, topic: "radd", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which statement is a non-functional requirement?",
       choices: [
         { id: "a", text: "Search results must appear within 2 seconds for 95% of queries", why: "Correct. It describes a quality (performance), not a function." },
@@ -161,7 +161,7 @@ export const cbap: QuestionBank = {
       concept: "Functional and non-functional requirements", objective: "Specify requirements.",
     },
     {
-      id: "cbap-012", version: 1, topic: "eval", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cbap-012", version: 1, topic: "eval", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A solution has been live for three months. The BA compares agreed measures, such as order processing time, with the targets. Which task is this?",
       choices: [
         { id: "a", text: "Measure solution performance", why: "Correct. This defines and collects measures to evaluate the solution." },

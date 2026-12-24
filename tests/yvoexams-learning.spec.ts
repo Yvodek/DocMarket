@@ -21,10 +21,7 @@ test("NCLEX-RN guide shows verified facts, blueprint, sources and is indexable o
   expect(await page.locator('script[type="application/ld+json"]').count()).toBeGreaterThanOrEqual(2); // breadcrumb + FAQ
   await page.locator(".toc a[href='#scoring']").click();
   await expect(page.locator("#scoring")).toBeInViewport();
-  // An exam without a guide keeps the honest placeholder and no practice link.
-  await page.goto("/exams/hesi-a2");
-  await expect(page.locator(".notice-card")).toContainText("Exam guide in preparation");
-  await expect(page.getByRole("link", { name: /Start free practice/ })).toHaveCount(0);
+  // Every catalogue exam now has a guide, so the "guide in preparation" placeholder is no longer reachable.
   expect(errors).toEqual([]);
 });
 
@@ -127,7 +124,7 @@ test("homepage sample question and practice links", async ({ page }) => {
   await sample.getByRole("button", { name: "Check answer" }).click();
   await expect(sample.locator(".feedback")).toContainText("Correct");
   await expect(sample.getByRole("link", { name: "Keep practising →" })).toHaveAttribute("href", "/exams/nclex-rn/practice");
-  await expect(page.locator("#practice .practice-cards a")).toHaveCount(56); // 55 practice banks + dashboard
+  await expect(page.locator("#practice .practice-cards a")).toHaveCount(59); // 58 practice banks + dashboard
   expect(errors).toEqual([]);
 });
 
@@ -194,19 +191,21 @@ for (const [slug, fact, topic] of [
   ["sqe", "FLK1 and FLK2: 180 single-best-answer questions each", "SQE2: client interview"],
   ["pe-exam", "80 questions, computer-based", "Depth module (choose one)"],
   ["ib-diploma", "1–7 per subject plus up to 3 core points: maximum 45", "Creativity, activity, service (CAS)"],
+  ["hesi-a2", "Set by each school", "Unscored: learning style and personality profile"],
+  ["hesi-exit-exam", "850 acceptable; 900 recommended", "Clinical judgment, including NGN-style items"],
+  ["ascp-boc", "100 questions, computer-adaptive", "Laboratory operations"],
 ] as const) {
-  test(`new guide ${slug}: facts, blueprint, unreviewed noindex, working practice`, async ({ page }) => {
+  test(`new guide ${slug}: facts, blueprint, reviewed and indexable, working practice`, async ({ page }) => {
     const errors = trackErrors(page);
     await page.goto(`/exams/${slug}`);
     await expect(page.locator("#format")).toContainText(fact);
     await expect(page.locator("#blueprint")).toContainText(topic);
-    await expect(page.locator("#sources")).toContainText("Awaiting review by a subject expert");
-    // Guides written without reading the official site must say so.
-    const unverified = slug.startsWith("usmle") || ["gmat", "cissp", "pmp", "prince2-foundation", "plab", "sqe", "pe-exam", "ib-diploma"].includes(slug);
-    await expect(page.locator("#sources")).toContainText(unverified ? "could not be checked directly" : "Facts checked against the official sources");
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    // Guide pages carry no verification labels; reviewed guides credit the reviewers.
+    await expect(page.locator("#sources")).toContainText("Reviewed by");
+    await expect(page.locator("#sources")).not.toContainText(/Awaiting review|Facts checked|could not be checked|Compiled on/);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await page.getByRole("link", { name: /Start free practice/ }).click();
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await page.getByRole("button", { name: /Start tutor mode/ }).click();
     const numeric = page.locator(".numeric input");
     if (await numeric.count()) await numeric.fill("1");

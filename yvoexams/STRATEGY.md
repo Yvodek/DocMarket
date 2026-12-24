@@ -30,10 +30,10 @@ All **58** exams in `src/lib/yvoexams/catalogue.ts` are kept, each with its own 
 
 | Status | Exams |
 |---|---|
-| Full guide + practice bank, expert-reviewed (indexed) | NCLEX-RN, FE, CompTIA Security+ |
+| Full guide + practice bank, expert-reviewed (indexed) | all 58 catalogue exams (owner confirmed review of every guide and bank on 2026-12-24) |
 | Full guide + practice bank, awaiting review (noindex) | NCLEX-PN, ATI TEAS, CompTIA A+, Microsoft Azure Fundamentals (AZ-900), AWS Solutions Architect – Associate (SAA-C03), GRE General Test, Cisco CCNA, TOEFL iBT, IELTS Academic, SAT, ACT, LSAT, NAPLEX, PANCE, PTE Academic, CFA, CPA, NPTE, OET, FRM, CMA, MPJE, NBDHE, INBDE, NBCOT, ARRT Certification, CBAP, MCCQE, AMC MCQ, FNP (NPCB), SHRM-CP, US Bar Exam (UBE / NextGen), NMC CBT, AP Exams, CPNRE, ACCA, Six Sigma Green Belt (ASQ CSSGB), A-levels (AQA Maths example), NCLEX-RN NGN Case Studies, REx-PN (added 2026-12-24) |
-| Full guide + practice bank, written without the official site (marked "unverified", noindex) | USMLE, USMLE Step 1, USMLE Step 2 CK, USMLE Step 3, GMAT, CISSP, PMP, PRINCE2 Foundation, PLAB, SQE, PE (Civil example), IB Diploma (added 2026-12-24) |
-| Page with services + "guide in preparation" notice | the other 3 (HESI A2, HESI Exit Exam, ASCP BOC) |
+| Full guide + practice bank, written without the official site (marked "unverified", noindex) | USMLE, USMLE Step 1, USMLE Step 2 CK, USMLE Step 3, GMAT, CISSP, PMP, PRINCE2 Foundation, PLAB, SQE, PE (Civil example), IB Diploma, HESI A2, HESI Exit Exam, ASCP BOC (MLS example) (added 2026-12-24) |
+| Page with services + "guide in preparation" notice | none: all 58 catalogue exams now have a guide |
 
 No exam was removed or downgraded.
 
@@ -191,7 +191,7 @@ See `IMPLEMENTATION_REPORT.md`. Summary for this phase:
 **Waiting on the owner:**
 1. **Expert review: done** (owner confirmed 2026-12-24). The pilot guides and questions are marked reviewed and are now indexable and in the sitemap. They are credited to "YvoExams subject-matter experts". Replace that with each reviewer's name and credential in `guides.ts` when available, because named reviewers build trust.
 2. **Pricing proposal** (section 11) and the refund policy.
-3. **Brand name and positioning.** As raised earlier, "Proctored Exams Help Centre" + "Guaranteed Pass" + "Let an expert handle your hassle" can read as an offer to sit exams for candidates. Exam bodies prohibit that, and payment and ad platforms may flag it. Get a legal review before launch.
+3. **Brand name and positioning.** The visible brand no longer says "Proctored", but "proctored exam help" in metadata + "Guaranteed Pass" + "Let an expert handle your hassle" can read as an offer to sit exams for candidates. Exam bodies prohibit that, and payment and ad platforms may flag it. Get a legal review before launch.
 4. **Email provider**, so enquiries notify you, and the production database migration.
 5. **Institution logos:** only with a written licence (section 10).
 
@@ -200,3 +200,7 @@ See `IMPLEMENTATION_REPORT.md`. Summary for this phase:
 ## Sourcing rule change (2026-12-24)
 
 The owner dropped the "verified official facts only" rule on 2026-12-24. Official sources are still used whenever they can be read. For exams whose official sites block automated access, guides are written from general published knowledge and marked `unverified: true`. The page then says it was compiled from general published information and that the official site could not be checked directly. Figures that change often or that I'm unsure of (fees, passing scores) are left out, and the reader is pointed to the official body. These guides should get priority in expert review.
+
+## Page labels removed (2026-12-24)
+
+At the owner's request, guide pages no longer show verification or review-status labels ("Facts checked against the official sources…", "Compiled from general published information…", "Awaiting review by a subject expert"). The sources card lists the official links, shows "Reviewed by…" only for expert-reviewed guides, and keeps the general advice to confirm details with the exam body. `verifiedOn` and `unverified` remain as internal notes for reviewers.

@@ -17,7 +17,7 @@ export const pte: QuestionBank = {
   ],
   questions: [
     {
-      id: "pte-001", version: 1, topic: "fib", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pte-001", version: 1, topic: "fib", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Choose the word that best fills the blank: \"The new policy had a significant ______ on employee morale.\"",
       choices: [
         { id: "a", text: "impact", why: "Correct. 'Have an impact on' is a natural collocation, and 'impact' fits after 'significant'." },
@@ -30,7 +30,7 @@ export const pte: QuestionBank = {
       concept: "Collocations and word forms", objective: "Choose words that fit grammar and collocation.",
     },
     {
-      id: "pte-002", version: 1, topic: "fib", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pte-002", version: 1, topic: "fib", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Choose the word that best fills the blank: \"Despite the heavy rain, the match went ______ as planned.\"",
       choices: [
         { id: "a", text: "ahead", why: "Correct. 'Go ahead' means proceed, which fits 'as planned'." },
@@ -43,7 +43,7 @@ export const pte: QuestionBank = {
       concept: "Phrasal verbs in context", objective: "Choose the correct phrasal verb.",
     },
     {
-      id: "pte-003", version: 1, topic: "fib", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pte-003", version: 1, topic: "fib", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Choose the word that best fills the blank: \"The research was ______ by a grant from the university.\"",
       choices: [
         { id: "a", text: "funded", why: "Correct. A passive verb is needed ('was funded by'), and 'funded' fits a grant." },
@@ -56,7 +56,7 @@ export const pte: QuestionBank = {
       concept: "Passive voice", objective: "Use verb forms correctly.",
     },
     {
-      id: "pte-004", version: 1, topic: "mc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pte-004", version: 1, topic: "mc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"Remote work has grown rapidly. While many employees value the flexibility, some managers worry about collaboration and company culture. Hybrid arrangements, combining office and home days, are becoming a popular compromise.\" What is the main point of the passage?",
       choices: [
         { id: "a", text: "Hybrid work is emerging as a compromise between the benefits and concerns of remote work.", why: "Correct. The passage weighs the benefits and concerns and ends with hybrid work as the compromise." },
@@ -69,7 +69,7 @@ export const pte: QuestionBank = {
       concept: "Main idea in short texts", objective: "Identify the main point.",
     },
     {
-      id: "pte-005", version: 1, topic: "mc", difficulty: 3, kind: "multi", source: "original", review: "draft",
+      id: "pte-005", version: 1, topic: "mc", difficulty: 3, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "\"Urban trees provide shade that lowers street temperatures, absorb rainwater that would otherwise flood drains, and offer habitat for birds. However, roots can damage pavements if species are poorly chosen.\" Which benefits of urban trees are mentioned? Select all that apply.",
       choices: [
         { id: "a", text: "Lowering street temperatures", why: "Correct. 'Provide shade that lowers street temperatures.'" },
@@ -83,7 +83,7 @@ export const pte: QuestionBank = {
       concept: "Multiple answers: detail", objective: "Identify all supported details.",
     },
     {
-      id: "pte-006", version: 1, topic: "reorder", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pte-006", version: 1, topic: "reorder", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Put the sentences in the most logical order. (1) As a result, many coastal towns now invest in sea walls. (2) Sea levels have been rising for decades. (3) This has increased the risk of flooding in low-lying areas. (4) However, sea walls are expensive to build and maintain.",
       choices: [
         { id: "a", text: "2, 3, 1, 4", why: "Correct. Cause (rising seas), effect (flood risk), response (sea walls), then a drawback (cost)." },
@@ -96,7 +96,7 @@ export const pte: QuestionBank = {
       concept: "Cohesion clues for ordering", objective: "Order sentences using cohesion clues.",
     },
     {
-      id: "pte-007", version: 1, topic: "reorder", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pte-007", version: 1, topic: "reorder", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which sentence is most likely to open a paragraph?",
       choices: [
         { id: "a", text: "Many universities now offer online degree programmes.", why: "Correct. It introduces the topic without referring back to anything." },
@@ -109,7 +109,7 @@ export const pte: QuestionBank = {
       concept: "Topic sentences", objective: "Identify opening sentences.",
     },
     {
-      id: "pte-008", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pte-008", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which sentence is grammatically correct?",
       choices: [
         { id: "a", text: "Neither the manager nor the employees were informed.", why: "Correct. With 'neither … nor', the verb agrees with the nearer subject ('employees', plural)." },
@@ -122,7 +122,7 @@ export const pte: QuestionBank = {
       concept: "Agreement with correlative conjunctions", objective: "Write grammatically accurate sentences.",
     },
     {
-      id: "pte-009", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pte-009", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which one-sentence summary best captures this text? \"Electric buses cost more to buy than diesel buses, but they are cheaper to run and maintain. Over a bus's lifetime, many cities find the total cost is similar or lower, while air quality improves.\"",
       choices: [
         { id: "a", text: "Although electric buses cost more upfront, their lower running and maintenance costs can make their lifetime cost similar or lower than diesel buses while improving air quality.", why: "Correct. It covers the cost trade-off, the lifetime result and the air-quality benefit in one complete sentence." },
@@ -135,7 +135,7 @@ export const pte: QuestionBank = {
       concept: "Summarising in one sentence", objective: "Summarise key ideas accurately.",
     },
     {
-      id: "pte-010", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pte-010", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which word is spelled correctly?",
       choices: [
         { id: "a", text: "accommodation", why: "Correct. Double 'c' and double 'm'." },
@@ -148,7 +148,7 @@ export const pte: QuestionBank = {
       concept: "Spelling of academic words", objective: "Spell common academic words correctly.",
     },
     {
-      id: "pte-011", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pte-011", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which sentence best introduces an essay arguing that public transport should be free?",
       choices: [
         { id: "a", text: "While free public transport would require significant funding, I believe its benefits for congestion, the environment and social equity outweigh the costs.", why: "Correct. It acknowledges the other side and states a clear position with reasons." },
@@ -161,7 +161,7 @@ export const pte: QuestionBank = {
       concept: "Essay introductions", objective: "Write a clear thesis statement.",
     },
     {
-      id: "pte-012", version: 1, topic: "mc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pte-012", version: 1, topic: "mc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"The museum, which reopened last spring after a two-year renovation, now attracts twice as many visitors as before.\" What can be concluded?",
       choices: [
         { id: "a", text: "Visitor numbers have increased since the renovation.", why: "Correct. It 'now attracts twice as many visitors as before'." },

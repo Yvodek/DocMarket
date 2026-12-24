@@ -19,7 +19,7 @@ export const cpa: QuestionBank = {
   ],
   questions: [
     {
-      id: "cpa-001", version: 1, topic: "aud", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpa-001", version: 1, topic: "aud", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "An auditor owns a material direct financial interest in an audit client. What is the effect on the auditor's independence?",
       choices: [
         { id: "a", text: "Independence is impaired", why: "Correct. Any direct financial interest in an attest client impairs independence, regardless of materiality." },
@@ -32,7 +32,7 @@ export const cpa: QuestionBank = {
       concept: "Auditor independence", objective: "Apply independence rules.",
     },
     {
-      id: "cpa-002", version: 1, topic: "aud", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpa-002", version: 1, topic: "aud", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which type of audit evidence is generally considered most reliable?",
       choices: [
         { id: "a", text: "A confirmation received directly by the auditor from an independent third party", why: "Correct. Evidence from independent external sources, obtained directly by the auditor, is generally more reliable." },
@@ -45,7 +45,7 @@ export const cpa: QuestionBank = {
       concept: "Reliability of audit evidence", objective: "Evaluate audit evidence.",
     },
     {
-      id: "cpa-003", version: 1, topic: "far", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "cpa-003", version: 1, topic: "far", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "Equipment costs $50,000, has a residual value of $5,000 and a useful life of 5 years. What is annual straight-line depreciation, in dollars?",
       answer: 9000, tolerance: 0.001, unit: "$",
       explanation: "Straight-line depreciation = (cost − residual value) ÷ useful life.",
@@ -54,7 +54,7 @@ export const cpa: QuestionBank = {
       misconception: "Forgetting to subtract residual value (answering $10,000).",
     },
     {
-      id: "cpa-004", version: 1, topic: "far", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpa-004", version: 1, topic: "far", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Under accrual accounting, when is revenue for services generally recognised?",
       choices: [
         { id: "a", text: "When the performance obligation is satisfied", why: "Correct. Revenue is recognised when (or as) control of the promised service transfers to the customer." },
@@ -67,7 +67,7 @@ export const cpa: QuestionBank = {
       concept: "Revenue recognition", objective: "Apply revenue recognition principles.",
     },
     {
-      id: "cpa-005", version: 1, topic: "far", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpa-005", version: 1, topic: "far", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A company pays $12,000 on October 1 for a 12-month insurance policy. Its fiscal year ends December 31. How much insurance expense should it recognise for the year?",
       choices: [
         { id: "a", text: "$3,000", why: "Correct. Three months have expired (October–December): 3/12 × $12,000 = $3,000." },
@@ -81,7 +81,7 @@ export const cpa: QuestionBank = {
       concept: "Prepaid expenses and accruals", objective: "Record period-end adjustments.",
     },
     {
-      id: "cpa-006", version: 1, topic: "reg", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpa-006", version: 1, topic: "reg", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the main difference between a tax credit and a tax deduction?",
       choices: [
         { id: "a", text: "A credit reduces tax owed directly, while a deduction reduces taxable income", why: "Correct. A $1 credit cuts tax by $1; a $1 deduction cuts tax by $1 times the marginal rate." },
@@ -94,7 +94,7 @@ export const cpa: QuestionBank = {
       concept: "Tax credits vs deductions", objective: "Distinguish tax benefits.",
     },
     {
-      id: "cpa-007", version: 1, topic: "reg", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpa-007", version: 1, topic: "reg", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "An agent signs a contract on behalf of a disclosed principal, acting within the agent's actual authority. Who is generally bound by the contract?",
       choices: [
         { id: "a", text: "The principal", why: "Correct. When an agent acts within authority for a disclosed principal, the principal is bound." },
@@ -107,7 +107,7 @@ export const cpa: QuestionBank = {
       concept: "Agency law and contracts", objective: "Apply business law principles.",
     },
     {
-      id: "cpa-008", version: 1, topic: "bar", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "cpa-008", version: 1, topic: "bar", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A company has net income of $80,000 and average total assets of $1,000,000. What is its return on assets, as a percentage?",
       answer: 8, tolerance: 0.001, unit: "%",
       explanation: "ROA = net income ÷ average total assets.",
@@ -115,7 +115,7 @@ export const cpa: QuestionBank = {
       concept: "Return on assets", objective: "Calculate and interpret financial ratios.",
     },
     {
-      id: "cpa-009", version: 1, topic: "bar", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpa-009", version: 1, topic: "bar", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Actual direct material costs exceeded the flexible budget because the price per unit paid was higher than standard. Which variance results?",
       choices: [
         { id: "a", text: "An unfavourable material price variance", why: "Correct. Paying more than the standard price per unit creates an unfavourable price variance." },
@@ -128,7 +128,7 @@ export const cpa: QuestionBank = {
       concept: "Cost variance analysis", objective: "Interpret variances.",
     },
     {
-      id: "cpa-010", version: 1, topic: "isc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpa-010", version: 1, topic: "isc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A user organisation's auditor needs assurance about a service organisation's controls relevant to the user's financial reporting. Which report is designed for this?",
       choices: [
         { id: "a", text: "A SOC 1 report", why: "Correct. SOC 1 reports address controls at a service organisation relevant to user entities' internal control over financial reporting." },
@@ -141,7 +141,7 @@ export const cpa: QuestionBank = {
       concept: "SOC reports", objective: "Distinguish SOC report types.",
     },
     {
-      id: "cpa-011", version: 1, topic: "isc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpa-011", version: 1, topic: "isc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which control best supports segregation of duties in a payments process?",
       choices: [
         { id: "a", text: "Different people approve vendor payments and record them in the ledger", why: "Correct. Separating authorisation from recording reduces the risk of fraud and error." },
@@ -154,7 +154,7 @@ export const cpa: QuestionBank = {
       concept: "Segregation of duties", objective: "Evaluate internal controls.",
     },
     {
-      id: "cpa-012", version: 1, topic: "tcp", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpa-012", version: 1, topic: "tcp", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "How is the income of an S corporation generally taxed at the federal level?",
       choices: [
         { id: "a", text: "It passes through to shareholders, who report their shares of income on their own returns", why: "Correct. S corporations are generally pass-through entities for federal income tax." },
@@ -167,7 +167,7 @@ export const cpa: QuestionBank = {
       concept: "Pass-through entity taxation", objective: "Compare entity tax treatment.",
     },
     {
-      id: "cpa-013", version: 1, topic: "tcp", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpa-013", version: 1, topic: "tcp", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In tax planning, what is the main benefit of deferring income to a later year?",
       choices: [
         { id: "a", text: "Delaying the tax payment, which has time-value benefits, and possibly a lower rate later", why: "Correct. Deferral postpones tax and may move income to a lower-rate year." },

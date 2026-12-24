@@ -16,7 +16,7 @@ export const nbdhe: QuestionBank = {
   ],
   questions: [
     {
-      id: "nbdhe-001", version: 1, topic: "sci", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "nbdhe-001", version: 1, topic: "sci", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which nerve provides sensory innervation to the maxillary teeth?",
       choices: [
         { id: "a", text: "The maxillary division of the trigeminal nerve (V2)", why: "Correct. The superior alveolar nerves branch from V2." },
@@ -29,7 +29,7 @@ export const nbdhe: QuestionBank = {
       concept: "Innervation of the maxillary teeth", objective: "Apply head and neck anatomy.",
     },
     {
-      id: "nbdhe-002", version: 1, topic: "sci", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "nbdhe-002", version: 1, topic: "sci", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Bleeding, swollen gingiva and poor wound healing are associated with a deficiency of which vitamin?",
       choices: [
         { id: "a", text: "Vitamin C", why: "Correct. Vitamin C is needed for collagen synthesis; deficiency causes scurvy." },
@@ -42,7 +42,7 @@ export const nbdhe: QuestionBank = {
       concept: "Nutrition and oral health", objective: "Relate nutritional deficiencies to oral signs.",
     },
     {
-      id: "nbdhe-003", version: 1, topic: "sci", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "nbdhe-003", version: 1, topic: "sci", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which bacterium is most closely associated with the initiation of dental caries?",
       choices: [
         { id: "a", text: "Streptococcus mutans", why: "Correct. It produces acid from sugars and is strongly linked to caries initiation." },
@@ -55,7 +55,7 @@ export const nbdhe: QuestionBank = {
       concept: "Cariogenic bacteria", objective: "Apply oral microbiology.",
     },
     {
-      id: "nbdhe-004", version: 1, topic: "clin", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "nbdhe-004", version: 1, topic: "clin", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A site has a probing depth of 4 mm. The gingival margin is 2 mm apical to the cementoenamel junction (recession). What is the clinical attachment level in millimetres?",
       answer: 6, tolerance: 0.001, unit: "mm",
       explanation: "With recession, add the distance from the CEJ to the gingival margin to the probing depth.",
@@ -64,7 +64,7 @@ export const nbdhe: QuestionBank = {
       misconception: "Subtracting recession, which applies only when the margin is coronal to the CEJ.",
     },
     {
-      id: "nbdhe-005", version: 1, topic: "clin", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nbdhe-005", version: 1, topic: "clin", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which Gracey curette is designed for the mesial surfaces of posterior teeth?",
       choices: [
         { id: "a", text: "Gracey 11/12", why: "Correct. The 11/12 adapts to mesial surfaces of posterior teeth." },
@@ -77,7 +77,7 @@ export const nbdhe: QuestionBank = {
       concept: "Area-specific curettes", objective: "Select instruments for periodontal debridement.",
     },
     {
-      id: "nbdhe-006", version: 1, topic: "clin", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nbdhe-006", version: 1, topic: "clin", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the fluoride concentration of 5% sodium fluoride varnish?",
       choices: [
         { id: "a", text: "22,600 ppm", why: "Correct. 5% NaF varnish contains about 22,600 ppm fluoride." },
@@ -90,7 +90,7 @@ export const nbdhe: QuestionBank = {
       concept: "Professional fluoride agents", objective: "Compare fluoride agents and concentrations.",
     },
     {
-      id: "nbdhe-007", version: 1, topic: "clin", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nbdhe-007", version: 1, topic: "clin", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the most common reason a pit and fissure sealant fails?",
       choices: [
         { id: "a", text: "Moisture contamination during placement", why: "Correct. Saliva on the etched enamel prevents a good bond." },
@@ -103,7 +103,7 @@ export const nbdhe: QuestionBank = {
       concept: "Sealant retention", objective: "Apply sealant placement technique.",
     },
     {
-      id: "nbdhe-008", version: 1, topic: "comm", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "nbdhe-008", version: 1, topic: "comm", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "The DMFT index measures:",
       choices: [
         { id: "a", text: "Caries experience in the permanent teeth", why: "Correct. Decayed, missing and filled permanent teeth." },
@@ -116,7 +116,7 @@ export const nbdhe: QuestionBank = {
       concept: "Dental indices", objective: "Interpret community oral health indices.",
     },
     {
-      id: "nbdhe-009", version: 1, topic: "comm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nbdhe-009", version: 1, topic: "comm", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A set of household income data is strongly skewed by a few very high values. Which measure best describes the typical household?",
       choices: [
         { id: "a", text: "The median", why: "Correct. The median isn't pulled toward extreme values." },
@@ -129,7 +129,7 @@ export const nbdhe: QuestionBank = {
       concept: "Measures of central tendency", objective: "Interpret statistical concepts.",
     },
     {
-      id: "nbdhe-010", version: 1, topic: "case", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nbdhe-010", version: 1, topic: "case", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Case: A 68-year-old patient reports a total knee replacement 3 years ago and no other conditions. Under the ADA's clinical guidance, what is generally recommended before dental hygiene treatment?",
       choices: [
         { id: "a", text: "Antibiotic prophylaxis is generally not recommended to prevent prosthetic joint infection", why: "Correct. The ADA's guidance says prophylaxis generally isn't recommended for prosthetic joints." },
@@ -142,7 +142,7 @@ export const nbdhe: QuestionBank = {
       concept: "Prosthetic joints and antibiotic prophylaxis", objective: "Apply medical history to care planning.",
     },
     {
-      id: "nbdhe-011", version: 1, topic: "case", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nbdhe-011", version: 1, topic: "case", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Case: A patient with type 1 diabetes becomes shaky, sweaty and confused during treatment but is conscious and can swallow. What should the clinician do first?",
       choices: [
         { id: "a", text: "Give a fast-acting sugar, such as juice or glucose gel", why: "Correct. These signs suggest hypoglycaemia; a conscious patient should get quick sugar." },
@@ -155,7 +155,7 @@ export const nbdhe: QuestionBank = {
       concept: "Managing hypoglycaemia", objective: "Recognise and manage medical emergencies.",
     },
     {
-      id: "nbdhe-012", version: 1, topic: "case", difficulty: 2, kind: "multi", source: "original", review: "draft",
+      id: "nbdhe-012", version: 1, topic: "case", difficulty: 2, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "Case: A patient's medical history includes asthma, managed with an albuterol inhaler. Which steps are appropriate before and during care? Select all that apply.",
       choices: [
         { id: "a", text: "Ask the patient to bring their inhaler and keep it within reach", why: "Correct. Quick access allows prompt treatment of an attack." },

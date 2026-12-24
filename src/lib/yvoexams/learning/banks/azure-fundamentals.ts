@@ -15,7 +15,7 @@ export const azureFundamentals: QuestionBank = {
   ],
   questions: [
     {
-      id: "az900-001", version: 1, topic: "concepts", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "az900-001", version: 1, topic: "concepts", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A company moves from buying its own servers to paying monthly for cloud resources it uses. How is this spending change usually described?",
       choices: [
         { id: "a", text: "From operational expenditure (OpEx) to capital expenditure (CapEx)", why: "This reverses the direction." },
@@ -28,7 +28,7 @@ export const azureFundamentals: QuestionBank = {
       concept: "CapEx vs OpEx", objective: "Compare capital and operational expenditure models.",
     },
     {
-      id: "az900-002", version: 1, topic: "concepts", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "az900-002", version: 1, topic: "concepts", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A company runs its application on Azure virtual machines (IaaS). Under the shared responsibility model, who is responsible for patching the guest operating system?",
       choices: [
         { id: "a", text: "Microsoft", why: "Microsoft manages the physical hosts and network, not the guest OS on an IaaS VM." },
@@ -41,7 +41,7 @@ export const azureFundamentals: QuestionBank = {
       concept: "Shared responsibility model", objective: "Identify customer responsibilities for each service type.",
     },
     {
-      id: "az900-003", version: 1, topic: "concepts", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "az900-003", version: 1, topic: "concepts", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "An online shop's web servers are added automatically during a sale and removed afterwards. Which cloud benefit does this show?",
       choices: [
         { id: "a", text: "Elasticity", why: "Correct. Elasticity means resources scale out and in automatically to match demand." },
@@ -54,7 +54,7 @@ export const azureFundamentals: QuestionBank = {
       concept: "Cloud benefits: elasticity", objective: "Distinguish elasticity from other cloud benefits.",
     },
     {
-      id: "az900-004", version: 1, topic: "concepts", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "az900-004", version: 1, topic: "concepts", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A business uses a web-based email and office suite managed entirely by the provider. Which cloud service type is this?",
       choices: [
         { id: "a", text: "Infrastructure as a service (IaaS)", why: "IaaS gives virtual machines, storage and networks that the customer manages." },
@@ -67,7 +67,7 @@ export const azureFundamentals: QuestionBank = {
       concept: "Cloud service types", objective: "Classify services as IaaS, PaaS or SaaS.",
     },
     {
-      id: "az900-005", version: 1, topic: "arch", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "az900-005", version: 1, topic: "arch", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is an Azure availability zone?",
       choices: [
         { id: "a", text: "A physically separate location within an Azure region, with independent power, cooling and networking", why: "Correct. Spreading resources across zones protects against a single datacentre failure." },
@@ -80,7 +80,7 @@ export const azureFundamentals: QuestionBank = {
       concept: "Regions and availability zones", objective: "Describe availability zones.",
     },
     {
-      id: "az900-006", version: 1, topic: "arch", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "az900-006", version: 1, topic: "arch", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which statement about Azure resource groups is true?",
       choices: [
         { id: "a", text: "A resource can belong to only one resource group at a time", why: "Correct. Each resource sits in exactly one resource group, though it can be moved." },
@@ -93,7 +93,7 @@ export const azureFundamentals: QuestionBank = {
       concept: "Resource groups", objective: "Describe how resource groups work.",
     },
     {
-      id: "az900-007", version: 1, topic: "arch", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "az900-007", version: 1, topic: "arch", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A company needs to store millions of images and video files (unstructured data) in Azure. Which service fits best?",
       choices: [
         { id: "a", text: "Azure Blob Storage", why: "Correct. Blob Storage is designed for large amounts of unstructured data." },
@@ -106,7 +106,7 @@ export const azureFundamentals: QuestionBank = {
       concept: "Azure Storage services", objective: "Choose a storage service for unstructured data.",
     },
     {
-      id: "az900-008", version: 1, topic: "arch", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "az900-008", version: 1, topic: "arch", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which Azure service provides cloud-based identity and access management, including sign-in and multifactor authentication?",
       choices: [
         { id: "a", text: "Microsoft Entra ID", why: "Correct. Entra ID (formerly Azure Active Directory) handles identities, sign-in and MFA." },
@@ -119,7 +119,7 @@ export const azureFundamentals: QuestionBank = {
       concept: "Identity services", objective: "Identify Azure's identity service.",
     },
     {
-      id: "az900-009", version: 1, topic: "arch", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "az900-009", version: 1, topic: "arch", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Virtual machines in Azure need to communicate privately with each other and with an on-premises network through a VPN. Which service is the foundation for this?",
       choices: [
         { id: "a", text: "Azure Virtual Network", why: "Correct. Virtual networks let Azure resources communicate privately and connect to on-premises networks." },
@@ -132,7 +132,7 @@ export const azureFundamentals: QuestionBank = {
       concept: "Azure networking", objective: "Describe the role of Azure Virtual Network.",
     },
     {
-      id: "az900-010", version: 1, topic: "gov", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "az900-010", version: 1, topic: "gov", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A company must make sure resources can only be created in specific Azure regions. Which service enforces this?",
       choices: [
         { id: "a", text: "Azure Policy", why: "Correct. Policies can restrict allowed locations and other resource properties, and report compliance." },
@@ -145,7 +145,7 @@ export const azureFundamentals: QuestionBank = {
       concept: "Governance with Azure Policy", objective: "Choose a tool to enforce resource rules.",
     },
     {
-      id: "az900-011", version: 1, topic: "gov", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "az900-011", version: 1, topic: "gov", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "An administrator wants to stop a critical production database from being deleted by accident, while still allowing it to be changed. What should they apply?",
       choices: [
         { id: "a", text: "A CanNotDelete (Delete) resource lock", why: "Correct. A delete lock allows reading and modifying but blocks deletion." },
@@ -158,7 +158,7 @@ export const azureFundamentals: QuestionBank = {
       concept: "Resource locks", objective: "Select the right resource lock.",
     },
     {
-      id: "az900-012", version: 1, topic: "gov", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "az900-012", version: 1, topic: "gov", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Before deploying, a team wants to estimate the monthly cost of the Azure services it plans to use. Which tool should it use?",
       choices: [
         { id: "a", text: "Azure Pricing Calculator", why: "Correct. It estimates costs for the services and configurations you select." },
@@ -171,7 +171,7 @@ export const azureFundamentals: QuestionBank = {
       concept: "Cost estimation tools", objective: "Choose a tool to estimate Azure costs.",
     },
     {
-      id: "az900-013", version: 1, topic: "gov", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "az900-013", version: 1, topic: "gov", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Finance wants to see Azure costs broken down by department. What is the simplest way to organise resources for this?",
       choices: [
         { id: "a", text: "Apply tags such as Department=Sales to resources", why: "Correct. Tags add metadata that cost reports can group and filter by." },

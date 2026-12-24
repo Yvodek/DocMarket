@@ -14,7 +14,7 @@ export const shrmCp: QuestionBank = {
   ],
   questions: [
     {
-      id: "shrm-001", version: 1, topic: "behav", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "shrm-001", version: 1, topic: "behav", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A manager asks HR to lower an employee's past performance rating so a planned termination looks better supported. What is the best response?",
       choices: [
         { id: "a", text: "Decline, explain the legal and ethical risks, and help the manager document current performance properly", why: "Correct. HR protects integrity and the organisation by refusing to alter records." },
@@ -27,7 +27,7 @@ export const shrmCp: QuestionBank = {
       concept: "Ethical practice", objective: "Apply ethical judgement in HR decisions.",
     },
     {
-      id: "shrm-002", version: 1, topic: "behav", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "shrm-002", version: 1, topic: "behav", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "HR is introducing a new hybrid-work policy that some employees may resist. What is the best way to communicate it?",
       choices: [
         { id: "a", text: "Explain the reasons, give clear details, and offer channels for questions and feedback", why: "Correct. Transparent, two-way communication builds understanding and trust." },
@@ -40,7 +40,7 @@ export const shrmCp: QuestionBank = {
       concept: "Communication", objective: "Communicate change effectively.",
     },
     {
-      id: "shrm-003", version: 1, topic: "behav", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "shrm-003", version: 1, topic: "behav", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Two team leads disagree repeatedly about shared resources, and it's affecting their teams. What should the HR professional do first?",
       choices: [
         { id: "a", text: "Meet with both to understand their interests and help them reach a workable agreement", why: "Correct. Facilitating dialogue on underlying interests builds lasting solutions." },
@@ -53,7 +53,7 @@ export const shrmCp: QuestionBank = {
       concept: "Relationship management", objective: "Resolve workplace conflict.",
     },
     {
-      id: "shrm-004", version: 1, topic: "behav", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "shrm-004", version: 1, topic: "behav", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "HR wants funding for a new mentoring programme. How should it present the proposal to senior leaders?",
       choices: [
         { id: "a", text: "Link the programme to business goals, with expected costs, benefits and success measures", why: "Correct. Business acumen means framing HR initiatives in business terms." },
@@ -66,7 +66,7 @@ export const shrmCp: QuestionBank = {
       concept: "Business acumen", objective: "Align HR initiatives with business strategy.",
     },
     {
-      id: "shrm-005", version: 1, topic: "behav", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "shrm-005", version: 1, topic: "behav", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A manager asks for customer-service training for a team with falling satisfaction scores. What should HR do first?",
       choices: [
         { id: "a", text: "Investigate the root cause before recommending a solution", why: "Correct. The problem may be staffing, tools or processes rather than skills." },
@@ -79,7 +79,7 @@ export const shrmCp: QuestionBank = {
       concept: "Consultation", objective: "Diagnose performance problems.",
     },
     {
-      id: "shrm-006", version: 1, topic: "behav", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "shrm-006", version: 1, topic: "behav", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Voluntary turnover has risen this year. What is the best first step before recommending changes?",
       choices: [
         { id: "a", text: "Analyse turnover and exit data by department, tenure and role to find patterns", why: "Correct. Critical evaluation uses data to identify the real drivers." },
@@ -92,7 +92,7 @@ export const shrmCp: QuestionBank = {
       concept: "Critical evaluation", objective: "Use data to inform HR decisions.",
     },
     {
-      id: "shrm-007", version: 1, topic: "know", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "shrm-007", version: 1, topic: "know", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Under the federal Fair Labor Standards Act, how must a non-exempt employee be paid for hours worked over 40 in a workweek?",
       choices: [
         { id: "a", text: "At least 1.5 times their regular rate", why: "Correct. The FLSA requires overtime at time and a half." },
@@ -105,7 +105,7 @@ export const shrmCp: QuestionBank = {
       concept: "FLSA overtime", objective: "Apply wage and hour law.",
     },
     {
-      id: "shrm-008", version: 1, topic: "know", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "shrm-008", version: 1, topic: "know", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Under the Family and Medical Leave Act, how much job-protected leave can an eligible employee take in a 12-month period for a qualifying reason?",
       choices: [
         { id: "a", text: "Up to 12 workweeks, unpaid", why: "Correct. FMLA provides up to 12 workweeks of unpaid, job-protected leave." },
@@ -118,7 +118,7 @@ export const shrmCp: QuestionBank = {
       concept: "FMLA leave entitlement", objective: "Apply leave laws.",
     },
     {
-      id: "shrm-009", version: 1, topic: "know", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "shrm-009", version: 1, topic: "know", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "In a hiring process, 60% of applicants from the highest-selected group are hired and 40% from another group. What is the impact ratio (the lower selection rate divided by the higher), to two decimal places?",
       answer: 0.67, tolerance: 0.01, unit: "",
       explanation: "Under the four-fifths rule, an impact ratio below 0.80 may indicate adverse impact.",
@@ -127,7 +127,7 @@ export const shrmCp: QuestionBank = {
       misconception: "Dividing the higher rate by the lower rate.",
     },
     {
-      id: "shrm-010", version: 1, topic: "know", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "shrm-010", version: 1, topic: "know", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "An employee's salary is $66,000 and the midpoint of their pay range is $60,000. What does their compa-ratio show?",
       choices: [
         { id: "a", text: "They're paid 10% above the range midpoint", why: "Correct. 66,000 ÷ 60,000 = 1.10." },
@@ -140,7 +140,7 @@ export const shrmCp: QuestionBank = {
       concept: "Compa-ratio", objective: "Analyse compensation.",
     },
     {
-      id: "shrm-011", version: 1, topic: "know", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "shrm-011", version: 1, topic: "know", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Title VII of the Civil Rights Act generally applies to employers with at least how many employees?",
       choices: [
         { id: "a", text: "15", why: "Correct. Title VII covers employers with 15 or more employees." },
@@ -153,7 +153,7 @@ export const shrmCp: QuestionBank = {
       concept: "Title VII coverage", objective: "Apply anti-discrimination law.",
     },
     {
-      id: "shrm-012", version: 1, topic: "know", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "shrm-012", version: 1, topic: "know", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "For Form I-9, by when must the employer complete Section 2 for a new hire?",
       choices: [
         { id: "a", text: "Within 3 business days of the employee's first day of work", why: "Correct. Section 2 is due within three business days of the start date." },

@@ -18,7 +18,7 @@ export const atiTeas: QuestionBank = {
   ],
   questions: [
     {
-      id: "teas-001", version: 1, topic: "reading", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "teas-001", version: 1, topic: "reading", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read the passage: "${PASSAGE}" Which statement best expresses the main idea?`,
       choices: [
         { id: "a", text: "Street trees should be removed because they damage pavements.", why: "This takes one critic's point as the whole message." },
@@ -32,7 +32,7 @@ export const atiTeas: QuestionBank = {
       misconception: "Choosing a true detail that appears in the passage instead of the overall point.",
     },
     {
-      id: "teas-002", version: 1, topic: "reading", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "teas-002", version: 1, topic: "reading", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read the passage again: "${PASSAGE}" What is the author's primary purpose?`,
       choices: [
         { id: "a", text: "To persuade readers to plant trees", why: "The author does not urge the reader to act." },
@@ -45,7 +45,7 @@ export const atiTeas: QuestionBank = {
       concept: "Author's purpose", objective: "Determine an author's purpose.",
     },
     {
-      id: "teas-003", version: 1, topic: "reading", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "teas-003", version: 1, topic: "reading", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"The new schedule helped mitigate delays at the clinic.\" As used in this sentence, what does \"mitigate\" mean?",
       choices: [
         { id: "a", text: "Lessen", why: "Correct. To mitigate is to make something less severe." },
@@ -58,7 +58,7 @@ export const atiTeas: QuestionBank = {
       concept: "Vocabulary in context", objective: "Use context clues to define a word.",
     },
     {
-      id: "teas-004", version: 1, topic: "math", difficulty: 1, kind: "numeric", source: "original", review: "draft",
+      id: "teas-004", version: 1, topic: "math", difficulty: 1, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "Solve for x: 3x + 7 = 22.",
       answer: 5, tolerance: 0.001, unit: "",
       explanation: "Isolate x by undoing operations in reverse order.",
@@ -66,7 +66,7 @@ export const atiTeas: QuestionBank = {
       concept: "Solving linear equations", objective: "Solve a one-variable linear equation.",
     },
     {
-      id: "teas-005", version: 1, topic: "math", difficulty: 1, kind: "numeric", source: "original", review: "draft",
+      id: "teas-005", version: 1, topic: "math", difficulty: 1, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "How many millilitres are in 2.5 litres?",
       answer: 2500, tolerance: 0.001, unit: "mL",
       explanation: "There are 1,000 mL in 1 L, so multiply by 1,000.",
@@ -75,7 +75,7 @@ export const atiTeas: QuestionBank = {
       misconception: "Dividing by 1,000 instead of multiplying when converting to a smaller unit.",
     },
     {
-      id: "teas-006", version: 1, topic: "math", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "teas-006", version: 1, topic: "math", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "18 is what percent of 72?",
       answer: 25, tolerance: 0.001, unit: "%",
       explanation: "Percent = part ÷ whole × 100.",
@@ -84,7 +84,7 @@ export const atiTeas: QuestionBank = {
       misconception: "Dividing the whole by the part (72 ÷ 18 = 4).",
     },
     {
-      id: "teas-007", version: 1, topic: "math", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "teas-007", version: 1, topic: "math", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is 3/4 + 2/3?",
       choices: [
         { id: "a", text: "5/7", why: "Adding numerators and denominators separately is not valid." },
@@ -98,7 +98,7 @@ export const atiTeas: QuestionBank = {
       concept: "Adding fractions", objective: "Add fractions with unlike denominators.",
     },
     {
-      id: "teas-008", version: 1, topic: "science", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "teas-008", version: 1, topic: "science", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which chamber of the heart pumps oxygen-rich blood out to the body?",
       choices: [
         { id: "a", text: "Right atrium", why: "Receives oxygen-poor blood from the body." },
@@ -111,7 +111,7 @@ export const atiTeas: QuestionBank = {
       concept: "Cardiovascular anatomy", objective: "Trace blood flow through the heart.",
     },
     {
-      id: "teas-009", version: 1, topic: "science", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "teas-009", version: 1, topic: "science", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the main function of the alveoli in the lungs?",
       choices: [
         { id: "a", text: "Producing mucus", why: "Mucus is produced by cells lining the airways, not the alveoli." },
@@ -124,7 +124,7 @@ export const atiTeas: QuestionBank = {
       concept: "Respiratory physiology", objective: "Describe the role of the alveoli.",
     },
     {
-      id: "teas-010", version: 1, topic: "science", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "teas-010", version: 1, topic: "science", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In DNA, adenine (A) pairs with which base?",
       choices: [
         { id: "a", text: "Thymine (T)", why: "Correct. In DNA, A pairs with T and C pairs with G." },
@@ -137,7 +137,7 @@ export const atiTeas: QuestionBank = {
       concept: "DNA structure", objective: "Apply base-pairing rules.",
     },
     {
-      id: "teas-011", version: 1, topic: "science", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "teas-011", version: 1, topic: "science", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A solution has a pH of 3. How is it classified?",
       choices: [
         { id: "a", text: "Acidic", why: "Correct. A pH below 7 is acidic." },
@@ -150,7 +150,7 @@ export const atiTeas: QuestionBank = {
       concept: "Acids and bases", objective: "Classify a solution by its pH.",
     },
     {
-      id: "teas-012", version: 1, topic: "science", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "teas-012", version: 1, topic: "science", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A student measures how plant height changes with different amounts of fertiliser, keeping light and water the same. What is the independent variable?",
       choices: [
         { id: "a", text: "Plant height", why: "This is the dependent variable: what is measured." },
@@ -163,7 +163,7 @@ export const atiTeas: QuestionBank = {
       concept: "Scientific reasoning: variables", objective: "Identify independent, dependent and controlled variables.",
     },
     {
-      id: "teas-013", version: 1, topic: "english", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "teas-013", version: 1, topic: "english", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Choose the word that correctly completes the sentence: \"The list of supplies ___ on the desk.\"",
       choices: [
         { id: "a", text: "is", why: "Correct. The subject is 'list' (singular); 'of supplies' is a prepositional phrase." },
@@ -176,7 +176,7 @@ export const atiTeas: QuestionBank = {
       concept: "Subject–verb agreement", objective: "Make verbs agree with their subjects.",
     },
     {
-      id: "teas-014", version: 1, topic: "english", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "teas-014", version: 1, topic: "english", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which sentence is punctuated correctly?",
       choices: [
         { id: "a", text: "The clinic opens at eight, patients arrive early.", why: "A comma alone cannot join two independent clauses (comma splice)." },
@@ -189,7 +189,7 @@ export const atiTeas: QuestionBank = {
       concept: "Punctuation: independent clauses", objective: "Avoid comma splices and run-ons.",
     },
     {
-      id: "teas-015", version: 1, topic: "english", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "teas-015", version: 1, topic: "english", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Choose the correct word: \"Lack of sleep can ___ your concentration.\"",
       choices: [
         { id: "a", text: "affect", why: "Correct. 'Affect' is usually the verb meaning to influence." },

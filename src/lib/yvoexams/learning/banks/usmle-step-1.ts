@@ -17,7 +17,7 @@ export const usmleStep1: QuestionBank = {
   ],
   questions: [
     {
-      id: "s1-001", version: 1, topic: "biochem", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s1-001", version: 1, topic: "biochem", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A man with long-standing alcohol use disorder presents with confusion, ataxia and ophthalmoplegia. Which enzyme's activity is most directly impaired by the vitamin deficiency causing this?",
       choices: [
         { id: "a", text: "Pyruvate dehydrogenase", why: "Correct. Thiamine (B1) is a cofactor for pyruvate dehydrogenase, α-ketoglutarate dehydrogenase and transketolase; deficiency causes Wernicke encephalopathy." },
@@ -30,7 +30,7 @@ export const usmleStep1: QuestionBank = {
       concept: "Thiamine-dependent enzymes", objective: "Link vitamin deficiencies to enzyme function.",
     },
     {
-      id: "s1-002", version: 1, topic: "biochem", difficulty: 1, kind: "numeric", source: "original", review: "draft",
+      id: "s1-002", version: 1, topic: "biochem", difficulty: 1, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "Both parents are carriers of an autosomal recessive disease. What is the probability, in percent, that their next child is affected?",
       answer: 25, tolerance: 0.001, unit: "%",
       explanation: "Each parent passes on the recessive allele with probability ½.",
@@ -38,7 +38,7 @@ export const usmleStep1: QuestionBank = {
       concept: "Autosomal recessive inheritance", objective: "Calculate inheritance risks.",
     },
     {
-      id: "s1-003", version: 1, topic: "micro", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "s1-003", version: 1, topic: "micro", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A skin abscess grows gram-positive cocci in clusters that are catalase-positive and coagulase-positive. What is the most likely organism?",
       choices: [
         { id: "a", text: "Staphylococcus aureus", why: "Correct. S. aureus is the coagulase-positive staphylococcus." },
@@ -51,7 +51,7 @@ export const usmleStep1: QuestionBank = {
       concept: "Identifying gram-positive cocci", objective: "Identify bacteria from laboratory features.",
     },
     {
-      id: "s1-004", version: 1, topic: "micro", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "s1-004", version: 1, topic: "micro", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which antibody mediates type I (immediate) hypersensitivity reactions such as anaphylaxis?",
       choices: [
         { id: "a", text: "IgE", why: "Correct. IgE bound to mast cells triggers degranulation on antigen cross-linking." },
@@ -64,7 +64,7 @@ export const usmleStep1: QuestionBank = {
       concept: "Hypersensitivity reaction types", objective: "Classify hypersensitivity mechanisms.",
     },
     {
-      id: "s1-005", version: 1, topic: "pharm", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "s1-005", version: 1, topic: "pharm", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the mechanism of action of penicillin?",
       choices: [
         { id: "a", text: "It binds penicillin-binding proteins and blocks cell wall cross-linking", why: "Correct. β-lactams inhibit transpeptidation of peptidoglycan." },
@@ -77,7 +77,7 @@ export const usmleStep1: QuestionBank = {
       concept: "β-lactam mechanism", objective: "Explain antimicrobial mechanisms of action.",
     },
     {
-      id: "s1-006", version: 1, topic: "pharm", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "s1-006", version: 1, topic: "pharm", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A drug follows first-order elimination with a half-life of 4 hours. After a single dose, what percentage remains in the body after 12 hours?",
       answer: 12.5, tolerance: 0.01, unit: "%",
       explanation: "12 hours is three half-lives.",
@@ -85,7 +85,7 @@ export const usmleStep1: QuestionBank = {
       concept: "First-order elimination", objective: "Apply pharmacokinetic principles.",
     },
     {
-      id: "s1-007", version: 1, topic: "systems", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s1-007", version: 1, topic: "systems", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A child has generalised oedema, proteinuria over 3.5 g/day, low serum albumin and high cholesterol. Which syndrome does this describe?",
       choices: [
         { id: "a", text: "Nephrotic syndrome", why: "Correct. Heavy proteinuria, hypoalbuminaemia, oedema and hyperlipidaemia define it." },
@@ -98,7 +98,7 @@ export const usmleStep1: QuestionBank = {
       concept: "Nephrotic syndrome features", objective: "Recognise renal syndromes.",
     },
     {
-      id: "s1-008", version: 1, topic: "systems", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s1-008", version: 1, topic: "systems", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which change shifts the oxygen–haemoglobin dissociation curve to the right?",
       choices: [
         { id: "a", text: "Increased 2,3-bisphosphoglycerate", why: "Correct. 2,3-BPG lowers haemoglobin's oxygen affinity, releasing oxygen to tissues." },
@@ -111,7 +111,7 @@ export const usmleStep1: QuestionBank = {
       concept: "Oxygen dissociation curve shifts", objective: "Apply respiratory physiology.",
     },
     {
-      id: "s1-009", version: 1, topic: "behav", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "s1-009", version: 1, topic: "behav", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A new test detects a disease in 90 of 100 people who have it (10 false negatives). What is its sensitivity, in percent?",
       answer: 90, tolerance: 0.001, unit: "%",
       explanation: "Sensitivity = true positives ÷ (true positives + false negatives).",
@@ -119,7 +119,7 @@ export const usmleStep1: QuestionBank = {
       concept: "Test sensitivity", objective: "Calculate diagnostic test characteristics.",
     },
     {
-      id: "s1-010", version: 1, topic: "behav", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s1-010", version: 1, topic: "behav", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "An adult patient with decision-making capacity refuses a recommended blood transfusion for religious reasons. What should the physician do?",
       choices: [
         { id: "a", text: "Respect the refusal after making sure it's informed, and offer alternatives", why: "Correct. A capable adult can refuse any treatment, even life-saving treatment." },

@@ -17,7 +17,7 @@ export const usmleStep2Ck: QuestionBank = {
   ],
   questions: [
     {
-      id: "s2-001", version: 1, topic: "im", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s2-001", version: 1, topic: "im", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 58-year-old man has 40 minutes of crushing chest pain. The ECG shows ST elevation in leads II, III and aVF. The hospital has a cardiac catheterisation lab. Besides aspirin, what is the most appropriate next step?",
       choices: [
         { id: "a", text: "Emergency percutaneous coronary intervention", why: "Correct. Primary PCI is preferred for STEMI when it can be done promptly." },
@@ -30,7 +30,7 @@ export const usmleStep2Ck: QuestionBank = {
       concept: "STEMI reperfusion", objective: "Manage acute coronary syndromes.",
     },
     {
-      id: "s2-002", version: 1, topic: "im", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s2-002", version: 1, topic: "im", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 19-year-old with type 1 diabetes has vomiting, Kussmaul breathing, glucose 520 mg/dL, an anion-gap metabolic acidosis and positive ketones. What is the first step in management?",
       choices: [
         { id: "a", text: "IV isotonic fluids", why: "Correct. Fluid resuscitation comes first in diabetic ketoacidosis." },
@@ -43,7 +43,7 @@ export const usmleStep2Ck: QuestionBank = {
       concept: "Diabetic ketoacidosis management", objective: "Manage endocrine emergencies.",
     },
     {
-      id: "s2-003", version: 1, topic: "surg", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s2-003", version: 1, topic: "surg", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 30-year-old man has pain that started near the umbilicus and moved to the right lower quadrant, with fever and leukocytosis. The diagnosis is unclear on examination. Which imaging is most appropriate?",
       choices: [
         { id: "a", text: "CT of the abdomen and pelvis with contrast", why: "Correct. CT is the preferred test for suspected appendicitis in non-pregnant adults." },
@@ -56,7 +56,7 @@ export const usmleStep2Ck: QuestionBank = {
       concept: "Imaging for appendicitis", objective: "Choose appropriate diagnostic imaging.",
     },
     {
-      id: "s2-004", version: 1, topic: "surg", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "s2-004", version: 1, topic: "surg", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A trauma patient arrives after a car crash. What is assessed first in the primary survey?",
       choices: [
         { id: "a", text: "Airway, with cervical spine protection", why: "Correct. The primary survey follows ABCDE, starting with the airway." },
@@ -69,7 +69,7 @@ export const usmleStep2Ck: QuestionBank = {
       concept: "Trauma primary survey", objective: "Prioritise care in trauma.",
     },
     {
-      id: "s2-005", version: 1, topic: "peds", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s2-005", version: 1, topic: "peds", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 3-year-old has had fever for 6 days, with bilateral non-exudative conjunctivitis, cracked lips, a rash, swollen hands and cervical lymphadenopathy. What is the most appropriate treatment?",
       choices: [
         { id: "a", text: "IV immunoglobulin and aspirin", why: "Correct. This is the standard treatment for Kawasaki disease, to lower the risk of coronary aneurysms." },
@@ -82,7 +82,7 @@ export const usmleStep2Ck: QuestionBank = {
       concept: "Kawasaki disease treatment", objective: "Diagnose and treat pediatric vasculitis.",
     },
     {
-      id: "s2-006", version: 1, topic: "peds", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s2-006", version: 1, topic: "peds", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 10-month-old has bouts of crying with drawn-up legs, a sausage-shaped abdominal mass and red-currant-jelly stools. What is the most likely diagnosis?",
       choices: [
         { id: "a", text: "Intussusception", why: "Correct. These are classic features." },
@@ -95,7 +95,7 @@ export const usmleStep2Ck: QuestionBank = {
       concept: "Intussusception presentation", objective: "Recognise pediatric surgical emergencies.",
     },
     {
-      id: "s2-007", version: 1, topic: "obgyn", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s2-007", version: 1, topic: "obgyn", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A woman at 35 weeks' gestation has blood pressure 168/112, proteinuria and a severe headache. Which medication is given to prevent seizures?",
       choices: [
         { id: "a", text: "Magnesium sulfate", why: "Correct. Magnesium sulfate is the drug of choice for seizure prophylaxis in preeclampsia with severe features." },
@@ -108,7 +108,7 @@ export const usmleStep2Ck: QuestionBank = {
       concept: "Preeclampsia seizure prophylaxis", objective: "Manage hypertensive disorders of pregnancy.",
     },
     {
-      id: "s2-008", version: 1, topic: "obgyn", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "s2-008", version: 1, topic: "obgyn", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A woman with a positive pregnancy test has abdominal pain, hypotension and tachycardia. Transvaginal ultrasound shows no intrauterine pregnancy and free fluid in the pelvis. What is the next step?",
       choices: [
         { id: "a", text: "Emergency surgery", why: "Correct. A haemodynamically unstable patient with suspected ruptured ectopic pregnancy needs surgery." },
@@ -121,7 +121,7 @@ export const usmleStep2Ck: QuestionBank = {
       concept: "Ruptured ectopic pregnancy", objective: "Manage gynecologic emergencies.",
     },
     {
-      id: "s2-009", version: 1, topic: "psych", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s2-009", version: 1, topic: "psych", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient starting lithium for bipolar disorder needs baseline and ongoing monitoring of which tests, besides lithium levels?",
       choices: [
         { id: "a", text: "Renal function and thyroid function", why: "Correct. Lithium can cause kidney problems and hypothyroidism." },
@@ -134,7 +134,7 @@ export const usmleStep2Ck: QuestionBank = {
       concept: "Lithium monitoring", objective: "Monitor psychiatric medications safely.",
     },
     {
-      id: "s2-010", version: 1, topic: "psych", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "s2-010", version: 1, topic: "psych", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Two days after starting haloperidol, a patient develops a high fever, severe muscle rigidity, confusion, unstable blood pressure and a very high creatine kinase. What is the most likely diagnosis?",
       choices: [
         { id: "a", text: "Neuroleptic malignant syndrome", why: "Correct. Fever, lead-pipe rigidity, altered mental status and autonomic instability after an antipsychotic suggest NMS." },

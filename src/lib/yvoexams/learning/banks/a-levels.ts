@@ -15,7 +15,7 @@ export const aLevels: QuestionBank = {
   ],
   questions: [
     {
-      id: "alev-001", version: 1, topic: "p1", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "alev-001", version: 1, topic: "p1", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "Find the gradient of the curve y = 2x³ − 5x + 1 at the point where x = 2.",
       answer: 19, tolerance: 0.001, unit: "",
       explanation: "Differentiate, then substitute x = 2.",
@@ -23,7 +23,7 @@ export const aLevels: QuestionBank = {
       concept: "Differentiating polynomials", objective: "Differentiate and find gradients of curves.",
     },
     {
-      id: "alev-002", version: 1, topic: "p1", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "alev-002", version: 1, topic: "p1", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "Evaluate the definite integral of (3x² + 2x) with respect to x, from x = 1 to x = 3.",
       answer: 34, tolerance: 0.001, unit: "",
       explanation: "Integrate, then subtract the value at the lower limit from the value at the upper limit.",
@@ -31,7 +31,7 @@ export const aLevels: QuestionBank = {
       concept: "Definite integration", objective: "Evaluate definite integrals.",
     },
     {
-      id: "alev-003", version: 1, topic: "p1", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "alev-003", version: 1, topic: "p1", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Solve 2ˣ = 20, giving x to 3 significant figures.",
       choices: [
         { id: "a", text: "x = 4.32", why: "Correct. x = ln 20 ÷ ln 2 ≈ 4.32." },
@@ -44,7 +44,7 @@ export const aLevels: QuestionBank = {
       concept: "Exponential equations with logarithms", objective: "Solve equations of the form aˣ = b.",
     },
     {
-      id: "alev-004", version: 1, topic: "p1", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "alev-004", version: 1, topic: "p1", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "An arithmetic series has first term 5 and common difference 3. Find the sum of the first 20 terms.",
       answer: 670, tolerance: 0.001, unit: "",
       explanation: "Use Sₙ = n/2 × (2a + (n − 1)d).",
@@ -52,7 +52,7 @@ export const aLevels: QuestionBank = {
       concept: "Arithmetic series sums", objective: "Use formulae for arithmetic sequences and series.",
     },
     {
-      id: "alev-005", version: 1, topic: "p2", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "alev-005", version: 1, topic: "p2", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A car accelerates uniformly from rest to 24 m/s in 8 seconds. How far does it travel in this time, in metres?",
       answer: 96, tolerance: 0.001, unit: "m",
       explanation: "With constant acceleration, s = ½(u + v)t.",
@@ -60,7 +60,7 @@ export const aLevels: QuestionBank = {
       concept: "Constant acceleration (suvat)", objective: "Use the equations for constant acceleration.",
     },
     {
-      id: "alev-006", version: 1, topic: "p2", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "alev-006", version: 1, topic: "p2", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A resultant force of 15 N acts on a particle of mass 3 kg. What is the particle's acceleration, in m/s²?",
       answer: 5, tolerance: 0.001, unit: "m/s²",
       explanation: "Newton's second law: F = ma.",
@@ -68,7 +68,7 @@ export const aLevels: QuestionBank = {
       concept: "Newton's second law", objective: "Apply Newton's laws of motion.",
     },
     {
-      id: "alev-007", version: 1, topic: "p2", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "alev-007", version: 1, topic: "p2", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A uniform plank of length 4 m and weight 200 N rests horizontally on two supports, one at each end. What is the reaction at each support?",
       choices: [
         { id: "a", text: "100 N at each support", why: "Correct. The weight acts at the centre, so by symmetry the supports share it equally." },
@@ -81,7 +81,7 @@ export const aLevels: QuestionBank = {
       concept: "Moments and equilibrium", objective: "Use moments to solve equilibrium problems.",
     },
     {
-      id: "alev-008", version: 1, topic: "p2", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "alev-008", version: 1, topic: "p2", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "Vectors a = 3i + 4j and b = i − 2j. Find the magnitude of a + b.",
       answer: 4.472, tolerance: 0.01, unit: "",
       explanation: "Add the components, then use Pythagoras.",
@@ -89,7 +89,7 @@ export const aLevels: QuestionBank = {
       concept: "Vector addition and magnitude", objective: "Add vectors and find magnitudes.",
     },
     {
-      id: "alev-009", version: 1, topic: "p3", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "alev-009", version: 1, topic: "p3", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "Events A and B are independent, with P(A) = 0.4 and P(B) = 0.5. Find P(A or B).",
       answer: 0.7, tolerance: 0.001, unit: "",
       explanation: "P(A ∪ B) = P(A) + P(B) − P(A ∩ B), and for independent events P(A ∩ B) = P(A)P(B).",
@@ -97,7 +97,7 @@ export const aLevels: QuestionBank = {
       concept: "Probability of independent events", objective: "Calculate probabilities using the addition rule.",
     },
     {
-      id: "alev-010", version: 1, topic: "p3", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "alev-010", version: 1, topic: "p3", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "X follows a binomial distribution B(10, 0.5). What is the mean of X?",
       choices: [
         { id: "a", text: "5", why: "Correct. The mean of B(n, p) is np = 10 × 0.5 = 5." },
@@ -110,7 +110,7 @@ export const aLevels: QuestionBank = {
       concept: "Binomial distribution mean", objective: "Use the binomial distribution.",
     },
     {
-      id: "alev-011", version: 1, topic: "p3", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "alev-011", version: 1, topic: "p3", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Heights are modelled by a normal distribution with mean 170 cm and standard deviation 10 cm. Roughly what proportion of people are between 160 cm and 180 cm tall?",
       choices: [
         { id: "a", text: "About 68%", why: "Correct. About 68% of a normal distribution lies within one standard deviation of the mean." },
@@ -123,7 +123,7 @@ export const aLevels: QuestionBank = {
       concept: "Normal distribution proportions", objective: "Use the normal distribution as a model.",
     },
     {
-      id: "alev-012", version: 1, topic: "p3", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "alev-012", version: 1, topic: "p3", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In a hypothesis test at the 5% significance level, the p-value is 0.08. What should you conclude?",
       choices: [
         { id: "a", text: "There is insufficient evidence to reject the null hypothesis", why: "Correct. 0.08 is greater than 0.05." },

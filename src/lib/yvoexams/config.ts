@@ -18,13 +18,37 @@ export const INTAKE = { limited: false, message: "" } as const;
 export const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_YVO_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
 
 export const YVO_BRAND = {
-  name: "Proctored Exams Help Centre",
-  short: "PROCTORED EXAMS",
+  name: "Exams Help Centre",
+  short: "EXAMS",
   sub: "HELP CENTRE",
-  title: "Proctored Exams Help Centre | Global Exam Preparation",
+  title: "Exams Help Centre | Proctored Exam Preparation Worldwide",
   description:
-    "Exam preparation for professional, academic and language exams worldwide: practice questions, mock exams, study plans, expert tutors and the Guaranteed Pass Programme.",
+    "Preparation for proctored professional, academic and language exams worldwide: practice questions, mock exams, study plans, expert tutors and the Guaranteed Pass Programme.",
 } as const;
+
+/**
+ * Search terms. "Proctored" is kept out of the visible brand but stays in page
+ * metadata (titles, descriptions, keywords), because many students search for
+ * help with proctored exams. Always framed as preparation.
+ */
+export const SEO_KEYWORDS = [
+  "proctored exam preparation", "proctored exam help", "online proctored exam", "remote proctored exam",
+  "exam preparation", "practice questions", "mock exams", "study plan", "exam tutor",
+];
+
+export function examKeywords(examName: string): string[] {
+  return [
+    `${examName} proctored exam`, `${examName} proctored exam help`, `${examName} exam preparation`,
+    `${examName} practice questions`, `${examName} study guide`, ...SEO_KEYWORDS.slice(0, 4),
+  ];
+}
+
+/** Shortens text to at most max characters at a word boundary. */
+export function clip(text: string, max = 158): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.\s]+$/, "") + "…";
+}
 
 /**
  * Schools whose students are eligible to use our services. Shown by name only

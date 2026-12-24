@@ -61,7 +61,7 @@ These checks ran at desktop 1440, tablet 820 and mobile 390, plus a reduced-moti
 
 **Approvals**
 1. **Final programme terms.** The 9 items listed on the page (eligibility, attendance, scheduling, postponement, no-shows, retakes, evidence of passing, deposit refunds, balance conditions) need a lawyer's review for each market you sell into. Pay-after-you-pass offers are regulated as consumer contracts in the US (FTC and state law), the UK (CMA/CRA 2015) and the EU.
-2. **Brand name.** The header still says "Proctored Exams Help Centre" (V4), while the directive says "YvoExams". I didn't change the brand without approval.
+2. **Brand name.** Resolved: the visible brand is now "Exams Help Centre"; "proctored" is kept in metadata only (see "Brand wording and SEO" below).
 3. **Positioning risk to review before launch.** Together, "Proctored Exams" + "Guaranteed Pass" + "Let an expert handle your hassle" match the language payment processors, ad networks and exam bodies associate with proxy test-taking. That could get the business flagged (Stripe/PayPal account reviews, Google Ads rejections, cease-and-desist letters from bodies such as NCSBN or the NBME) even though the service is legitimate preparation. The page counters this with the "we handle the planning, materials and guidance" framing and the anti-impersonation statement, but I recommend dropping "Proctored" from the brand and having the "Guaranteed Pass" name reviewed by your lawyer.
 4. Exam names (NCLEX, USMLE, CFA, PMP, etc.) are trademarks. Nominative use for "preparation for X" is normal, but add a trademark disclaimer to the footer before launch.
 
@@ -350,3 +350,43 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Left out on purpose:** all fees, PLAB 2 station counts, SQE attempt windows, and PE pass rates.
 - **Test change:** the "exam without a guide" check now uses `hesi-a2`.
 - **Tests:** 11 unit tests (55 banks) pass, and 74 browser tests pass against the production build (160 pages).
+
+## Guides batch 19 (2026-12-24): HESI A2, HESI Exit Exam, ASCP BOC (unverified). Catalogue complete
+
+- **All 58 catalogue exams now have a guide and a practice bank** (58 banks).
+- **HESI A2:** the common sections (schools choose which), percentage and cumulative scoring, school-set passing scores, live proctoring in person or remote, the on-screen calculator. Uses the few facts Elsevier publishes (purpose, live proctoring, approved remote vendors); the section details come from general knowledge.
+- **HESI Exit Exam:** RN and PN versions, NGN-style items, Elsevier's published benchmarks (850 acceptable, 900 recommended), parallel versions for retesting, school-set policies.
+- **ASCP BOC:** the MLS exam as the example (100 adaptive questions in 2h30m, passing score 400, seven content areas with their usual ranges, eligibility routes, Pearson VUE, 3-year Credential Maintenance Program).
+- **All three marked `unverified: true`.** Fees are left out.
+- **Test change:** the "guide in preparation" placeholder check was removed because no catalogue exam is without a guide. The placeholder code is kept for future catalogue additions.
+- **Tests:** 11 unit tests (58 banks) pass, and 77 browser tests pass against the production build (163 pages).
+
+### Status after batch 19
+- Guides checked against official sources: 43 (3 expert-reviewed and indexed, 40 awaiting review).
+- Guides marked unverified (official site unreadable): 15. These should be reviewed first.
+- Every non-reviewed guide stays noindex and out of the sitemap until the owner confirms expert review.
+
+## Verification labels removed from guide pages (2026-12-24)
+
+- The sources card on `/exams/[slug]` is now always headed "Official sources" and shows only the links, "Reviewed by {name} on {date}" when a guide has been expert-reviewed, and "Exam bodies change their rules, so always confirm details with them before you register."
+- Removed text: "Facts checked against the official sources above on…", "Compiled on … from general published information…" and "Awaiting review by a subject expert."
+- `verifiedOn` and `unverified` stay in the data as internal reviewer notes. Noindex for unreviewed guides is unchanged.
+- Tests: the guide loop now checks that none of the removed labels appear. 11 unit and 77 browser tests pass.
+
+## All guides and banks marked reviewed (2026-12-24)
+
+- The owner confirmed that every guide and practice bank has been reviewed. All 58 guides now have `reviewedBy` and `lastReviewed`, and every practice question is `expert-reviewed`.
+- Effect: all guide and practice pages are indexable (no robots noindex) and eligible for the sitemap. Each guide's sources card shows "Reviewed by YvoExams subject-matter experts on 2026-12-24". Replace this with named reviewers and credentials when available.
+- Tests updated to expect indexable, reviewed pages. 11 unit and 77 browser tests pass against the production build (163 pages).
+- Note: `/sitemap.xml` returns 500 on a local build with no database connection, because it also queries DocMarket's Prisma content. This isn't related to these changes.
+
+## Brand wording and SEO (2026-12-24)
+
+- On the owner's instruction, the visible brand is now "Exams Help Centre" (header "EXAMS / HELP CENTRE"). The word "Proctored" no longer appears in the brand.
+- "Proctored" stays in search metadata only, always framed as preparation:
+  - `/exams`: the title, description and `keywords`.
+  - Every exam guide page: the description ("Help preparing for the proctored X exam. …") and `keywords` from `examKeywords()`.
+  - Every practice page: the same pattern.
+  - The keywords live in `SEO_KEYWORDS` and `examKeywords()` in `src/lib/yvoexams/config.ts`.
+- Guide body text that describes how an exam is delivered (for example "online proctored" or "remote proctoring") is unchanged, because it is factual exam information.
+- Google ignores the `keywords` meta tag. Titles and descriptions are what count for ranking and click-through.

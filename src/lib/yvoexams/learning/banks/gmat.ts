@@ -15,7 +15,7 @@ export const gmat: QuestionBank = {
   ],
   questions: [
     {
-      id: "gmat-001", version: 1, topic: "quant", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "gmat-001", version: 1, topic: "quant", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A jacket's price is increased by 20% and then the new price is reduced by 25%. The final price is what percentage of the original price?",
       answer: 90, tolerance: 0.001, unit: "%",
       explanation: "Multiply the percentage changes rather than adding them.",
@@ -24,7 +24,7 @@ export const gmat: QuestionBank = {
       misconception: "Adding +20% and −25% to get −5%.",
     },
     {
-      id: "gmat-002", version: 1, topic: "quant", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "gmat-002", version: 1, topic: "quant", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "Machine A fills a tank in 6 hours and machine B fills it in 3 hours. Working together, how many hours do they take to fill the tank?",
       answer: 2, tolerance: 0.001, unit: "hours",
       explanation: "Add the rates, then invert.",
@@ -32,7 +32,7 @@ export const gmat: QuestionBank = {
       concept: "Combined work rates", objective: "Solve work-rate problems.",
     },
     {
-      id: "gmat-003", version: 1, topic: "quant", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "gmat-003", version: 1, topic: "quant", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "If x is a positive integer and x² + 5x is odd, which must be true?",
       choices: [
         { id: "a", text: "This can never happen, because x² + 5x = x(x + 5) is always even", why: "Correct. x and x + 5 have opposite parity, so their product is always even." },
@@ -45,7 +45,7 @@ export const gmat: QuestionBank = {
       concept: "Odd and even properties", objective: "Apply number properties.",
     },
     {
-      id: "gmat-004", version: 1, topic: "verbal", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "gmat-004", version: 1, topic: "verbal", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A city cut bus fares by half, and bus ridership rose 30% the next month. The mayor concludes that lower fares caused the increase. Which, if true, most weakens this conclusion?",
       choices: [
         { id: "a", text: "The city's largest subway line closed for repairs that same month", why: "Correct. This offers another cause for the rise in bus ridership." },
@@ -58,7 +58,7 @@ export const gmat: QuestionBank = {
       concept: "Weakening causal arguments", objective: "Evaluate arguments (critical reasoning).",
     },
     {
-      id: "gmat-005", version: 1, topic: "verbal", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "gmat-005", version: 1, topic: "verbal", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Argument: \"All of our managers completed leadership training. Priya is one of our managers. So Priya completed leadership training.\" What kind of reasoning is this?",
       choices: [
         { id: "a", text: "A valid deductive argument", why: "Correct. If the premises are true, the conclusion must be true." },
@@ -71,7 +71,7 @@ export const gmat: QuestionBank = {
       concept: "Deductive argument structure", objective: "Analyse argument structure.",
     },
     {
-      id: "gmat-006", version: 1, topic: "verbal", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "gmat-006", version: 1, topic: "verbal", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A passage argues that remote work boosts productivity but warns that it can weaken mentoring for junior staff. What is the author's overall position?",
       choices: [
         { id: "a", text: "Remote work has clear benefits but also drawbacks that need managing", why: "Correct. The passage presents a balanced view." },
@@ -84,7 +84,7 @@ export const gmat: QuestionBank = {
       concept: "Identifying the main idea", objective: "Understand reading passages.",
     },
     {
-      id: "gmat-007", version: 1, topic: "di", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "gmat-007", version: 1, topic: "di", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Data sufficiency: Is the integer n even? (1) 3n is even. (2) n + 2 is even. Which is true?",
       choices: [
         { id: "a", text: "Each statement alone is sufficient", why: "Correct. 3n even means n is even; n + 2 even means n is even." },
@@ -97,7 +97,7 @@ export const gmat: QuestionBank = {
       concept: "Data sufficiency logic", objective: "Judge whether data is sufficient.",
     },
     {
-      id: "gmat-008", version: 1, topic: "di", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "gmat-008", version: 1, topic: "di", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A table shows quarterly sales of 40, 50, 30 and 80 units. What is the average quarterly sales, in units?",
       answer: 50, tolerance: 0.001, unit: "units",
       explanation: "Add the values and divide by the number of quarters.",
@@ -105,7 +105,7 @@ export const gmat: QuestionBank = {
       concept: "Table analysis averages", objective: "Analyse data in tables.",
     },
     {
-      id: "gmat-009", version: 1, topic: "di", difficulty: 3, kind: "numeric", source: "original", review: "draft",
+      id: "gmat-009", version: 1, topic: "di", difficulty: 3, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A store's revenue was $200,000 last year and $250,000 this year. What was the percentage increase?",
       answer: 25, tolerance: 0.001, unit: "%",
       explanation: "Percentage change = (new − old) ÷ old × 100.",
@@ -113,7 +113,7 @@ export const gmat: QuestionBank = {
       concept: "Percentage change from data", objective: "Interpret graphs and data.",
     },
     {
-      id: "gmat-010", version: 1, topic: "quant", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "gmat-010", version: 1, topic: "quant", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "The average of five numbers is 12. When a sixth number is added, the average becomes 13. What is the sixth number?",
       answer: 18, tolerance: 0.001, unit: "",
       explanation: "Work with totals rather than averages.",

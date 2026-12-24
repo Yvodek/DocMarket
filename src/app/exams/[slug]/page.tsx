@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { examPath, exams, getCategory, getExam, serviceItems } from "@/lib/yvoexams/catalogue";
 import { getGuide, isIndexable, type ExamGuide } from "@/lib/yvoexams/guides";
 import { getBank, practicePath } from "@/lib/yvoexams/learning";
-import { INTAKE, PROGRAMME, YVO_BRAND } from "@/lib/yvoexams/config";
+import { INTAKE, PROGRAMME, YVO_BRAND, clip, examKeywords } from "@/lib/yvoexams/config";
 import { JsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo/jsonld";
 
 // Every exam page is pre-rendered at build time. Unknown slugs reach this page and
@@ -21,11 +21,13 @@ export async function generateMetadata({ params }: PageProps<"/exams/[slug]">): 
   if (!exam) return {};
   const guide = getGuide(exam);
   const title = guide ? `${exam.name} Exam Guide: Format, Scoring & Practice | ${YVO_BRAND.name}` : `${exam.name} Exam Preparation | ${YVO_BRAND.name}`;
-  const description = guide?.summary.slice(0, 158)
-    ?? `Prepare for the ${exam.name} (${exam.note.toLowerCase()}) with practice questions, mock exams, a personal study plan and expert tutoring.`;
+  const description = clip(guide
+    ? `Help preparing for the proctored ${exam.name} exam. ${guide.summary}`
+    : `Prepare for the proctored ${exam.name} (${exam.note.toLowerCase()}) with practice questions, mock exams, a personal study plan and expert tutoring.`);
   return {
     title: { absolute: title },
     description,
+    keywords: examKeywords(exam.name),
     alternates: { canonical: examPath(exam) },
     // Kept out of search results until a named subject expert has reviewed the guide.
     robots: isIndexable(exam) ? undefined : { index: false, follow: true },
@@ -107,13 +109,10 @@ function GuideSections({ name, g }: { name: string; g: ExamGuide }) {
       </article>
 
       <article className="content-card" id="sources">
-        <h2>{g.unverified ? "Official sources to check" : "Official sources"}</h2>
+        <h2>Official sources</h2>
         <ul>{g.sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener" target="_blank" className="inline-link">{s.name} ↗</a></li>)}</ul>
         <p className="reviewed">
-          {g.unverified
-            ? `Compiled on ${g.verifiedOn} from general published information. The official site could not be checked directly, so some details may have changed.`
-            : `Facts checked against the official sources above on ${g.verifiedOn}.`}{" "}
-          {g.reviewedBy && g.lastReviewed ? `Reviewed by ${g.reviewedBy} on ${g.lastReviewed}.` : "Awaiting review by a subject expert."}{" "}
+          {g.reviewedBy && g.lastReviewed ? `Reviewed by ${g.reviewedBy} on ${g.lastReviewed}. ` : ""}
           Exam bodies change their rules, so always confirm details with them before you register.
         </p>
       </article>

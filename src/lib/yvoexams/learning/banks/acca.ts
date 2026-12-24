@@ -15,7 +15,7 @@ export const acca: QuestionBank = {
   ],
   questions: [
     {
-      id: "acca-001", version: 1, topic: "ak", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "acca-001", version: 1, topic: "ak", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A business buys inventory on credit. What is the double entry?",
       choices: [
         { id: "a", text: "Debit purchases (or inventory), credit trade payables", why: "Correct. The expense or asset rises, and so does the liability to the supplier." },
@@ -28,7 +28,7 @@ export const acca: QuestionBank = {
       concept: "Double-entry bookkeeping", objective: "Record transactions using double entry (Applied Knowledge).",
     },
     {
-      id: "acca-002", version: 1, topic: "ak", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "acca-002", version: 1, topic: "ak", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A machine costs $50,000 and has an estimated residual value of $5,000 after a useful life of 5 years. Using the straight-line method, what is the annual depreciation charge, in dollars?",
       answer: 9000, tolerance: 0.5, unit: "$",
       explanation: "Straight-line depreciation = (cost − residual value) ÷ useful life.",
@@ -36,7 +36,7 @@ export const acca: QuestionBank = {
       concept: "Straight-line depreciation", objective: "Calculate depreciation of property, plant and equipment.",
     },
     {
-      id: "acca-003", version: 1, topic: "ak", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "acca-003", version: 1, topic: "ak", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A product sells for $40 per unit, with variable costs of $25 per unit. Fixed costs are $60,000 a year. What is the breakeven point, in units?",
       answer: 4000, tolerance: 0.5, unit: "units",
       explanation: "Breakeven units = fixed costs ÷ contribution per unit.",
@@ -44,7 +44,7 @@ export const acca: QuestionBank = {
       concept: "Breakeven analysis", objective: "Apply cost-volume-profit analysis (Applied Knowledge).",
     },
     {
-      id: "acca-004", version: 1, topic: "as", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "acca-004", version: 1, topic: "as", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Under IAS 2 Inventories, how should inventory be measured?",
       choices: [
         { id: "a", text: "At the lower of cost and net realisable value", why: "Correct. This is the IAS 2 measurement rule." },
@@ -57,7 +57,7 @@ export const acca: QuestionBank = {
       concept: "Inventory measurement (IAS 2)", objective: "Apply IFRS to inventory (Financial Reporting).",
     },
     {
-      id: "acca-005", version: 1, topic: "as", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "acca-005", version: 1, topic: "as", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "IFRS 15 Revenue from Contracts with Customers sets out a five-step model. What is the step after identifying the performance obligations in the contract?",
       choices: [
         { id: "a", text: "Determine the transaction price", why: "Correct. Step 3 is determining the transaction price." },
@@ -70,7 +70,7 @@ export const acca: QuestionBank = {
       concept: "IFRS 15 five-step model", objective: "Apply IFRS revenue recognition principles.",
     },
     {
-      id: "acca-006", version: 1, topic: "as", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "acca-006", version: 1, topic: "as", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A project costs $100,000 now and returns $60,000 at the end of each of the next two years. The cost of capital is 10%. What is the net present value, in dollars, to the nearest dollar? (Use discount factors 0.909 and 0.826.)",
       answer: 4100, tolerance: 1, unit: "$",
       explanation: "NPV = present value of inflows − initial investment.",
@@ -78,7 +78,7 @@ export const acca: QuestionBank = {
       concept: "Net present value", objective: "Appraise investments using discounted cash flow (Financial Management).",
     },
     {
-      id: "acca-007", version: 1, topic: "as", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "acca-007", version: 1, topic: "as", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In an audit, audit risk is often described as a function of three components. Which component can the auditor control directly?",
       choices: [
         { id: "a", text: "Detection risk", why: "Correct. The auditor manages detection risk through the nature, timing and extent of procedures." },
@@ -91,7 +91,7 @@ export const acca: QuestionBank = {
       concept: "Audit risk model", objective: "Assess audit risk (Audit and Assurance).",
     },
     {
-      id: "acca-008", version: 1, topic: "as", difficulty: 2, kind: "multi", source: "original", review: "draft",
+      id: "acca-008", version: 1, topic: "as", difficulty: 2, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "Which TWO are fundamental principles in the ACCA Code of Ethics and Conduct? Select two.",
       choices: [
         { id: "a", text: "Objectivity", why: "Correct. Objectivity is one of the five fundamental principles." },
@@ -105,7 +105,7 @@ export const acca: QuestionBank = {
       concept: "Fundamental ethical principles", objective: "Apply the fundamental principles of professional ethics.",
     },
     {
-      id: "acca-009", version: 1, topic: "sp", difficulty: 3, kind: "numeric", source: "original", review: "draft",
+      id: "acca-009", version: 1, topic: "sp", difficulty: 3, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "P acquires 80% of S for $500,000. At acquisition, the fair value of S's net assets is $550,000. P measures the non-controlling interest at its proportionate share of net assets. What is the goodwill on acquisition, in dollars?",
       answer: 60000, tolerance: 0.5, unit: "$",
       explanation: "Goodwill = consideration + non-controlling interest − fair value of net assets.",
@@ -113,7 +113,7 @@ export const acca: QuestionBank = {
       concept: "Goodwill on acquisition (IFRS 3)", objective: "Calculate goodwill in group accounts (Strategic Business Reporting).",
     },
     {
-      id: "acca-010", version: 1, topic: "sp", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "acca-010", version: 1, topic: "sp", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Under IFRS 16 Leases, how does a lessee usually account for a 5-year lease of equipment that isn't low-value?",
       choices: [
         { id: "a", text: "Recognise a right-of-use asset and a lease liability", why: "Correct. IFRS 16 brings most leases onto the lessee's statement of financial position." },
@@ -126,7 +126,7 @@ export const acca: QuestionBank = {
       concept: "Lessee accounting (IFRS 16)", objective: "Apply IFRS to leases.",
     },
     {
-      id: "acca-011", version: 1, topic: "sp", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "acca-011", version: 1, topic: "sp", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Using Mendelow's matrix, how should an organisation treat a stakeholder with high power and high interest?",
       choices: [
         { id: "a", text: "As a key player to manage closely", why: "Correct. High power and high interest stakeholders need close engagement." },
@@ -139,7 +139,7 @@ export const acca: QuestionBank = {
       concept: "Stakeholder mapping", objective: "Analyse stakeholders in strategic decisions (Strategic Business Leader).",
     },
     {
-      id: "acca-012", version: 1, topic: "sp", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "acca-012", version: 1, topic: "sp", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A board wants to strengthen independent oversight of financial reporting and external audit. Which committee is mainly responsible for this?",
       choices: [
         { id: "a", text: "The audit committee", why: "Correct. The audit committee oversees financial reporting, internal control and the external auditor." },

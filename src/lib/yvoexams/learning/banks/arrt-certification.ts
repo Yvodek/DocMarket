@@ -16,7 +16,7 @@ export const arrt: QuestionBank = {
   ],
   questions: [
     {
-      id: "arrt-001", version: 1, topic: "care", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "arrt-001", version: 1, topic: "care", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the normal resting pulse range for an adult?",
       choices: [
         { id: "a", text: "60–100 beats per minute", why: "Correct. This is the typical adult resting range." },
@@ -29,7 +29,7 @@ export const arrt: QuestionBank = {
       concept: "Vital signs", objective: "Monitor patients during imaging procedures.",
     },
     {
-      id: "arrt-002", version: 1, topic: "care", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "arrt-002", version: 1, topic: "care", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which needle has the largest internal diameter?",
       choices: [
         { id: "a", text: "18 gauge", why: "Correct. The smaller the gauge number, the larger the diameter." },
@@ -42,7 +42,7 @@ export const arrt: QuestionBank = {
       concept: "Needle gauge", objective: "Support venipuncture and contrast administration.",
     },
     {
-      id: "arrt-003", version: 1, topic: "safety", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "arrt-003", version: 1, topic: "safety", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "The exposure rate at 40 inches from a source is 100 mR/h. Using the inverse square law, what is the rate at 80 inches?",
       answer: 25, tolerance: 0.001, unit: "mR/h",
       explanation: "Intensity is inversely proportional to the square of the distance.",
@@ -51,7 +51,7 @@ export const arrt: QuestionBank = {
       misconception: "Halving the intensity (50 mR/h) when the distance doubles.",
     },
     {
-      id: "arrt-004", version: 1, topic: "safety", difficulty: 1, kind: "multi", source: "original", review: "draft",
+      id: "arrt-004", version: 1, topic: "safety", difficulty: 1, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "Which are the cardinal principles of radiation protection? Select all that apply.",
       choices: [
         { id: "a", text: "Minimise time near the source", why: "Correct. Less time means less exposure." },
@@ -64,7 +64,7 @@ export const arrt: QuestionBank = {
       concept: "Cardinal principles of radiation protection", objective: "Apply radiation protection principles.",
     },
     {
-      id: "arrt-005", version: 1, topic: "safety", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "arrt-005", version: 1, topic: "safety", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Under NCRP recommendations, what is the annual occupational effective dose limit for a radiographer?",
       choices: [
         { id: "a", text: "50 mSv", why: "Correct. NCRP's annual occupational effective dose limit is 50 mSv." },
@@ -77,7 +77,7 @@ export const arrt: QuestionBank = {
       concept: "Occupational dose limits", objective: "Apply radiation dose limits.",
     },
     {
-      id: "arrt-006", version: 1, topic: "image", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "arrt-006", version: 1, topic: "image", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A technologist doubles the mAs and keeps all other factors the same. What happens to the exposure reaching the image receptor?",
       choices: [
         { id: "a", text: "It roughly doubles", why: "Correct. mAs is directly proportional to the quantity of x-rays produced." },
@@ -90,7 +90,7 @@ export const arrt: QuestionBank = {
       concept: "mAs and receptor exposure", objective: "Select technical factors.",
     },
     {
-      id: "arrt-007", version: 1, topic: "image", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "arrt-007", version: 1, topic: "image", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Grids are generally recommended when the body part is thicker than about:",
       choices: [
         { id: "a", text: "10 cm", why: "Correct. Above about 10 cm, scatter increases enough to warrant a grid." },
@@ -103,7 +103,7 @@ export const arrt: QuestionBank = {
       concept: "Grid use and scatter control", objective: "Control scatter radiation.",
     },
     {
-      id: "arrt-008", version: 1, topic: "image", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "arrt-008", version: 1, topic: "image", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which factor primarily controls the penetrating ability of the x-ray beam?",
       choices: [
         { id: "a", text: "kVp", why: "Correct. kVp sets photon energy and so penetrability." },
@@ -116,7 +116,7 @@ export const arrt: QuestionBank = {
       concept: "kVp and beam quality", objective: "Select technical factors.",
     },
     {
-      id: "arrt-009", version: 1, topic: "proc", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "arrt-009", version: 1, topic: "proc", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the standard source-to-image distance (SID) for a PA chest projection?",
       choices: [
         { id: "a", text: "72 inches (180 cm)", why: "Correct. A long SID reduces magnification of the heart." },
@@ -129,7 +129,7 @@ export const arrt: QuestionBank = {
       concept: "Chest radiography", objective: "Position for thorax procedures.",
     },
     {
-      id: "arrt-010", version: 1, topic: "proc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "arrt-010", version: 1, topic: "proc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which projection best shows the dens (odontoid process)?",
       choices: [
         { id: "a", text: "AP open-mouth projection", why: "Correct. The open mouth removes the teeth from over the dens." },
@@ -142,7 +142,7 @@ export const arrt: QuestionBank = {
       concept: "Cervical spine projections", objective: "Position for head and spine procedures.",
     },
     {
-      id: "arrt-011", version: 1, topic: "proc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "arrt-011", version: 1, topic: "proc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient has a suspected scaphoid fracture. Which projection is commonly added to show the scaphoid?",
       choices: [
         { id: "a", text: "PA wrist in ulnar deviation", why: "Correct. Ulnar deviation elongates the scaphoid and opens the surrounding joint spaces." },
@@ -155,7 +155,7 @@ export const arrt: QuestionBank = {
       concept: "Wrist and scaphoid projections", objective: "Position for extremity procedures.",
     },
     {
-      id: "arrt-012", version: 1, topic: "proc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "arrt-012", version: 1, topic: "proc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Why is a left lateral position usually preferred for a lateral chest projection?",
       choices: [
         { id: "a", text: "It places the heart closer to the image receptor, reducing magnification", why: "Correct. The heart sits to the left, so a left lateral gives the sharpest image of it." },

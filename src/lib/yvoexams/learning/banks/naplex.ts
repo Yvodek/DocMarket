@@ -17,7 +17,7 @@ export const naplex: QuestionBank = {
   ],
   questions: [
     {
-      id: "naplex-001", version: 1, topic: "found", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "naplex-001", version: 1, topic: "found", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A patient weighing 70 kg is prescribed a drug at 15 mg/kg/day, divided into three equal doses. How many milligrams are in each dose?",
       answer: 350, tolerance: 0.001, unit: "mg",
       explanation: "Calculate the total daily dose from weight, then divide by the number of doses.",
@@ -26,7 +26,7 @@ export const naplex: QuestionBank = {
       misconception: "Giving the total daily dose (1,050 mg) as the single dose.",
     },
     {
-      id: "naplex-002", version: 1, topic: "found", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "naplex-002", version: 1, topic: "found", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "How many grams of dextrose are in 500 mL of a 5% (w/v) dextrose solution?",
       answer: 25, tolerance: 0.001, unit: "g",
       explanation: "w/v percentage means grams per 100 mL.",
@@ -34,7 +34,7 @@ export const naplex: QuestionBank = {
       concept: "Percentage strength calculations", objective: "Calculate amounts from percentage strength.",
     },
     {
-      id: "naplex-003", version: 1, topic: "found", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "naplex-003", version: 1, topic: "found", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A drug has an elimination half-life of 6 hours. Assuming first-order kinetics, what fraction of a single dose remains in the body after 18 hours?",
       choices: [
         { id: "a", text: "12.5%", why: "Correct. 18 hours is three half-lives: 100% → 50% → 25% → 12.5%." },
@@ -48,7 +48,7 @@ export const naplex: QuestionBank = {
       concept: "Half-life and first-order kinetics", objective: "Apply pharmacokinetic principles.",
     },
     {
-      id: "naplex-004", version: 1, topic: "found", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "naplex-004", version: 1, topic: "found", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In a clinical trial, neither the participants nor the investigators know who receives the active drug. What is this design called?",
       choices: [
         { id: "a", text: "Double-blind", why: "Correct. Both participants and investigators are unaware of treatment assignment." },
@@ -61,7 +61,7 @@ export const naplex: QuestionBank = {
       concept: "Research design: blinding", objective: "Apply research design principles.",
     },
     {
-      id: "naplex-005", version: 1, topic: "muse", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "naplex-005", version: 1, topic: "muse", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A prescription reads \"amoxicillin 500 mg, 1 cap PO TID x 10 days\". How many capsules should be dispensed?",
       choices: [
         { id: "a", text: "30", why: "Correct. TID means three times a day: 3 × 10 days = 30 capsules." },
@@ -74,7 +74,7 @@ export const naplex: QuestionBank = {
       concept: "Prescription interpretation", objective: "Interpret prescriptions and calculate quantities.",
     },
     {
-      id: "naplex-006", version: 1, topic: "muse", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "naplex-006", version: 1, topic: "muse", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "How should an unopened insulin vial generally be stored before use?",
       choices: [
         { id: "a", text: "Refrigerated (not frozen) until first use", why: "Correct. Unopened insulin is refrigerated and must not be frozen; check the product labelling for in-use storage." },
@@ -87,7 +87,7 @@ export const naplex: QuestionBank = {
       concept: "Medication storage and stability", objective: "Apply storage requirements.",
     },
     {
-      id: "naplex-007", version: 1, topic: "person", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "naplex-007", version: 1, topic: "person", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient on warfarin is newly prescribed a medication that strongly inhibits the enzymes that metabolise warfarin. What is the most likely effect?",
       choices: [
         { id: "a", text: "Increased INR and higher bleeding risk", why: "Correct. Less warfarin is metabolised, so its levels and anticoagulant effect rise." },
@@ -100,7 +100,7 @@ export const naplex: QuestionBank = {
       concept: "Drug interactions: enzyme inhibition", objective: "Identify and manage drug interactions.",
     },
     {
-      id: "naplex-008", version: 1, topic: "person", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "naplex-008", version: 1, topic: "person", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient taking an ACE inhibitor develops a persistent dry cough. Which alternative is commonly considered?",
       choices: [
         { id: "a", text: "An angiotensin II receptor blocker (ARB)", why: "Correct. ARBs act on the same system but are much less associated with cough, which is linked to bradykinin build-up with ACE inhibitors." },
@@ -113,7 +113,7 @@ export const naplex: QuestionBank = {
       concept: "Adverse effects: ACE inhibitor cough", objective: "Modify therapy for adverse effects.",
     },
     {
-      id: "naplex-009", version: 1, topic: "person", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "naplex-009", version: 1, topic: "person", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the most important counselling point for a patient starting oral alendronate for osteoporosis?",
       choices: [
         { id: "a", text: "Take it first thing in the morning with a full glass of plain water, and stay upright for at least 30 minutes before eating", why: "Correct. This improves absorption and reduces the risk of oesophageal irritation." },
@@ -126,7 +126,7 @@ export const naplex: QuestionBank = {
       concept: "Patient education: bisphosphonates", objective: "Provide medication counselling.",
     },
     {
-      id: "naplex-010", version: 1, topic: "person", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "naplex-010", version: 1, topic: "person", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient asks for an over-the-counter decongestant but has uncontrolled hypertension. Which advice is most appropriate?",
       choices: [
         { id: "a", text: "Avoid oral decongestants such as pseudoephedrine, consider non-drug measures like saline, and refer if needed", why: "Correct. Oral sympathomimetic decongestants can raise blood pressure." },
@@ -139,7 +139,7 @@ export const naplex: QuestionBank = {
       concept: "OTC product selection", objective: "Recommend appropriate OTC therapy.",
     },
     {
-      id: "naplex-011", version: 1, topic: "person", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "naplex-011", version: 1, topic: "person", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which laboratory value is used to monitor the effect of warfarin therapy?",
       choices: [
         { id: "a", text: "INR", why: "Correct. The international normalised ratio is the standard monitor for warfarin." },
@@ -152,7 +152,7 @@ export const naplex: QuestionBank = {
       concept: "Therapeutic monitoring", objective: "Select monitoring parameters.",
     },
     {
-      id: "naplex-012", version: 1, topic: "prof", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "naplex-012", version: 1, topic: "prof", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A pharmacist discovers that a patient was given the wrong medication because of a dispensing error. Beyond caring for the patient, what should the pharmacist do?",
       choices: [
         { id: "a", text: "Report the error through the appropriate reporting system so causes can be reviewed", why: "Correct. Reporting supports learning and prevents repeat errors." },
@@ -165,7 +165,7 @@ export const naplex: QuestionBank = {
       concept: "Medication error reporting", objective: "Apply error-reporting principles.",
     },
     {
-      id: "naplex-013", version: 1, topic: "mgmt", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "naplex-013", version: 1, topic: "mgmt", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A drug recall affects a lot number currently on the pharmacy's shelves. What is the first appropriate step?",
       choices: [
         { id: "a", text: "Remove and quarantine the affected stock, then follow the recall instructions", why: "Correct. Stops further dispensing and follows the required process." },

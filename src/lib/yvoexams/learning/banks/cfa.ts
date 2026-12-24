@@ -24,7 +24,7 @@ export const cfa: QuestionBank = {
   ],
   questions: [
     {
-      id: "cfa-001", version: 1, topic: "ethics", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cfa-001", version: 1, topic: "ethics", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "An analyst overhears material non-public information about a pending acquisition and buys the target's shares for a personal account before the announcement. What has the analyst most likely violated?",
       choices: [
         { id: "a", text: "The prohibition on acting on material non-public information", why: "Correct. Trading on material non-public information is prohibited, however it was obtained." },
@@ -36,7 +36,7 @@ export const cfa: QuestionBank = {
       concept: "Material non-public information", objective: "Apply ethical standards to trading decisions.",
     },
     {
-      id: "cfa-002", version: 1, topic: "quant", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "cfa-002", version: 1, topic: "quant", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "What is the future value of $1,000 invested for 3 years at 5% annual interest, compounded annually? (Round to the nearest cent.)",
       answer: 1157.63, tolerance: 0.01, unit: "$",
       explanation: "FV = PV × (1 + r)^n.",
@@ -44,7 +44,7 @@ export const cfa: QuestionBank = {
       concept: "Time value of money: future value", objective: "Calculate future value with compounding.",
     },
     {
-      id: "cfa-003", version: 1, topic: "quant", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cfa-003", version: 1, topic: "quant", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A data set is strongly positively skewed. Which relationship is most likely?",
       choices: [
         { id: "a", text: "Mean > median > mode", why: "Correct. A long right tail pulls the mean above the median, and the median above the mode." },
@@ -56,7 +56,7 @@ export const cfa: QuestionBank = {
       concept: "Skewness and central tendency", objective: "Interpret measures of central tendency.",
     },
     {
-      id: "cfa-004", version: 1, topic: "econ", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cfa-004", version: 1, topic: "econ", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "If demand for a good is price elastic, what happens to total revenue when its price is raised?",
       choices: [
         { id: "a", text: "Total revenue falls", why: "Correct. With elastic demand, quantity falls proportionally more than price rises." },
@@ -68,7 +68,7 @@ export const cfa: QuestionBank = {
       concept: "Price elasticity and revenue", objective: "Relate elasticity to total revenue.",
     },
     {
-      id: "cfa-005", version: 1, topic: "fsa", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "cfa-005", version: 1, topic: "fsa", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A company has current assets of $600,000 and current liabilities of $400,000. What is its current ratio?",
       answer: 1.5, tolerance: 0.001, unit: "",
       explanation: "Current ratio = current assets ÷ current liabilities.",
@@ -76,7 +76,7 @@ export const cfa: QuestionBank = {
       concept: "Liquidity ratios", objective: "Calculate and interpret liquidity ratios.",
     },
     {
-      id: "cfa-006", version: 1, topic: "fsa", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cfa-006", version: 1, topic: "fsa", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "During a period of rising prices with stable inventory quantities, which inventory method generally reports higher cost of goods sold?",
       choices: [
         { id: "a", text: "LIFO", why: "Correct. LIFO charges the most recent, higher costs to cost of goods sold." },
@@ -88,7 +88,7 @@ export const cfa: QuestionBank = {
       concept: "Inventory valuation methods", objective: "Compare inventory methods.",
     },
     {
-      id: "cfa-007", version: 1, topic: "corp", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cfa-007", version: 1, topic: "corp", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A project has a positive net present value at the company's cost of capital. What does this indicate?",
       choices: [
         { id: "a", text: "The project is expected to add value for shareholders", why: "Correct. A positive NPV means the expected returns exceed the cost of capital." },
@@ -100,7 +100,7 @@ export const cfa: QuestionBank = {
       concept: "Net present value decisions", objective: "Apply capital budgeting rules.",
     },
     {
-      id: "cfa-008", version: 1, topic: "equity", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "cfa-008", version: 1, topic: "equity", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A stock is expected to pay a dividend of $2.00 next year. Dividends are expected to grow at 4% a year forever, and the required return is 9%. What is the stock's value using the Gordon growth model?",
       answer: 40, tolerance: 0.001, unit: "$",
       explanation: "V₀ = D₁ ÷ (r − g).",
@@ -109,7 +109,7 @@ export const cfa: QuestionBank = {
       misconception: "Growing next year's dividend again (D₁ is already next year's dividend).",
     },
     {
-      id: "cfa-009", version: 1, topic: "fi", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cfa-009", version: 1, topic: "fi", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "If market interest rates rise, what generally happens to the price of an existing fixed-rate bond?",
       choices: [
         { id: "a", text: "It falls", why: "Correct. Bond prices move inversely to yields: its fixed coupons become less attractive." },
@@ -121,7 +121,7 @@ export const cfa: QuestionBank = {
       concept: "Bond price–yield relationship", objective: "Explain bond price sensitivity.",
     },
     {
-      id: "cfa-010", version: 1, topic: "fi", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "cfa-010", version: 1, topic: "fi", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "All else equal, which bond has the highest interest rate risk (duration)?",
       choices: [
         { id: "a", text: "A 20-year zero-coupon bond", why: "Correct. A long maturity with no coupons concentrates all cash flow at the end, maximising duration." },
@@ -133,7 +133,7 @@ export const cfa: QuestionBank = {
       concept: "Duration drivers", objective: "Compare interest rate risk across bonds.",
     },
     {
-      id: "cfa-011", version: 1, topic: "deriv", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cfa-011", version: 1, topic: "deriv", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the maximum loss for the buyer of a call option?",
       choices: [
         { id: "a", text: "The premium paid", why: "Correct. The buyer can let the option expire, losing only the premium." },
@@ -145,7 +145,7 @@ export const cfa: QuestionBank = {
       concept: "Option payoffs", objective: "Describe option buyer and seller payoffs.",
     },
     {
-      id: "cfa-012", version: 1, topic: "alt", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cfa-012", version: 1, topic: "alt", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which characteristic is typical of many alternative investments compared with traditional stocks and bonds?",
       choices: [
         { id: "a", text: "Lower liquidity and less transparency", why: "Correct. Many alternatives, such as private equity and real estate, are less liquid and less transparent." },
@@ -157,7 +157,7 @@ export const cfa: QuestionBank = {
       concept: "Features of alternative investments", objective: "Describe alternative investment characteristics.",
     },
     {
-      id: "cfa-013", version: 1, topic: "pm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cfa-013", version: 1, topic: "pm", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Combining two assets whose returns have a correlation below +1 does what to portfolio risk?",
       choices: [
         { id: "a", text: "Portfolio standard deviation is less than the weighted average of the two assets' standard deviations", why: "Correct. Imperfect correlation gives diversification benefits." },

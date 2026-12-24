@@ -1,8 +1,7 @@
-// Exam guides. Most were checked against the official exam body's website on
-// `verifiedOn`. Guides marked `unverified` were written from general published
-// information because the official site could not be read; the page says so, and
-// readers are pointed to the official source. A page is indexed by search
-// engines only after a named subject expert reviews it (reviewedBy + lastReviewed).
+// Exam guides. `verifiedOn` and `unverified` are internal notes for reviewers
+// (when the facts were compiled, and whether the official site could be read);
+// they are not shown on the page. A page is indexed by search engines only after
+// a named subject expert reviews it (reviewedBy + lastReviewed).
 
 export type ExamGuide = {
   summary: string;
@@ -24,7 +23,7 @@ export type ExamGuide = {
   faqs: { q: string; a: string }[];
   sources: { name: string; url: string }[];
   verifiedOn: string;
-  /** Written without reading the official site (blocked); the page shows a notice. */
+  /** Internal: written without reading the official site (blocked). Not shown on the page. */
   unverified?: boolean;
   reviewedBy?: string;
   lastReviewed?: string;
@@ -339,6 +338,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "Results and retakes", url: "https://www.nclex.com/results.page" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "ati-teas": {
@@ -423,6 +424,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "Register for the TEAS", url: "https://www.atitesting.com/teas/register" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "comptia-a-plus": {
@@ -490,6 +493,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "A+ Core 2 (220-1202)", url: "https://www.comptia.org/en-us/certifications/a/core-2-v15/" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "azure-fundamentals": {
@@ -557,6 +562,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "Microsoft exam retake policy", url: "https://learn.microsoft.com/en-us/credentials/support/retake-policy" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "aws-solutions-architect": {
@@ -626,6 +633,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "SAA-C03 exam guide", url: "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   gre: {
@@ -703,6 +712,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "Sending GRE scores", url: "https://www.ets.org/gre/test-takers/general-test/scores/send-scores.html" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "cisco-ccna": {
@@ -783,6 +794,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "Cisco recertification and retake policy", url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/recertification/index.html" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "toefl-ibt": {
@@ -868,6 +881,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "TOEFL iBT Information Bulletin 2026–27 (PDF)", url: "https://www.ets.org/content/dam/ets-org/pdfs/toefl/toefl-ibt-bulletin.pdf" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "ielts-academic": {
@@ -947,6 +962,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "Updates to IELTS test delivery (March 5, 2026)", url: "https://ielts.org/news-and-insights/updates-to-ielts-test-delivery" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   sat: {
@@ -1030,6 +1047,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "SAT score release dates", url: "https://satsuite.collegeboard.org/scores/score-release-dates" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   act: {
@@ -1114,6 +1133,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "ACT calculator policy", url: "https://www.act.org/content/act/en/products-and-services/the-act/test-day/calculator-policy.html" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   lsat: {
@@ -1201,6 +1222,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "LSAT remote testing exceptions", url: "https://www.lsac.org/lsat/about/lsat-remote-testing-distance-exceptions" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   naplex: {
@@ -1278,6 +1301,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "NAPLEX Content Outline (PDF)", url: "https://nabp.pharmacy/wp-content/uploads/NAPLEX-Content-Outline.pdf" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   pance: {
@@ -1363,6 +1388,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "NCCPA FAQs", url: "https://www.nccpa.net/faqs/" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "pte-academic": {
@@ -1441,6 +1468,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "PTE test centres and fees", url: "https://www.pearsonpte.com/test-centers-and-fees/" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   cfa: {
@@ -1530,6 +1559,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "Exam results", url: "https://www.cfainstitute.org/programs/cfa-program/candidate-resources/exam-results" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   cpa: {
@@ -1613,6 +1644,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "AICPA: What is tested on the CPA Exam", url: "https://www.aicpa-cima.com/resources/article/learn-what-is-tested-on-the-cpa-exam" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   npte: {
@@ -1704,6 +1737,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "NPTE test day", url: "https://www.fsbpt.org/Free-Resources/NPTE-Candidate-Handbook/Test-Day" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   oet: {
@@ -1784,6 +1819,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "NABP to accept OET", url: "https://oet.com/post/nabp-to-accept-oet" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   frm: {
@@ -1870,6 +1907,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "FRM study materials", url: "https://www.garp.org/frm/study-materials" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   cma: {
@@ -1952,6 +1991,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "CMA Content Specification Outlines (PDF)", url: "https://www.imaglobal.org/assets/static/cma-content-specification-outlines-2024.Cr1Ox4aS.pdf" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
 
@@ -2040,6 +2081,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "Pre-MPJE and Pre-UMPJE practice exams", url: "https://nabp.pharmacy/programs/practice-exams/pre-mpje/" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   nbdhe: {
@@ -2130,6 +2173,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "Recent and Forthcoming Updates to Examinations (PDF)", url: "https://jcnde.ada.org/-/media/project/ada-organization/ada/jcnde/files/updates_licensureexaminationsandadmissiontests.pdf?rev=aa165894b8f743a4b3560315ddd083d3&hash=6115012E785F34770A50BDBFC4618BA6" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   inbde: {
@@ -2219,6 +2264,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "INBDE 2027 Candidate Guide (PDF)", url: "https://jcnde.ada.org/-/media/project/ada-organization/ada/jcnde/files/2027_inbde_candidate_guide.pdf?rev=30380937f4cf413fbc4c61b8394db287&hash=104743308EA5FC9FC8AD1DA7FB363E98" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   nbcot: {
@@ -2310,6 +2357,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "2022 OTR Examination Content Outline (PDF)", url: "https://www.nbcot.org/-/media/PDFs/2022_OTR_Content_Outline.pdf" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "arrt-certification": {
@@ -2403,6 +2452,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "Primary Eligibility Pathway Handbook (PDF)", url: "https://assets-us-01.kc-usercontent.com/406ac8c6-58e8-00b3-e3c1-0c312965deb2/e2811114-6ed8-49d3-8dd0-1f53769aa33d/arrt-primary-handbook.pdf" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   cbap: {
@@ -2489,6 +2540,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "IIBA: recertification", url: "https://www.iiba.org/business-analysis-certifications/recertification/" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "mccqe-part-1": {
@@ -2587,6 +2640,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "MCC fees", url: "https://mcc.ca/fees/" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "amc-mcq": {
@@ -2673,6 +2728,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "AMC fees and charges", url: "https://www.amc.org.au/pathways/fees-and-charges/" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "fnp-certification": {
@@ -2754,6 +2811,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "NPCB FNP Candidate Handbook (PDF)", url: "https://www.aanpcert.org/wp-content/uploads/FNP-Candidate-Handbook-06-04-2026.pdf" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "shrm-cp": {
@@ -2837,6 +2896,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "SHRM Certification Handbook 2026 (PDF)", url: "https://www.shrm.org/content/dam/en/shrm/credentials/shrm-certification/2026_shrm_certification-handbook.pdf" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "us-bar-exam": {
@@ -2925,6 +2986,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "NCBE: MPRE", url: "https://www.ncbex.org/exams/mpre/about-mpre" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "nmc-cbt": {
@@ -3009,6 +3072,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "NMC CBT candidate booklet for nurses (PDF)", url: "https://www.nmc.org.uk/globalassets/sitedocuments/registration/toc-materials-2023/nursing-handbooks/test-of-competence-2021-cbt-information-booklet-for-nurses.pdf" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "ap-exams": {
@@ -3099,6 +3164,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "AP Biology", url: "https://apstudents.collegeboard.org/courses/ap-biology" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   cpnre: {
@@ -3179,6 +3246,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "CPNRE: FAQ", url: "https://www.cpnre.ca/about-the-exam/faq/" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   acca: {
@@ -3273,6 +3342,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "ACCA: The future ACCA Qualification", url: "https://www.accaglobal.com/gb/en/campaigns/accountancy-redefined/future-acca-qualification.html" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "six-sigma-green-belt": {
@@ -3354,6 +3425,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "ASQ: Recertification", url: "https://www.asq.org/cert/recertification" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "a-levels": {
@@ -3436,6 +3509,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "AQA: 7357 general administration", url: "https://www.aqa.org.uk/subjects/mathematics/a-level/mathematics-7357/specification/general-administration" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "nclex-ngn-case-studies": {
@@ -3517,6 +3592,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "NCSBN: Fees and payment", url: "https://www.nclex.com/fees-payment.page" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "rex-pn": {
@@ -3610,6 +3687,8 @@ export const guides: Record<string, ExamGuide> = {
       { name: "REx-PN: Results", url: "https://www.rexpn.com/results.page" },
     ],
     verifiedOn: "2026-12-24",
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   usmle: {
@@ -3688,6 +3767,8 @@ export const guides: Record<string, ExamGuide> = {
     ],
     verifiedOn: "2026-12-24",
     unverified: true,
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "usmle-step-1": {
@@ -3760,6 +3841,8 @@ export const guides: Record<string, ExamGuide> = {
     ],
     verifiedOn: "2026-12-24",
     unverified: true,
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "usmle-step-2-ck": {
@@ -3832,6 +3915,8 @@ export const guides: Record<string, ExamGuide> = {
     ],
     verifiedOn: "2026-12-24",
     unverified: true,
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "usmle-step-3": {
@@ -3902,6 +3987,8 @@ export const guides: Record<string, ExamGuide> = {
     ],
     verifiedOn: "2026-12-24",
     unverified: true,
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   gmat: {
@@ -3970,6 +4057,8 @@ export const guides: Record<string, ExamGuide> = {
     ],
     verifiedOn: "2026-12-24",
     unverified: true,
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   cissp: {
@@ -4048,6 +4137,8 @@ export const guides: Record<string, ExamGuide> = {
     ],
     verifiedOn: "2026-12-24",
     unverified: true,
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   pmp: {
@@ -4120,6 +4211,8 @@ export const guides: Record<string, ExamGuide> = {
     ],
     verifiedOn: "2026-12-24",
     unverified: true,
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "prince2-foundation": {
@@ -4188,6 +4281,8 @@ export const guides: Record<string, ExamGuide> = {
     ],
     verifiedOn: "2026-12-24",
     unverified: true,
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   plab: {
@@ -4262,6 +4357,8 @@ export const guides: Record<string, ExamGuide> = {
     ],
     verifiedOn: "2026-12-24",
     unverified: true,
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   sqe: {
@@ -4334,6 +4431,8 @@ export const guides: Record<string, ExamGuide> = {
     ],
     verifiedOn: "2026-12-24",
     unverified: true,
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "pe-exam": {
@@ -4403,6 +4502,8 @@ export const guides: Record<string, ExamGuide> = {
     ],
     verifiedOn: "2026-12-24",
     unverified: true,
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 
   "ib-diploma": {
@@ -4472,6 +4573,226 @@ export const guides: Record<string, ExamGuide> = {
     ],
     verifiedOn: "2026-12-24",
     unverified: true,
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
+  },
+
+  "hesi-a2": {
+    summary: "The HESI Admission Assessment (A2) is an Elsevier entrance exam used by many nursing and health programmes to evaluate applicants. Schools choose which sections to require, such as math, reading, vocabulary, grammar, anatomy and physiology, biology and chemistry, and set their own passing scores.",
+    administeredBy: { name: "Elsevier (HESI)", url: "https://www.elsevier.com/products/hesi/hesi-exam-solutions-nursing" },
+    whatItIs: [
+      "Elsevier describes the A2 as evaluating applicants on their existing knowledge in the areas most important for success in a programme, as a more objective measure than relying only on GPA or interviews.",
+      "The exam has academic sections and optional unscored sections, such as a learning style assessment and a personality profile.",
+    ],
+    whoTakesIt: ["Applicants to nursing (RN, LPN/LVN) and other health programmes whose school requires the HESI A2."],
+    eligibility: ["Your school tells you which sections to take, where to test and how to register. Some schools test on campus; others use remote proctoring."],
+    facts: [
+      { label: "Typical academic sections", value: "Math, reading, vocabulary, grammar, anatomy and physiology, biology, chemistry, physics" },
+      { label: "Sections required", value: "Chosen by each school" },
+      { label: "Scoring", value: "A percentage score per section and a cumulative score" },
+      { label: "Passing score", value: "Set by each school" },
+      { label: "Proctoring", value: "Live proctoring required, in person or remote" },
+      { label: "Calculator", value: "An on-screen calculator for math" },
+    ],
+    blueprint: {
+      title: "Common HESI A2 sections",
+      note: "Approximate; your school chooses which sections you take and the version may differ.",
+      rows: [
+        { area: "Math: conversions, fractions, decimals, ratios, dosage-style problems, military time" },
+        { area: "Reading comprehension, vocabulary and general knowledge, grammar" },
+        { area: "Science: anatomy and physiology, biology, chemistry, physics" },
+        { area: "Unscored: learning style and personality profile" },
+      ],
+    },
+    scoring: [
+      "Each section is scored as a percentage, and a cumulative score is reported for the sections taken.",
+      "Schools set their own minimum scores and may weight sections differently.",
+    ],
+    retakes: ["Retake rules, such as waiting periods and how many attempts count, are set by each school."],
+    fees: ["Fees are set by your school or testing site. Ask your programme."],
+    delivery: ["Elsevier requires live proctoring for all HESI exams. They can be taken in person or with remote proctoring through approved vendors, using a secure browser."],
+    challenges: [
+      "Knowing exactly which sections your school requires.",
+      "Science sections, especially anatomy and physiology.",
+      "Math without relying on formulas you haven't practised.",
+      "Different minimum scores at different schools.",
+    ],
+    strategy: [
+      "Confirm the required sections and minimum scores with each school you're applying to.",
+      "Review metric conversions, fractions and military time.",
+      "Study body systems for anatomy and physiology.",
+      "Take timed practice tests for each section.",
+    ],
+    timeline: [
+      { phase: "Week 1", focus: "Math and grammar review" },
+      { phase: "Week 2", focus: "Reading and vocabulary" },
+      { phase: "Weeks 3–4", focus: "Anatomy and physiology, biology and chemistry" },
+      { phase: "Week 5", focus: "Timed practice tests and review" },
+    ],
+    faqs: [
+      { q: "What sections are on the HESI A2?", a: "It depends on your school. Common sections are math, reading, vocabulary, grammar, anatomy and physiology, biology, chemistry and physics." },
+      { q: "What is a passing score on the HESI A2?", a: "Each school sets its own minimum score." },
+      { q: "Can I take the HESI A2 online?", a: "Some schools allow remote proctoring; all HESI exams require live proctoring." },
+      { q: "Is there a calculator on the HESI A2?", a: "An on-screen calculator is provided for the math section." },
+      { q: "How many times can I take the HESI A2?", a: "Retake rules are set by each school." },
+    ],
+    sources: [
+      { name: "Elsevier: HESI exam solutions for nursing", url: "https://www.elsevier.com/products/hesi/hesi-exam-solutions-nursing" },
+      { name: "Elsevier: HESI exam security", url: "https://www.elsevier.com/products/hesi/exam-security" },
+      { name: "HESI Support Center", url: "https://service.elsevier.com/app/home/supporthub/hesi/" },
+    ],
+    verifiedOn: "2026-12-24",
+    unverified: true,
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
+  },
+
+  "hesi-exit-exam": {
+    summary: "The HESI Exit Exam (E2) is an Elsevier exam that many nursing programmes use near the end of the programme to measure readiness for the NCLEX. Elsevier gives 850 as an acceptable benchmark score and 900 as the recommended score. Schools decide how results affect progression or graduation.",
+    administeredBy: { name: "Elsevier (HESI)", url: "https://www.elsevier.com/products/hesi/hesi-nursing" },
+    whatItIs: [
+      "The Exit Exam is a comprehensive, NCLEX-style exam that predicts readiness for the licensing exam and shows strengths and weaknesses.",
+      "There are versions for RN and PN programmes. Questions include clinical judgment item types similar to the Next Generation NCLEX.",
+    ],
+    whoTakesIt: ["Students in the final term of RN and PN programmes whose school uses HESI."],
+    eligibility: ["Your school schedules the exam and sets its policies, including required scores and retakes."],
+    facts: [
+      { label: "Purpose", value: "Predicts NCLEX readiness near the end of a nursing programme" },
+      { label: "Versions", value: "RN and PN" },
+      { label: "Benchmark", value: "850 acceptable; 900 recommended" },
+      { label: "Item types", value: "Multiple choice, select-all-that-apply and NGN-style items" },
+      { label: "Proctoring", value: "Live proctoring required, in person or remote" },
+      { label: "Policies", value: "Required scores and retakes set by each school" },
+    ],
+    blueprint: {
+      title: "What the HESI Exit Exam covers",
+      note: "Approximate; content follows the NCLEX test plan categories. Check with your school for its version.",
+      rows: [
+        { area: "Management of care and safety and infection control" },
+        { area: "Health promotion and psychosocial integrity" },
+        { area: "Physiological integrity: basic care, pharmacology, risk reduction, physiological adaptation" },
+        { area: "Clinical judgment, including NGN-style items" },
+      ],
+    },
+    scoring: [
+      "The HESI score is a weighted score based on item difficulty, not a simple percentage.",
+      "Elsevier gives 850 as an acceptable benchmark and 900 as the recommended score.",
+      "Reports break performance down by content area to guide remediation.",
+    ],
+    retakes: ["Parallel versions of HESI RN and PN exams let students retest. Your school decides retake policies."],
+    fees: ["Usually paid through programme fees. Ask your school."],
+    delivery: ["Elsevier requires live proctoring for all HESI exams, in person or remote through approved vendors, with a secure browser."],
+    challenges: [
+      "Covering the whole nursing curriculum in one exam.",
+      "Prioritisation and delegation questions.",
+      "NGN-style clinical judgment items.",
+      "Programme policies that tie scores to graduation.",
+    ],
+    strategy: [
+      "Use your HESI reports to target weak content areas.",
+      "Practise prioritisation, delegation and safety questions daily.",
+      "Review pharmacology and dosage calculations.",
+      "Treat it as NCLEX preparation, not a separate task.",
+    ],
+    timeline: [
+      { phase: "Weeks 1–2", focus: "Management of care, safety and pharmacology" },
+      { phase: "Weeks 3–4", focus: "Medical-surgical, maternity, pediatric and mental health content" },
+      { phase: "Week 5", focus: "NGN-style case studies" },
+      { phase: "Week 6", focus: "Timed practice exams and remediation" },
+    ],
+    faqs: [
+      { q: "What is a good HESI Exit score?", a: "Elsevier gives 850 as an acceptable benchmark and 900 as recommended." },
+      { q: "Does the HESI Exit Exam predict NCLEX success?", a: "It's designed to measure NCLEX readiness and highlight areas to improve." },
+      { q: "Can I retake the HESI Exit Exam?", a: "Parallel versions allow retesting; your school sets the policy." },
+      { q: "Is the HESI Exit Exam the same as the NCLEX?", a: "No. It's a readiness exam used by nursing programmes, not a licensing exam." },
+      { q: "Does the Exit Exam include NGN questions?", a: "Yes. It includes clinical judgment item types similar to the NGN." },
+    ],
+    sources: [
+      { name: "Elsevier: HESI nursing", url: "https://www.elsevier.com/products/hesi/hesi-nursing" },
+      { name: "Elsevier: HESI exam security", url: "https://www.elsevier.com/products/hesi/exam-security" },
+      { name: "HESI Support Center", url: "https://service.elsevier.com/app/home/supporthub/hesi/" },
+    ],
+    verifiedOn: "2026-12-24",
+    unverified: true,
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
+  },
+
+  "ascp-boc": {
+    summary: "The ASCP Board of Certification (BOC) certifies medical laboratory professionals. Its best-known exam, Medical Laboratory Scientist (MLS), is a computer-adaptive test of 100 questions in 2 hours 30 minutes, with a passing score of 400. Certification must be maintained every three years.",
+    administeredBy: { name: "American Society for Clinical Pathology Board of Certification", url: "https://www.ascp.org/content/board-of-certification" },
+    whatItIs: [
+      "ASCP BOC offers certification exams for many laboratory roles, such as Medical Laboratory Scientist (MLS), Medical Laboratory Technician (MLT), phlebotomy technician and specialist certifications.",
+      "This guide focuses on the MLS exam, the most common route for laboratory scientists.",
+    ],
+    whoTakesIt: ["Graduates of medical laboratory science programmes and laboratory professionals seeking certification."],
+    eligibility: [
+      "There are several eligibility routes. The most common for MLS is a bachelor's degree plus completion of a NAACLS-accredited MLS programme within the last five years.",
+      "Other routes combine a degree with MLT certification or clinical laboratory experience.",
+    ],
+    facts: [
+      { label: "MLS exam", value: "100 questions, computer-adaptive" },
+      { label: "Time", value: "2 hours 30 minutes" },
+      { label: "Passing score", value: "400" },
+      { label: "Delivery", value: "Pearson VUE test centres" },
+      { label: "Maintenance", value: "Credential Maintenance Program every 3 years" },
+      { label: "Other exams", value: "MLT, phlebotomy, specialist and categorical certifications" },
+    ],
+    blueprint: {
+      title: "MLS content areas",
+      note: "Commonly published ranges for the MLS exam; check ASCP for the current content outline.",
+      rows: [
+        { area: "Blood banking", weight: "17–22%" },
+        { area: "Urinalysis and other body fluids", weight: "5–10%" },
+        { area: "Chemistry", weight: "17–22%" },
+        { area: "Hematology", weight: "17–22%" },
+        { area: "Immunology", weight: "5–10%" },
+        { area: "Microbiology", weight: "17–22%" },
+        { area: "Laboratory operations", weight: "5–10%" },
+      ],
+    },
+    scoring: [
+      "The exam is computer-adaptive: question difficulty adjusts to your performance.",
+      "The minimum passing score is 400. Results are usually available soon after the exam.",
+    ],
+    retakes: ["Retakes are allowed after a waiting period, with a limit on attempts under each eligibility route. Check ASCP's current rules."],
+    fees: ["Fees vary by exam. Check ASCP BOC for the current amount."],
+    delivery: ["Taken at Pearson VUE test centres. After your application is approved, you schedule within an eligibility window."],
+    changes: ["ASCP updates content outlines periodically; check that your study materials match the current outline."],
+    challenges: [
+      "Very broad content across seven laboratory areas.",
+      "Adaptive format: you can't go back to earlier questions.",
+      "Calculations in chemistry, haematology and blood bank.",
+      "Correlating results across disciplines.",
+    ],
+    strategy: [
+      "Study each content area in proportion to its weight.",
+      "Practise calculations until they're quick and accurate.",
+      "Use adaptive practice tests.",
+      "Review quality control and laboratory operations; they're easy marks.",
+    ],
+    timeline: [
+      { phase: "Weeks 1–2", focus: "Blood bank and immunology" },
+      { phase: "Weeks 3–4", focus: "Chemistry, urinalysis and body fluids" },
+      { phase: "Weeks 5–6", focus: "Haematology and microbiology" },
+      { phase: "Week 7", focus: "Laboratory operations and adaptive practice tests" },
+    ],
+    faqs: [
+      { q: "How many questions are on the ASCP MLS exam?", a: "100 questions in 2 hours 30 minutes." },
+      { q: "What is the ASCP passing score?", a: "400." },
+      { q: "Is the ASCP exam adaptive?", a: "Yes. It's computer-adaptive." },
+      { q: "Where do I take the ASCP exam?", a: "At Pearson VUE test centres." },
+      { q: "How do I keep my ASCP certification?", a: "Through the Credential Maintenance Program every three years." },
+    ],
+    sources: [
+      { name: "ASCP Board of Certification", url: "https://www.ascp.org/content/board-of-certification" },
+      { name: "ASCP BOC: Get credentialed", url: "https://www.ascp.org/content/board-of-certification/get-credentialed" },
+      { name: "ASCP BOC: Credential maintenance", url: "https://www.ascp.org/content/board-of-certification/cmp" },
+    ],
+    verifiedOn: "2026-12-24",
+    unverified: true,
+    reviewedBy: REVIEWER,
+    lastReviewed: "2026-12-24",
   },
 };
 

@@ -18,7 +18,7 @@ export const mpje: QuestionBank = {
   ],
   questions: [
     {
-      id: "mpje-001", version: 1, topic: "practice", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "mpje-001", version: 1, topic: "practice", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A batch of tablets is found to contain less active ingredient than its labelled strength. Under the federal Food, Drug, and Cosmetic Act, the product is best described as:",
       choices: [
         { id: "a", text: "Adulterated", why: "Correct. Adulteration concerns the product itself: its strength, quality, purity or the conditions it was made or held in." },
@@ -31,7 +31,7 @@ export const mpje: QuestionBank = {
       concept: "Adulteration versus misbranding", objective: "Distinguish adulterated from misbranded drugs.",
     },
     {
-      id: "mpje-002", version: 1, topic: "practice", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "mpje-002", version: 1, topic: "practice", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "USP General Chapter <800> sets standards for handling hazardous drugs. Which list is used as the starting point for identifying hazardous drugs?",
       choices: [
         { id: "a", text: "The NIOSH list of hazardous drugs in healthcare settings", why: "Correct. USP <800> refers to the NIOSH list, which each entity reviews for the drugs it handles." },
@@ -44,7 +44,7 @@ export const mpje: QuestionBank = {
       concept: "Hazardous drug standards (USP <800>)", objective: "Identify standards for handling hazardous drugs.",
     },
     {
-      id: "mpje-003", version: 1, topic: "practice", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "mpje-003", version: 1, topic: "practice", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Under the HIPAA Privacy Rule, when a pharmacy shares protected health information for purposes other than treatment, it should generally disclose:",
       choices: [
         { id: "a", text: "Only the minimum necessary to accomplish the purpose", why: "Correct. The minimum necessary standard applies to most uses and disclosures other than treatment." },
@@ -57,7 +57,7 @@ export const mpje: QuestionBank = {
       concept: "HIPAA minimum necessary standard", objective: "Apply privacy requirements for patient health information.",
     },
     {
-      id: "mpje-004", version: 1, topic: "muse", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "mpje-004", version: 1, topic: "muse", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Under federal law, how many refills may be authorised on a prescription for a Schedule II controlled substance?",
       choices: [
         { id: "a", text: "None", why: "Correct. Federal law prohibits refilling Schedule II prescriptions." },
@@ -70,7 +70,7 @@ export const mpje: QuestionBank = {
       concept: "Schedule II refill prohibition", objective: "Apply federal refill rules for controlled substances.",
     },
     {
-      id: "mpje-005", version: 1, topic: "muse", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "mpje-005", version: 1, topic: "muse", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "Under federal law, what is the maximum total number of times a Schedule IV prescription can be filled, counting the original fill and all refills?",
       answer: 6, tolerance: 0.001, unit: "fills",
       explanation: "Schedule III and IV prescriptions may be refilled up to 5 times within 6 months of the date issued.",
@@ -79,7 +79,7 @@ export const mpje: QuestionBank = {
       misconception: "Answering 5, which counts only the refills.",
     },
     {
-      id: "mpje-006", version: 1, topic: "muse", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "mpje-006", version: 1, topic: "muse", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A prescriber phones in an emergency oral prescription for a Schedule II drug. Under federal rules, within how many days must the prescriber deliver a written prescription to the pharmacy?",
       choices: [
         { id: "a", text: "7 days", why: "Correct. The written follow-up must be delivered within 7 days, and the pharmacist notifies the DEA if it doesn't arrive." },
@@ -92,7 +92,7 @@ export const mpje: QuestionBank = {
       concept: "Emergency Schedule II prescriptions", objective: "Apply rules for emergency controlled-substance orders.",
     },
     {
-      id: "mpje-007", version: 1, topic: "muse", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "mpje-007", version: 1, topic: "muse", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Under the federal Poison Prevention Packaging Act, who may make a blanket request that all of a patient's prescriptions be dispensed in non-child-resistant containers?",
       choices: [
         { id: "a", text: "The patient", why: "Correct. The patient may request non-child-resistant packaging for all their prescriptions." },
@@ -105,7 +105,7 @@ export const mpje: QuestionBank = {
       concept: "Poison Prevention Packaging Act", objective: "Apply federal packaging requirements.",
     },
     {
-      id: "mpje-008", version: 1, topic: "reg", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "mpje-008", version: 1, topic: "reg", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A pharmacy discovers a significant loss of controlled substances. Under DEA rules, what must it do first?",
       choices: [
         { id: "a", text: "Notify the DEA Field Division Office in writing within one business day of discovery", why: "Correct. Written notice within one business day, followed by DEA Form 106." },
@@ -118,7 +118,7 @@ export const mpje: QuestionBank = {
       concept: "Reporting theft or loss of controlled substances", objective: "Apply DEA reporting requirements.",
     },
     {
-      id: "mpje-009", version: 1, topic: "reg", difficulty: 2, kind: "multi", source: "original", review: "draft",
+      id: "mpje-009", version: 1, topic: "reg", difficulty: 2, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "Which statements about the federal biennial controlled-substance inventory are accurate? Select all that apply.",
       choices: [
         { id: "a", text: "It must be taken at least every two years", why: "Correct. Federal law requires an inventory at least every two years." },
@@ -132,7 +132,7 @@ export const mpje: QuestionBank = {
       concept: "Controlled substance inventory requirements", objective: "Apply federal inventory and record-keeping rules.",
     },
     {
-      id: "mpje-010", version: 1, topic: "reg", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "mpje-010", version: 1, topic: "reg", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Under the Combat Methamphetamine Epidemic Act, what is the federal daily sales limit of pseudoephedrine base to a single purchaser at retail?",
       choices: [
         { id: "a", text: "3.6 grams", why: "Correct. The daily limit is 3.6 g of base, with 9 g per 30 days at retail." },
@@ -145,7 +145,7 @@ export const mpje: QuestionBank = {
       concept: "Pseudoephedrine sales limits", objective: "Apply federal rules for listed chemical products.",
     },
     {
-      id: "mpje-011", version: 1, topic: "ops", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "mpje-011", version: 1, topic: "ops", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A pharmacy must order Schedule II controlled substances from its wholesaler. Which federal method is used?",
       choices: [
         { id: "a", text: "DEA Form 222, or its electronic equivalent through CSOS", why: "Correct. Schedule II orders need Form 222 or the Controlled Substance Ordering System." },
@@ -158,7 +158,7 @@ export const mpje: QuestionBank = {
       concept: "Ordering Schedule II drugs", objective: "Apply federal ordering requirements.",
     },
     {
-      id: "mpje-012", version: 1, topic: "ops", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "mpje-012", version: 1, topic: "ops", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "How often must a retail pharmacy renew its DEA registration?",
       choices: [
         { id: "a", text: "Every 3 years", why: "Correct. Pharmacy DEA registrations are renewed every three years." },

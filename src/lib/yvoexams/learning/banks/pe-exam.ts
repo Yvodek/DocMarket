@@ -17,7 +17,7 @@ export const peExam: QuestionBank = {
   ],
   questions: [
     {
-      id: "pe-001", version: 1, topic: "struct", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "pe-001", version: 1, topic: "struct", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A simply supported beam spans 20 ft and carries a uniform load of 2 kips/ft. What is the maximum bending moment, in kip-ft?",
       answer: 100, tolerance: 0.01, unit: "kip-ft",
       explanation: "For a simply supported beam with a uniform load, M = wL² ÷ 8.",
@@ -25,7 +25,7 @@ export const peExam: QuestionBank = {
       concept: "Beam bending moment", objective: "Analyse statically determinate beams.",
     },
     {
-      id: "pe-002", version: 1, topic: "struct", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "pe-002", version: 1, topic: "struct", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A steel bar with a cross-sectional area of 2 in² carries an axial tensile load of 50 kips. What is the axial stress, in ksi?",
       answer: 25, tolerance: 0.01, unit: "ksi",
       explanation: "Axial stress = force ÷ area.",
@@ -33,7 +33,7 @@ export const peExam: QuestionBank = {
       concept: "Axial stress", objective: "Calculate stresses in members.",
     },
     {
-      id: "pe-003", version: 1, topic: "geo", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "pe-003", version: 1, topic: "geo", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A soil sample has a moist mass of 120 g and a dry mass of 100 g. What is its water content, in percent?",
       answer: 20, tolerance: 0.01, unit: "%",
       explanation: "Water content = mass of water ÷ mass of dry soil.",
@@ -41,7 +41,7 @@ export const peExam: QuestionBank = {
       concept: "Soil water content", objective: "Determine soil index properties.",
     },
     {
-      id: "pe-004", version: 1, topic: "geo", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pe-004", version: 1, topic: "geo", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In soil mechanics, what does effective stress equal?",
       choices: [
         { id: "a", text: "Total stress minus pore water pressure", why: "Correct. σ′ = σ − u, the principle of effective stress." },
@@ -54,7 +54,7 @@ export const peExam: QuestionBank = {
       concept: "Effective stress principle", objective: "Apply effective stress concepts.",
     },
     {
-      id: "pe-005", version: 1, topic: "water", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "pe-005", version: 1, topic: "water", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "Using the rational method, a 10-acre site has a runoff coefficient of 0.5 and a design rainfall intensity of 2 in/hr. What is the peak runoff, in cfs?",
       answer: 10, tolerance: 0.01, unit: "cfs",
       explanation: "Rational method: Q = CiA, with A in acres and i in in/hr giving Q in cfs (approximately).",
@@ -62,7 +62,7 @@ export const peExam: QuestionBank = {
       concept: "Rational method runoff", objective: "Estimate peak stormwater runoff.",
     },
     {
-      id: "pe-006", version: 1, topic: "water", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "pe-006", version: 1, topic: "water", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "Water flows at 3 ft/s through a pipe with a cross-sectional area of 2 ft². What is the flow rate, in cfs?",
       answer: 6, tolerance: 0.01, unit: "cfs",
       explanation: "Continuity: Q = VA.",
@@ -70,7 +70,7 @@ export const peExam: QuestionBank = {
       concept: "Continuity equation", objective: "Apply hydraulics fundamentals.",
     },
     {
-      id: "pe-007", version: 1, topic: "trans", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pe-007", version: 1, topic: "trans", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "On a highway, what does a higher level of service (LOS A rather than LOS E) generally indicate?",
       choices: [
         { id: "a", text: "Freer traffic flow with less congestion", why: "Correct. LOS A is free flow; LOS F is breakdown." },
@@ -83,7 +83,7 @@ export const peExam: QuestionBank = {
       concept: "Level of service", objective: "Evaluate traffic operations.",
     },
     {
-      id: "pe-008", version: 1, topic: "trans", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "pe-008", version: 1, topic: "trans", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A road rises 6 ft over a horizontal distance of 200 ft. What is the grade, in percent?",
       answer: 3, tolerance: 0.01, unit: "%",
       explanation: "Grade = rise ÷ run × 100.",
@@ -91,7 +91,7 @@ export const peExam: QuestionBank = {
       concept: "Roadway grade", objective: "Apply geometric design basics.",
     },
     {
-      id: "pe-009", version: 1, topic: "constr", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pe-009", version: 1, topic: "constr", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In a project schedule network, what is the critical path?",
       choices: [
         { id: "a", text: "The longest path through the network, with zero total float", why: "Correct. Delays on it delay the project." },
@@ -104,7 +104,7 @@ export const peExam: QuestionBank = {
       concept: "Critical path method", objective: "Plan and schedule construction.",
     },
     {
-      id: "pe-010", version: 1, topic: "constr", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "pe-010", version: 1, topic: "constr", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "An excavation is 30 ft long, 18 ft wide and 3 ft deep. What volume of soil is removed, in cubic yards?",
       answer: 60, tolerance: 0.01, unit: "yd³",
       explanation: "Compute the volume in cubic feet, then divide by 27.",

@@ -15,7 +15,7 @@ export const usmle: QuestionBank = {
   ],
   questions: [
     {
-      id: "us-001", version: 1, topic: "step1", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "us-001", version: 1, topic: "step1", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A man can't extend his wrist after a fracture of the midshaft of the humerus. Which nerve is most likely injured?",
       choices: [
         { id: "a", text: "Radial nerve", why: "Correct. The radial nerve runs in the radial groove of the humeral shaft; injury causes wrist drop." },
@@ -28,7 +28,7 @@ export const usmle: QuestionBank = {
       concept: "Upper limb nerve injuries", objective: "Link anatomy to clinical findings.",
     },
     {
-      id: "us-002", version: 1, topic: "step1", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "us-002", version: 1, topic: "step1", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the most common bacterial cause of community-acquired pneumonia in adults?",
       choices: [
         { id: "a", text: "Streptococcus pneumoniae", why: "Correct. Pneumococcus is the most common bacterial cause." },
@@ -41,7 +41,7 @@ export const usmle: QuestionBank = {
       concept: "Causes of community pneumonia", objective: "Identify common pathogens.",
     },
     {
-      id: "us-003", version: 1, topic: "step1", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "us-003", version: 1, topic: "step1", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "How does warfarin work?",
       choices: [
         { id: "a", text: "It inhibits vitamin K epoxide reductase, reducing factors II, VII, IX and X", why: "Correct. Warfarin blocks recycling of vitamin K needed to activate these clotting factors." },
@@ -54,7 +54,7 @@ export const usmle: QuestionBank = {
       concept: "Warfarin mechanism", objective: "Explain anticoagulant pharmacology.",
     },
     {
-      id: "us-004", version: 1, topic: "step2", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "us-004", version: 1, topic: "step2", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 67-year-old has painless jaundice, weight loss and a palpable, non-tender gallbladder. What is the most likely diagnosis?",
       choices: [
         { id: "a", text: "Carcinoma of the head of the pancreas", why: "Correct. Painless jaundice with a palpable gallbladder (Courvoisier's sign) suggests a malignant obstruction." },
@@ -67,7 +67,7 @@ export const usmle: QuestionBank = {
       concept: "Painless obstructive jaundice", objective: "Diagnose hepatobiliary disease.",
     },
     {
-      id: "us-005", version: 1, topic: "step2", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "us-005", version: 1, topic: "step2", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 4-year-old has a single generalised seizure lasting 2 minutes during a febrile illness and is back to normal afterwards. Examination is normal. What is the most appropriate management?",
       choices: [
         { id: "a", text: "Reassure the parents and treat the fever's cause", why: "Correct. A simple febrile seizure doesn't need antiseizure medication or routine EEG." },
@@ -80,7 +80,7 @@ export const usmle: QuestionBank = {
       concept: "Simple febrile seizures", objective: "Manage common pediatric presentations.",
     },
     {
-      id: "us-006", version: 1, topic: "step2", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "us-006", version: 1, topic: "step2", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A woman has heavy menstrual bleeding, fatigue, a low haemoglobin and a low MCV. Which result best confirms the type of anaemia?",
       choices: [
         { id: "a", text: "Low serum ferritin", why: "Correct. Low ferritin confirms iron deficiency anaemia." },
@@ -93,7 +93,7 @@ export const usmle: QuestionBank = {
       concept: "Iron deficiency anaemia", objective: "Interpret laboratory tests for anaemia.",
     },
     {
-      id: "us-007", version: 1, topic: "step3", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "us-007", version: 1, topic: "step3", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A screening test gives 80 true positives and 20 false positives. What is the positive predictive value, in percent?",
       answer: 80, tolerance: 0.001, unit: "%",
       explanation: "PPV = true positives ÷ (true positives + false positives).",
@@ -101,7 +101,7 @@ export const usmle: QuestionBank = {
       concept: "Positive predictive value", objective: "Calculate predictive values.",
     },
     {
-      id: "us-008", version: 1, topic: "step3", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "us-008", version: 1, topic: "step3", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 68-year-old man who smoked for 30 years asks about screening. Which screening for abdominal aortic aneurysm is recommended?",
       choices: [
         { id: "a", text: "One-time abdominal ultrasound", why: "Correct. One-time ultrasound screening is recommended for men aged 65–75 who have ever smoked." },
@@ -114,7 +114,7 @@ export const usmle: QuestionBank = {
       concept: "AAA screening", objective: "Apply screening recommendations.",
     },
     {
-      id: "us-009", version: 1, topic: "step3", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "us-009", version: 1, topic: "step3", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A 70 kg patient with sepsis and hypotension is to receive 30 mL/kg of IV crystalloid. How many millilitres is that?",
       answer: 2100, tolerance: 0.5, unit: "mL",
       explanation: "Multiply the dose per kilogram by the weight.",
@@ -122,7 +122,7 @@ export const usmle: QuestionBank = {
       concept: "Sepsis fluid resuscitation", objective: "Calculate weight-based fluid volumes.",
     },
     {
-      id: "us-010", version: 1, topic: "step3", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "us-010", version: 1, topic: "step3", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient lacks decision-making capacity, has no advance directive, and needs a non-emergency procedure. Who should give consent?",
       choices: [
         { id: "a", text: "A legally recognised surrogate, following state law", why: "Correct. Surrogates decide based on the patient's known wishes or best interests." },

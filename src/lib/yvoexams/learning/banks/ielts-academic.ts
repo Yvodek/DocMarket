@@ -20,7 +20,7 @@ export const ielts: QuestionBank = {
   ],
   questions: [
     {
-      id: "ielts-001", version: 1, topic: "tfng", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ielts-001", version: 1, topic: "tfng", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read: "${PASSAGE}" Which statement is TRUE according to the passage?`,
       choices: [
         { id: "a", text: "Rooftop gardens can reduce indoor summer temperatures.", why: "Correct. The study found they 'lowered indoor summer temperatures by up to two degrees'." },
@@ -33,7 +33,7 @@ export const ielts: QuestionBank = {
       concept: "True / False / Not Given", objective: "Decide whether a statement agrees with the passage.",
     },
     {
-      id: "ielts-002", version: 1, topic: "tfng", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "ielts-002", version: 1, topic: "tfng", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read: "${PASSAGE}" Which statement is NOT GIVEN (the passage neither confirms nor contradicts it)?`,
       choices: [
         { id: "a", text: "Most cities offer grants for rooftop gardens.", why: "Correct. 'Some city councils' tells us nothing about most cities, so the passage neither confirms nor contradicts it." },
@@ -47,7 +47,7 @@ export const ielts: QuestionBank = {
       misconception: "Choosing False whenever the statement isn't confirmed.",
     },
     {
-      id: "ielts-003", version: 1, topic: "tfng", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ielts-003", version: 1, topic: "tfng", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read: "${PASSAGE}" Which statement is FALSE (the passage contradicts it)?`,
       choices: [
         { id: "a", text: "Rooftop gardens are cheap to install.", why: "Correct. 'Installation costs remain high' directly contradicts it." },
@@ -60,7 +60,7 @@ export const ielts: QuestionBank = {
       concept: "True / False / Not Given: contradiction", objective: "Recognise a direct contradiction.",
     },
     {
-      id: "ielts-004", version: 1, topic: "match", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ielts-004", version: 1, topic: "match", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read: "${PASSAGE}" Which heading best fits this paragraph?`,
       choices: [
         { id: "a", text: "Benefits and barriers of rooftop gardens", why: "Correct. The paragraph covers a benefit (cooling) and barriers (cost, reinforcement), with grants as a response." },
@@ -73,7 +73,7 @@ export const ielts: QuestionBank = {
       concept: "Matching headings", objective: "Choose a heading that summarises a paragraph.",
     },
     {
-      id: "ielts-005", version: 1, topic: "match", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ielts-005", version: 1, topic: "match", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read: "${PASSAGE}" Why might older buildings be less suitable for rooftop gardens?`,
       choices: [
         { id: "a", text: "They may need strengthening to carry the weight of soil and plants", why: "Correct. They 'may need structural reinforcement before soil and plants can be added'." },
@@ -86,7 +86,7 @@ export const ielts: QuestionBank = {
       concept: "Multiple choice: paraphrase", objective: "Match paraphrased answers to the text.",
     },
     {
-      id: "ielts-006", version: 1, topic: "complete", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ielts-006", version: 1, topic: "complete", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read: "${PASSAGE}" Complete the sentence with ONE WORD from the passage: "Some city councils offer ______ to help pay for rooftop gardens."`,
       choices: [
         { id: "a", text: "grants", why: "Correct. 'Some city councils now offer grants to cover part of these costs.'" },
@@ -100,7 +100,7 @@ export const ielts: QuestionBank = {
       misconception: "Using a synonym instead of the word in the passage.",
     },
     {
-      id: "ielts-007", version: 1, topic: "complete", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ielts-007", version: 1, topic: "complete", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read: "${PASSAGE}" Complete the summary with NO MORE THAN TWO WORDS: "Supporters claim rooftop gardens reduce the energy used for ______."`,
       choices: [
         { id: "a", text: "air conditioning", why: "Correct. Two words, taken directly from the passage." },
@@ -113,7 +113,7 @@ export const ielts: QuestionBank = {
       concept: "Summary completion", objective: "Complete a summary within the word limit.",
     },
     {
-      id: "ielts-008", version: 1, topic: "task1", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ielts-008", version: 1, topic: "task1", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A Task 1 chart shows that cycling to work rose from 5% to 15% of commuters between 2010 and 2020, while driving fell from 60% to 50%. Which sentence is the best overview?",
       choices: [
         { id: "a", text: "Overall, cycling became more popular while driving declined, although driving remained the most common way to commute.", why: "Correct. An overview summarises the main trends and the key comparison without listing every number." },
@@ -126,7 +126,7 @@ export const ielts: QuestionBank = {
       concept: "Task 1 overview", objective: "Write an accurate overview of visual data.",
     },
     {
-      id: "ielts-009", version: 1, topic: "task1", difficulty: 1, kind: "numeric", source: "original", review: "draft",
+      id: "ielts-009", version: 1, topic: "task1", difficulty: 1, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "In the same chart, cycling rose from 5% to 15% of commuters. By how many percentage points did it increase?",
       answer: 10, tolerance: 0.001, unit: "percentage points",
       explanation: "Percentage points measure the difference between two percentages. (Relative growth would be 200%, a different statistic.)",
@@ -135,7 +135,7 @@ export const ielts: QuestionBank = {
       misconception: "Writing 'increased by 10%' when the change is 10 percentage points.",
     },
     {
-      id: "ielts-010", version: 1, topic: "task1", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ielts-010", version: 1, topic: "task1", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the minimum length of an IELTS Academic Writing Task 1 response, and about how long should you spend on it?",
       choices: [
         { id: "a", text: "At least 150 words, in about 20 minutes", why: "Correct. This is the guidance on ielts.org." },
@@ -148,7 +148,7 @@ export const ielts: QuestionBank = {
       concept: "Writing task requirements", objective: "Know the length and timing of each writing task.",
     },
     {
-      id: "ielts-011", version: 1, topic: "task2", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ielts-011", version: 1, topic: "task2", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Task 2 prompt: \"Some people think governments should fund rooftop gardens. To what extent do you agree or disagree?\" Which introduction is strongest?",
       choices: [
         { id: "a", text: "Rooftop gardens are increasingly common in cities. While they have costs, I largely agree that governments should help fund them, because of their environmental and energy benefits.", why: "Correct. It paraphrases the topic and states a clear position that answers the question." },
@@ -161,7 +161,7 @@ export const ielts: QuestionBank = {
       concept: "Task 2 introduction and position", objective: "State a clear position in an essay introduction.",
     },
     {
-      id: "ielts-012", version: 1, topic: "task2", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ielts-012", version: 1, topic: "task2", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which linking phrase best introduces an opposing point in a Task 2 essay?",
       choices: [
         { id: "a", text: "On the other hand,", why: "Correct. It signals a contrast with the previous point." },

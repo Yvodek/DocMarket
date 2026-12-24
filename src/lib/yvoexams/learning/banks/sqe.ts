@@ -14,7 +14,7 @@ export const sqe: QuestionBank = {
   ],
   questions: [
     {
-      id: "sqe-001", version: 1, topic: "flk1", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sqe-001", version: 1, topic: "flk1", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A shop displays a jacket with a price tag in its window. A customer enters and says she will buy it at that price. In contract law, what is the price tag display?",
       choices: [
         { id: "a", text: "An invitation to treat", why: "Correct. Goods displayed with a price are generally an invitation to treat; the customer makes the offer." },
@@ -27,7 +27,7 @@ export const sqe: QuestionBank = {
       concept: "Invitation to treat", objective: "Apply rules on offer and acceptance.",
     },
     {
-      id: "sqe-002", version: 1, topic: "flk1", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sqe-002", version: 1, topic: "flk1", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "To succeed in a negligence claim, which of these must the claimant prove, besides a duty of care and causation of loss?",
       choices: [
         { id: "a", text: "A breach of the duty of care", why: "Correct. Negligence needs duty, breach, causation and damage that isn't too remote." },
@@ -40,7 +40,7 @@ export const sqe: QuestionBank = {
       concept: "Elements of negligence", objective: "Apply the law of tort.",
     },
     {
-      id: "sqe-003", version: 1, topic: "flk1", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sqe-003", version: 1, topic: "flk1", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Who is generally responsible for managing the day-to-day business of a private company limited by shares?",
       choices: [
         { id: "a", text: "The directors", why: "Correct. Directors manage the company's business, subject to the articles and the law." },
@@ -53,7 +53,7 @@ export const sqe: QuestionBank = {
       concept: "Directors' management role", objective: "Apply business law and practice.",
     },
     {
-      id: "sqe-004", version: 1, topic: "flk1", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sqe-004", version: 1, topic: "flk1", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client wants to sue for a sum of £8,000 in the civil courts of England and Wales. Which track is the claim normally allocated to?",
       choices: [
         { id: "a", text: "The fast track", why: "The fast track is generally for claims above the small claims limit, up to £25,000." },
@@ -66,7 +66,7 @@ export const sqe: QuestionBank = {
       concept: "Civil track allocation", objective: "Apply dispute resolution procedure.",
     },
     {
-      id: "sqe-005", version: 1, topic: "flk1", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sqe-005", version: 1, topic: "flk1", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A solicitor learns that acting for a new client would conflict with the interests of an existing client in the same matter. What should the solicitor generally do?",
       choices: [
         { id: "a", text: "Not act for the new client in that matter", why: "Correct. Solicitors must not act where there's a conflict of interest, except in limited permitted circumstances." },
@@ -79,7 +79,7 @@ export const sqe: QuestionBank = {
       concept: "Conflicts of interest", objective: "Apply the SRA Code of Conduct.",
     },
     {
-      id: "sqe-006", version: 1, topic: "flk2", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sqe-006", version: 1, topic: "flk2", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In a residential sale in England and Wales, at what stage does the buyer usually become legally committed to buy?",
       choices: [
         { id: "a", text: "On exchange of contracts", why: "Correct. Exchange creates a binding contract." },
@@ -92,7 +92,7 @@ export const sqe: QuestionBank = {
       concept: "Exchange of contracts", objective: "Apply property practice.",
     },
     {
-      id: "sqe-007", version: 1, topic: "flk2", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sqe-007", version: 1, topic: "flk2", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "For a will to be validly executed in England and Wales, how many witnesses must be present when the testator signs?",
       choices: [
         { id: "a", text: "Two, present at the same time", why: "Correct. The Wills Act 1837 requires two witnesses present together." },
@@ -105,7 +105,7 @@ export const sqe: QuestionBank = {
       concept: "Valid execution of wills", objective: "Apply wills and estates law.",
     },
     {
-      id: "sqe-008", version: 1, topic: "flk2", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sqe-008", version: 1, topic: "flk2", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which of the \"three certainties\" is needed to create a valid express private trust?",
       choices: [
         { id: "a", text: "Certainty of intention, subject matter and objects", why: "Correct. These are the three certainties." },
@@ -118,7 +118,7 @@ export const sqe: QuestionBank = {
       concept: "The three certainties", objective: "Apply the law of trusts.",
     },
     {
-      id: "sqe-009", version: 1, topic: "flk2", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sqe-009", version: 1, topic: "flk2", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In criminal law, what are the two elements generally needed for an offence?",
       choices: [
         { id: "a", text: "Actus reus and mens rea", why: "Correct. The guilty act and the guilty mind." },
@@ -131,7 +131,7 @@ export const sqe: QuestionBank = {
       concept: "Elements of a criminal offence", objective: "Apply criminal law.",
     },
     {
-      id: "sqe-010", version: 1, topic: "flk2", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sqe-010", version: 1, topic: "flk2", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Under the SRA Accounts Rules, where must a solicitor normally hold money received on behalf of a client?",
       choices: [
         { id: "a", text: "In a client account, kept separate from the firm's own money", why: "Correct. Client money must be kept separate from business money." },

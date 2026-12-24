@@ -21,7 +21,7 @@ export const nclexPn: QuestionBank = {
   ],
   questions: [
     {
-      id: "nclex-pn-001", version: 1, topic: "cc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nclex-pn-001", version: 1, topic: "cc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "The practical nurse (PN) is collecting data on assigned clients. Which finding should the PN report to the registered nurse (RN) immediately?",
       choices: [
         { id: "a", text: "A client 2 days after knee surgery who rates pain 3/10 after medication", why: "Pain is controlled. Document and continue the plan." },
@@ -35,7 +35,7 @@ export const nclexPn: QuestionBank = {
       misconception: "Ranking pain highest. Controlled pain is lower priority than an acute change in oxygenation and mental status.",
     },
     {
-      id: "nclex-pn-002", version: 1, topic: "cc", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "nclex-pn-002", version: 1, topic: "cc", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client with full decision-making capacity refuses a scheduled oral medication. What should the practical nurse do?",
       choices: [
         { id: "a", text: "Crush the medication and mix it into the client's food", why: "Giving medication covertly violates the client's right to refuse treatment." },
@@ -48,7 +48,7 @@ export const nclexPn: QuestionBank = {
       concept: "Client rights and informed refusal", objective: "Respond appropriately when a client refuses medication.",
     },
     {
-      id: "nclex-pn-003", version: 1, topic: "sipc", difficulty: 2, kind: "multi", source: "original", review: "draft",
+      id: "nclex-pn-003", version: 1, topic: "sipc", difficulty: 2, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "Which actions help prevent falls for an older adult client who gets up at night to use the bathroom? Select all that apply.",
       choices: [
         { id: "a", text: "Keep the bed in the lowest position with the wheels locked", why: "Correct. Reduces the height of a fall and stops the bed moving." },
@@ -63,7 +63,7 @@ export const nclexPn: QuestionBank = {
       misconception: "Thinking more side rails always means more safety.",
     },
     {
-      id: "nclex-pn-004", version: 1, topic: "sipc", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "nclex-pn-004", version: 1, topic: "sipc", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In which situation must the nurse wash hands with soap and water rather than use an alcohol-based hand rub?",
       choices: [
         { id: "a", text: "Before taking a client's blood pressure", why: "Alcohol-based rub is appropriate when hands are not visibly soiled." },
@@ -76,7 +76,7 @@ export const nclexPn: QuestionBank = {
       concept: "Hand hygiene", objective: "Choose the correct hand hygiene method.",
     },
     {
-      id: "nclex-pn-005", version: 1, topic: "hpm", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "nclex-pn-005", version: 1, topic: "hpm", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "The PN is reinforcing teaching for a client planning a pregnancy. Why is folic acid recommended before and during early pregnancy?",
       choices: [
         { id: "a", text: "It prevents morning sickness", why: "Folic acid does not prevent nausea of pregnancy." },
@@ -89,7 +89,7 @@ export const nclexPn: QuestionBank = {
       concept: "Preconception health", objective: "Reinforce teaching about folic acid in pregnancy.",
     },
     {
-      id: "nclex-pn-006", version: 1, topic: "psy", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nclex-pn-006", version: 1, topic: "psy", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client with dementia becomes agitated and restless every evening and insists on going home. Which approach is most appropriate?",
       choices: [
         { id: "a", text: "Explain firmly that the client lives here now", why: "Arguing with a confused client usually increases agitation." },
@@ -102,7 +102,7 @@ export const nclexPn: QuestionBank = {
       concept: "Caring for clients with dementia", objective: "Use non-pharmacological strategies for evening agitation.",
     },
     {
-      id: "nclex-pn-007", version: 1, topic: "bcc", difficulty: 2, kind: "multi", source: "original", review: "draft",
+      id: "nclex-pn-007", version: 1, topic: "bcc", difficulty: 2, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "Which measures help prevent pressure injuries in a client who is confined to bed? Select all that apply.",
       choices: [
         { id: "a", text: "Reposition the client on a regular schedule, per facility policy", why: "Correct. Regular repositioning relieves pressure over bony prominences." },
@@ -117,7 +117,7 @@ export const nclexPn: QuestionBank = {
       misconception: "Massaging red skin to 'improve circulation'.",
     },
     {
-      id: "nclex-pn-008", version: 1, topic: "pt", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nclex-pn-008", version: 1, topic: "pt", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client taking warfarin is reviewing discharge teaching. Which statement shows that further teaching is needed?",
       choices: [
         { id: "a", text: "\"I'll keep my appointments for INR blood tests.\"", why: "Accurate understanding: INR monitoring guides dosing." },
@@ -131,7 +131,7 @@ export const nclexPn: QuestionBank = {
       misconception: "Choosing the vitamin K statement. Consistency, not avoidance, is the goal.",
     },
     {
-      id: "nclex-pn-009", version: 1, topic: "pt", difficulty: 1, kind: "numeric", source: "original", review: "draft",
+      id: "nclex-pn-009", version: 1, topic: "pt", difficulty: 1, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A client is prescribed 500 mg of a medication by mouth. Each tablet contains 250 mg. How many tablets should the nurse give?",
       answer: 2, tolerance: 0.001, unit: "tablets",
       explanation: "Divide the dose prescribed by the dose in each tablet.",
@@ -139,7 +139,7 @@ export const nclexPn: QuestionBank = {
       concept: "Oral dosage calculation", objective: "Calculate the number of tablets to give.",
     },
     {
-      id: "nclex-pn-010", version: 1, topic: "rrp", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nclex-pn-010", version: 1, topic: "rrp", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Four hours after surgery, which set of findings suggests the client may be bleeding internally and should be reported at once?",
       choices: [
         { id: "a", text: "Heart rate 118/min, blood pressure 88/56 mm Hg, cool clammy skin", why: "Correct. A rising heart rate, falling blood pressure and cool clammy skin are signs of hypovolaemic shock." },
@@ -152,7 +152,7 @@ export const nclexPn: QuestionBank = {
       concept: "Recognising hypovolaemic shock", objective: "Identify signs of post-operative haemorrhage.",
     },
     {
-      id: "nclex-pn-011", version: 1, topic: "rrp", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nclex-pn-011", version: 1, topic: "rrp", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client with diabetes is shaky and sweaty. The blood glucose is 52 mg/dL and the client is alert and able to swallow. What should the nurse do first?",
       choices: [
         { id: "a", text: "Give 15 g of a fast-acting carbohydrate, such as 4 oz (120 mL) of fruit juice", why: "Correct. For a conscious client who can swallow, give fast-acting carbohydrate, then recheck glucose in about 15 minutes." },
@@ -165,7 +165,7 @@ export const nclexPn: QuestionBank = {
       concept: "Managing hypoglycaemia", objective: "Treat hypoglycaemia in a conscious client.",
     },
     {
-      id: "nclex-pn-012", version: 1, topic: "pa", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "nclex-pn-012", version: 1, topic: "pa", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client with chronic obstructive pulmonary disease (COPD) is short of breath. Which position will most help the client breathe?",
       choices: [
         { id: "a", text: "Flat on the back", why: "Lying flat restricts chest expansion." },
@@ -178,7 +178,7 @@ export const nclexPn: QuestionBank = {
       concept: "Positioning for respiratory distress", objective: "Position a client with COPD to improve breathing.",
     },
     {
-      id: "nclex-pn-013", version: 1, topic: "pa", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "nclex-pn-013", version: 1, topic: "pa", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Ten minutes after an IV antibiotic is started, the client develops hives, wheezing and swelling of the lips. What is the nurse's first action?",
       choices: [
         { id: "a", text: "Stop the antibiotic infusion", why: "Correct. Stop exposure to the likely allergen immediately, then get help and support the airway according to protocol." },

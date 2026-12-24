@@ -20,7 +20,7 @@ export const cissp: QuestionBank = {
   ],
   questions: [
     {
-      id: "cissp-001", version: 1, topic: "d1", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "cissp-001", version: 1, topic: "d1", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "An asset is worth $200,000. A fire would destroy 25% of it, and a fire is expected once every 10 years. What is the annualised loss expectancy (ALE), in dollars?",
       answer: 5000, tolerance: 0.5, unit: "$",
       explanation: "ALE = single loss expectancy × annualised rate of occurrence.",
@@ -28,7 +28,7 @@ export const cissp: QuestionBank = {
       concept: "Quantitative risk analysis", objective: "Calculate risk using SLE, ARO and ALE.",
     },
     {
-      id: "cissp-002", version: 1, topic: "d1", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cissp-002", version: 1, topic: "d1", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Who is ultimately responsible for protecting an organisation's information assets?",
       choices: [
         { id: "a", text: "Senior management", why: "Correct. Accountability for security rests with senior management." },
@@ -41,7 +41,7 @@ export const cissp: QuestionBank = {
       concept: "Security accountability", objective: "Apply security governance principles.",
     },
     {
-      id: "cissp-003", version: 1, topic: "d2", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cissp-003", version: 1, topic: "d2", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Who is normally responsible for classifying data?",
       choices: [
         { id: "a", text: "The data owner", why: "Correct. Data owners decide classification and who can access the data." },
@@ -54,7 +54,7 @@ export const cissp: QuestionBank = {
       concept: "Data owner and custodian roles", objective: "Identify asset security roles.",
     },
     {
-      id: "cissp-004", version: 1, topic: "d3", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cissp-004", version: 1, topic: "d3", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which security model is mainly concerned with confidentiality, using \"no read up, no write down\" rules?",
       choices: [
         { id: "a", text: "Bell–LaPadula", why: "Correct. Bell–LaPadula enforces confidentiality." },
@@ -67,7 +67,7 @@ export const cissp: QuestionBank = {
       concept: "Formal security models", objective: "Compare security models.",
     },
     {
-      id: "cissp-005", version: 1, topic: "d4", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cissp-005", version: 1, topic: "d4", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "At which layer of the OSI model does TLS mainly protect data in transit, from the application's point of view?",
       choices: [
         { id: "a", text: "Between the transport and application layers", why: "Correct. TLS sits above TCP and secures application data." },
@@ -80,7 +80,7 @@ export const cissp: QuestionBank = {
       concept: "TLS and the OSI model", objective: "Apply network security concepts.",
     },
     {
-      id: "cissp-006", version: 1, topic: "d5", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cissp-006", version: 1, topic: "d5", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A user logs in with a password and a code from a phone app. Which factors are being used?",
       choices: [
         { id: "a", text: "Something you know and something you have", why: "Correct. The password is knowledge; the phone is possession." },
@@ -93,7 +93,7 @@ export const cissp: QuestionBank = {
       concept: "Authentication factor types", objective: "Apply identity and access management controls.",
     },
     {
-      id: "cissp-007", version: 1, topic: "d6", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cissp-007", version: 1, topic: "d6", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Before starting a penetration test, what is the most important thing to obtain?",
       choices: [
         { id: "a", text: "Written authorisation and an agreed scope from management", why: "Correct. Without written permission, testing may be illegal." },
@@ -106,7 +106,7 @@ export const cissp: QuestionBank = {
       concept: "Penetration test authorisation", objective: "Plan security assessments.",
     },
     {
-      id: "cissp-008", version: 1, topic: "d7", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cissp-008", version: 1, topic: "d7", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "During incident response, which step should come immediately after detecting and analysing an incident?",
       choices: [
         { id: "a", text: "Containment", why: "Correct. Contain the incident to limit damage before eradication and recovery." },
@@ -119,7 +119,7 @@ export const cissp: QuestionBank = {
       concept: "Incident response phases", objective: "Manage security incidents.",
     },
     {
-      id: "cissp-009", version: 1, topic: "d7", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cissp-009", version: 1, topic: "d7", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A business can tolerate losing at most 4 hours of data. Which metric describes this?",
       choices: [
         { id: "a", text: "Recovery point objective (RPO)", why: "Correct. RPO is the maximum acceptable data loss, measured in time." },
@@ -132,7 +132,7 @@ export const cissp: QuestionBank = {
       concept: "Recovery objectives", objective: "Apply business continuity concepts.",
     },
     {
-      id: "cissp-010", version: 1, topic: "d8", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cissp-010", version: 1, topic: "d8", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the most effective way to prevent SQL injection in a web application?",
       choices: [
         { id: "a", text: "Use parameterised queries (prepared statements)", why: "Correct. They separate code from data so input can't change the query." },

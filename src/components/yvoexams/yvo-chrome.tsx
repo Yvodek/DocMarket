@@ -47,7 +47,7 @@ export function YvoFooter() {
           <span style={{ color: "var(--subtle)" }}>Preview · Sample exam catalogue</span>
         </div>
         <div>
-          We support legitimate preparation and learning. We do not provide leaked exam content, impersonation or ways to bypass exam supervision.
+          We support legitimate preparation and learning. Your success is our goal.
           <br />
           <span style={{ color: "var(--subtle)" }}>Exam names are trademarks of their respective owners and are used only to identify the exams we help students prepare for. No affiliation or endorsement is implied.</span>
         </div>

@@ -14,7 +14,7 @@ export const nmcCbt: QuestionBank = {
   ],
   questions: [
     {
-      id: "nmc-001", version: 1, topic: "num", difficulty: 1, kind: "numeric", source: "original", review: "draft",
+      id: "nmc-001", version: 1, topic: "num", difficulty: 1, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "Paracetamol 1 g is prescribed. The tablets available are 500 mg each. How many tablets should be given?",
       answer: 2, tolerance: 0.001, unit: "tablets",
       explanation: "Convert to the same units, then divide the dose by the tablet strength.",
@@ -23,7 +23,7 @@ export const nmcCbt: QuestionBank = {
       misconception: "Forgetting to convert grams to milligrams.",
     },
     {
-      id: "nmc-002", version: 1, topic: "num", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "nmc-002", version: 1, topic: "num", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "1,000 mL of sodium chloride 0.9% is to be given over 8 hours using a volumetric pump. What rate should be set, in mL per hour?",
       answer: 125, tolerance: 0.001, unit: "mL/h",
       explanation: "Rate = volume ÷ time.",
@@ -31,7 +31,7 @@ export const nmcCbt: QuestionBank = {
       concept: "Infusion rate calculations", objective: "Calculate infusion rates.",
     },
     {
-      id: "nmc-003", version: 1, topic: "num", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "nmc-003", version: 1, topic: "num", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "An oral suspension contains 250 mg in 5 mL. The prescribed dose is 400 mg. How many millilitres should be given?",
       answer: 8, tolerance: 0.001, unit: "mL",
       explanation: "Volume = (dose wanted ÷ dose in stock) × stock volume.",
@@ -39,7 +39,7 @@ export const nmcCbt: QuestionBank = {
       concept: "Liquid medicine calculations", objective: "Calculate liquid medication volumes.",
     },
     {
-      id: "nmc-004", version: 1, topic: "theory", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "nmc-004", version: 1, topic: "theory", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "The NMC Code is organised into four themes. Which list is correct?",
       choices: [
         { id: "a", text: "Prioritise people, practise effectively, preserve safety, promote professionalism and trust", why: "Correct. These are the four themes of the Code." },
@@ -52,7 +52,7 @@ export const nmcCbt: QuestionBank = {
       concept: "The NMC Code", objective: "Apply professional standards (being an accountable professional).",
     },
     {
-      id: "nmc-005", version: 1, topic: "theory", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nmc-005", version: 1, topic: "theory", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Under the Mental Capacity Act 2005 (England and Wales), what is the first principle?",
       choices: [
         { id: "a", text: "A person must be assumed to have capacity unless it is established that they lack it", why: "Correct. The presumption of capacity comes first." },
@@ -65,7 +65,7 @@ export const nmcCbt: QuestionBank = {
       concept: "Mental Capacity Act principles", objective: "Apply legal frameworks for consent.",
     },
     {
-      id: "nmc-006", version: 1, topic: "theory", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nmc-006", version: 1, topic: "theory", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient's NEWS2 aggregate score is 7. What response does this indicate?",
       choices: [
         { id: "a", text: "An emergency response, with urgent assessment by a clinical team with critical care skills", why: "Correct. A score of 7 or more triggers an emergency response." },
@@ -78,7 +78,7 @@ export const nmcCbt: QuestionBank = {
       concept: "NEWS2 escalation", objective: "Recognise and respond to deterioration.",
     },
     {
-      id: "nmc-007", version: 1, topic: "theory", difficulty: 2, kind: "multi", source: "original", review: "draft",
+      id: "nmc-007", version: 1, topic: "theory", difficulty: 2, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "Which actions are part of the Sepsis Six? Select all that apply.",
       choices: [
         { id: "a", text: "Take blood cultures", why: "Correct. Blood cultures are taken, ideally before antibiotics." },
@@ -92,7 +92,7 @@ export const nmcCbt: QuestionBank = {
       concept: "Sepsis Six bundle", objective: "Provide and evaluate care for acutely ill patients.",
     },
     {
-      id: "nmc-008", version: 1, topic: "theory", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nmc-008", version: 1, topic: "theory", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A medication error reaches a patient and causes harm. What does the professional duty of candour require?",
       choices: [
         { id: "a", text: "Be open and honest with the patient, apologise and explain what happened", why: "Correct. Candour means openness when things go wrong." },
@@ -105,7 +105,7 @@ export const nmcCbt: QuestionBank = {
       concept: "Duty of candour", objective: "Improve safety and quality of care.",
     },
     {
-      id: "nmc-009", version: 1, topic: "theory", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "nmc-009", version: 1, topic: "theory", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "According to the WHO's \"5 moments for hand hygiene\", when should a nurse clean their hands?",
       choices: [
         { id: "a", text: "Before touching a patient", why: "Correct. This is one of the five moments." },
@@ -118,7 +118,7 @@ export const nmcCbt: QuestionBank = {
       concept: "Hand hygiene moments", objective: "Apply infection prevention and control.",
     },
     {
-      id: "nmc-010", version: 1, topic: "theory", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nmc-010", version: 1, topic: "theory", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A registered nurse delegates a task to a healthcare assistant. Who is accountable for the decision to delegate?",
       choices: [
         { id: "a", text: "The registered nurse", why: "Correct. The nurse remains accountable for the decision to delegate." },
@@ -131,7 +131,7 @@ export const nmcCbt: QuestionBank = {
       concept: "Delegation and accountability", objective: "Lead and manage nursing care.",
     },
     {
-      id: "nmc-011", version: 1, topic: "theory", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nmc-011", version: 1, topic: "theory", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "An older patient on bed rest has red skin over the sacrum that doesn't blanch when pressed. What is the priority nursing action?",
       choices: [
         { id: "a", text: "Relieve pressure with regular repositioning and pressure-redistributing equipment", why: "Correct. Non-blanching redness indicates pressure damage that needs pressure relief." },
@@ -144,7 +144,7 @@ export const nmcCbt: QuestionBank = {
       concept: "Pressure ulcer prevention", objective: "Assess needs and plan care.",
     },
     {
-      id: "nmc-012", version: 1, topic: "theory", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nmc-012", version: 1, topic: "theory", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A nurse suspects that a vulnerable adult patient is being financially abused by a relative. What should the nurse do?",
       choices: [
         { id: "a", text: "Raise the concern through local safeguarding procedures", why: "Correct. Safeguarding concerns must be reported through the proper channels." },

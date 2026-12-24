@@ -25,7 +25,7 @@ export const cma: QuestionBank = {
   ],
   questions: [
     {
-      id: "cma-001", version: 1, topic: "efrd", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cma-001", version: 1, topic: "efrd", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which financial statement reports a company's financial position at a specific point in time?",
       choices: [
         { id: "a", text: "The balance sheet (statement of financial position)", why: "Correct. It shows assets, liabilities and equity at a point in time." },
@@ -38,7 +38,7 @@ export const cma: QuestionBank = {
       concept: "Financial statement purposes", objective: "Identify the purpose of each financial statement.",
     },
     {
-      id: "cma-002", version: 1, topic: "pbf", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "cma-002", version: 1, topic: "pbf", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A company expects to sell 10,000 units. It wants 2,000 units in ending inventory and has 1,500 units in beginning inventory. How many units should it produce?",
       answer: 10500, tolerance: 0.001, unit: "units",
       explanation: "Production = sales + desired ending inventory − beginning inventory.",
@@ -46,7 +46,7 @@ export const cma: QuestionBank = {
       concept: "Production budget", objective: "Prepare a production budget.",
     },
     {
-      id: "cma-003", version: 1, topic: "perf", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cma-003", version: 1, topic: "perf", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A flexible budget differs from a static budget because it",
       choices: [
         { id: "a", text: "adjusts budgeted costs to the actual level of activity", why: "Correct. A flexible budget restates the budget for actual output, which makes variances more meaningful." },
@@ -59,7 +59,7 @@ export const cma: QuestionBank = {
       concept: "Flexible budgets", objective: "Use flexible budgets in performance analysis.",
     },
     {
-      id: "cma-004", version: 1, topic: "cost", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "cma-004", version: 1, topic: "cost", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A product sells for $50, with variable costs of $30 per unit. Fixed costs are $40,000. What is the breakeven point in units?",
       answer: 2000, tolerance: 0.001, unit: "units",
       explanation: "Breakeven units = fixed costs ÷ contribution margin per unit.",
@@ -67,7 +67,7 @@ export const cma: QuestionBank = {
       concept: "Breakeven analysis", objective: "Calculate the breakeven point.",
     },
     {
-      id: "cma-005", version: 1, topic: "ic", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cma-005", version: 1, topic: "ic", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A monthly bank reconciliation prepared by someone independent of cash handling is mainly what type of control?",
       choices: [
         { id: "a", text: "Detective", why: "Correct. It identifies errors or irregularities after they occur." },
@@ -80,7 +80,7 @@ export const cma: QuestionBank = {
       concept: "Types of internal controls", objective: "Classify internal controls.",
     },
     {
-      id: "cma-006", version: 1, topic: "tech", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cma-006", version: 1, topic: "tech", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which type of analytics answers the question \"What is likely to happen?\"",
       choices: [
         { id: "a", text: "Predictive analytics", why: "Correct. It uses data and models to forecast outcomes." },
@@ -93,7 +93,7 @@ export const cma: QuestionBank = {
       concept: "Types of data analytics", objective: "Distinguish analytics types.",
     },
     {
-      id: "cma-007", version: 1, topic: "fsa", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "cma-007", version: 1, topic: "fsa", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A company has total debt of $300,000 and total equity of $600,000. What is its debt-to-equity ratio?",
       answer: 0.5, tolerance: 0.001, unit: "",
       explanation: "Debt-to-equity = total debt ÷ total equity.",
@@ -101,7 +101,7 @@ export const cma: QuestionBank = {
       concept: "Leverage ratios", objective: "Calculate solvency ratios.",
     },
     {
-      id: "cma-008", version: 1, topic: "cf", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cma-008", version: 1, topic: "cf", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Why is the after-tax cost of debt usually lower than its pre-tax cost?",
       choices: [
         { id: "a", text: "Interest expense is generally tax-deductible", why: "Correct. After-tax cost = pre-tax rate × (1 − tax rate)." },
@@ -114,7 +114,7 @@ export const cma: QuestionBank = {
       concept: "Cost of debt", objective: "Calculate the cost of capital components.",
     },
     {
-      id: "cma-009", version: 1, topic: "bda", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cma-009", version: 1, topic: "bda", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A company has spare capacity and receives a one-off special order below its normal price but above its variable cost per unit. Ignoring other factors, what should it do?",
       choices: [
         { id: "a", text: "Accept the order, because it adds to contribution margin", why: "Correct. With spare capacity, fixed costs don't change, so any price above variable cost increases profit." },
@@ -127,7 +127,7 @@ export const cma: QuestionBank = {
       concept: "Special order decisions", objective: "Apply relevant costing.",
     },
     {
-      id: "cma-010", version: 1, topic: "erm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cma-010", version: 1, topic: "erm", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A company buys insurance against fire damage. Which risk response is this?",
       choices: [
         { id: "a", text: "Risk transfer (sharing)", why: "Correct. Insurance shifts the financial impact to the insurer." },
@@ -140,7 +140,7 @@ export const cma: QuestionBank = {
       concept: "Risk responses", objective: "Select risk response strategies.",
     },
     {
-      id: "cma-011", version: 1, topic: "cid", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "cma-011", version: 1, topic: "cid", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A project costs $60,000 and produces equal annual cash inflows of $15,000. What is its payback period, in years?",
       answer: 4, tolerance: 0.001, unit: "years",
       explanation: "Payback = initial investment ÷ annual cash inflow (for equal inflows).",
@@ -149,7 +149,7 @@ export const cma: QuestionBank = {
       misconception: "Treating payback as a measure of profitability; it ignores cash flows after payback and the time value of money.",
     },
     {
-      id: "cma-012", version: 1, topic: "ethics", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cma-012", version: 1, topic: "ethics", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A management accountant is pressured by a manager to delay recording expenses so quarterly targets are met. What is the most appropriate first step?",
       choices: [
         { id: "a", text: "Follow the organisation's policies for resolving ethical conflicts, starting with an appropriate supervisor not involved", why: "Correct. Raising the issue through proper internal channels is the right first step." },

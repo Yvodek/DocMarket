@@ -15,7 +15,7 @@ export const cpnre: QuestionBank = {
   ],
   questions: [
     {
-      id: "cpnre-001", version: 1, topic: "pel", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpnre-001", version: 1, topic: "pel", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A practical nurse is asked by a manager to perform a procedure the nurse has never been taught and that is outside their scope of practice. What should the nurse do first?",
       choices: [
         { id: "a", text: "Decline to perform it, explain why, and help find a qualified team member", why: "Correct. Nurses must practise within their own competence and scope, and still support client safety." },
@@ -28,7 +28,7 @@ export const cpnre: QuestionBank = {
       concept: "Scope of practice and accountability", objective: "Practise within personal competence and legislated scope.",
     },
     {
-      id: "cpnre-002", version: 1, topic: "pel", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpnre-002", version: 1, topic: "pel", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client's neighbour phones the unit and asks how the client is recovering after surgery. What is the most appropriate response?",
       choices: [
         { id: "a", text: "Explain that you can't share information and offer to pass on a message to the client", why: "Correct. This protects privacy while still respecting the caller and the client." },
@@ -41,7 +41,7 @@ export const cpnre: QuestionBank = {
       concept: "Confidentiality and privacy", objective: "Protect client privacy in line with legislation and ethics.",
     },
     {
-      id: "cpnre-003", version: 1, topic: "pel", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "cpnre-003", version: 1, topic: "pel", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A practical nurse gives a medication to the wrong client. The client shows no adverse effects. What should the nurse do?",
       choices: [
         { id: "a", text: "Assess the client, notify the appropriate team members, and document and report the error according to policy", why: "Correct. Client safety comes first, followed by honest disclosure and reporting." },
@@ -54,7 +54,7 @@ export const cpnre: QuestionBank = {
       concept: "Medication error reporting", objective: "Respond to errors honestly and safely.",
     },
     {
-      id: "cpnre-004", version: 1, topic: "found", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "cpnre-004", version: 1, topic: "found", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A client is ordered acetaminophen 650 mg orally. The tablets available contain 325 mg each. How many tablets should be given?",
       answer: 2, tolerance: 0.001, unit: "tablets",
       explanation: "Divide the ordered dose by the strength of one tablet.",
@@ -62,7 +62,7 @@ export const cpnre: QuestionBank = {
       concept: "Medication dose calculations", objective: "Calculate medication doses accurately.",
     },
     {
-      id: "cpnre-005", version: 1, topic: "found", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpnre-005", version: 1, topic: "found", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "An older adult who had hip surgery yesterday is suddenly confused and agitated tonight, having been alert this morning. What should the nurse do first?",
       choices: [
         { id: "a", text: "Assess vital signs, oxygen saturation, pain and other possible causes, and report the change", why: "Correct. Sudden confusion may be delirium from a treatable cause such as hypoxia, infection or pain." },
@@ -75,7 +75,7 @@ export const cpnre: QuestionBank = {
       concept: "Recognising delirium", objective: "Assess and respond to acute changes in client condition.",
     },
     {
-      id: "cpnre-006", version: 1, topic: "found", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpnre-006", version: 1, topic: "found", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which client is at the greatest risk of developing a pressure injury?",
       choices: [
         { id: "a", text: "An 85-year-old client who is immobile, incontinent and eating poorly", why: "Correct. Immobility, moisture and poor nutrition are major risk factors." },
@@ -88,7 +88,7 @@ export const cpnre: QuestionBank = {
       concept: "Pressure injury risk", objective: "Identify clients at risk and plan preventive care.",
     },
     {
-      id: "cpnre-007", version: 1, topic: "found", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpnre-007", version: 1, topic: "found", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client with type 1 diabetes is sweaty, shaky and anxious before lunch. The capillary blood glucose is 3.2 mmol/L and the client is alert and able to swallow. What should the nurse give first?",
       choices: [
         { id: "a", text: "15 g of fast-acting carbohydrate, such as juice or glucose tablets, and recheck in 15 minutes", why: "Correct. This is the standard initial treatment for mild hypoglycemia in an alert client." },
@@ -101,7 +101,7 @@ export const cpnre: QuestionBank = {
       concept: "Hypoglycemia management", objective: "Implement interventions for altered blood glucose.",
     },
     {
-      id: "cpnre-008", version: 1, topic: "found", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "cpnre-008", version: 1, topic: "found", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the single most effective way for a nurse to prevent the spread of infection between clients?",
       choices: [
         { id: "a", text: "Hand hygiene at the right moments", why: "Correct. Hand hygiene is the most important infection prevention measure." },
@@ -114,7 +114,7 @@ export const cpnre: QuestionBank = {
       concept: "Infection prevention and control", objective: "Apply routine practices to prevent infection.",
     },
     {
-      id: "cpnre-009", version: 1, topic: "found", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "cpnre-009", version: 1, topic: "found", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client receiving an IV antibiotic suddenly develops hives, wheezing and throat tightness. What should the nurse do first?",
       choices: [
         { id: "a", text: "Stop the infusion and call for urgent help", why: "Correct. Removing the cause and getting emergency help are the first priorities in suspected anaphylaxis." },
@@ -127,7 +127,7 @@ export const cpnre: QuestionBank = {
       concept: "Anaphylaxis response", objective: "Respond to life-threatening changes in condition.",
     },
     {
-      id: "cpnre-010", version: 1, topic: "found", difficulty: 2, kind: "multi", source: "original", review: "draft",
+      id: "cpnre-010", version: 1, topic: "found", difficulty: 2, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "A client is at risk of falls. Which TWO interventions are most appropriate? Select two.",
       choices: [
         { id: "a", text: "Keep the bed in the lowest position with the brakes on", why: "Correct. This reduces injury if the client gets up or falls." },
@@ -141,7 +141,7 @@ export const cpnre: QuestionBank = {
       concept: "Falls prevention", objective: "Implement safety measures for clients at risk of falls.",
     },
     {
-      id: "cpnre-011", version: 1, topic: "collab", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpnre-011", version: 1, topic: "collab", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A practical nurse is caring for a client whose condition is becoming unstable and less predictable. What is the most appropriate action?",
       choices: [
         { id: "a", text: "Consult and collaborate with a registered nurse or other appropriate provider about the client's care", why: "Correct. As client complexity rises, practical nurses consult and may transfer care where needed." },
@@ -154,7 +154,7 @@ export const cpnre: QuestionBank = {
       concept: "Consultation and collaboration", objective: "Collaborate with the health care team as client needs change.",
     },
     {
-      id: "cpnre-012", version: 1, topic: "collab", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "cpnre-012", version: 1, topic: "collab", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A nurse is giving a handover report to the next shift. Which approach best supports safe communication?",
       choices: [
         { id: "a", text: "A structured format such as SBAR, with a chance to ask questions", why: "Correct. Structured handover reduces missed information." },

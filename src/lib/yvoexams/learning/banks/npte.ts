@@ -19,7 +19,7 @@ export const npte: QuestionBank = {
   ],
   questions: [
     {
-      id: "npte-001", version: 1, topic: "msk", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "npte-001", version: 1, topic: "msk", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient with knee pain after a twisting injury has a positive Lachman test. Which structure is most likely injured?",
       choices: [
         { id: "a", text: "Anterior cruciate ligament", why: "Correct. The Lachman test assesses anterior tibial translation, a sign of ACL injury." },
@@ -32,7 +32,7 @@ export const npte: QuestionBank = {
       concept: "Knee special tests", objective: "Interpret musculoskeletal examination findings.",
     },
     {
-      id: "npte-002", version: 1, topic: "msk", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "npte-002", version: 1, topic: "msk", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In the early (acute) phase after an ankle sprain, which intervention is most appropriate?",
       choices: [
         { id: "a", text: "Protection, relative rest and gentle pain-free range of motion", why: "Correct. Early care protects healing tissue while keeping pain-free motion." },
@@ -45,7 +45,7 @@ export const npte: QuestionBank = {
       concept: "Tissue healing phases", objective: "Select interventions by healing stage.",
     },
     {
-      id: "npte-003", version: 1, topic: "msk", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "npte-003", version: 1, topic: "msk", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient has pain over the lateral epicondyle that worsens with resisted wrist extension. What is the most likely condition?",
       choices: [
         { id: "a", text: "Lateral epicondylalgia (tennis elbow)", why: "Correct. Pain over the lateral epicondyle with resisted wrist extension is characteristic." },
@@ -58,7 +58,7 @@ export const npte: QuestionBank = {
       concept: "Elbow conditions", objective: "Identify a musculoskeletal diagnosis.",
     },
     {
-      id: "npte-004", version: 1, topic: "neuro", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "npte-004", version: 1, topic: "neuro", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient after a stroke has spasticity, hyperreflexia and a positive Babinski sign. Where is the lesion most likely?",
       choices: [
         { id: "a", text: "Upper motor neuron", why: "Correct. Spasticity, hyperreflexia and a positive Babinski are upper motor neuron signs." },
@@ -71,7 +71,7 @@ export const npte: QuestionBank = {
       concept: "UMN vs LMN signs", objective: "Localise neurological lesions.",
     },
     {
-      id: "npte-005", version: 1, topic: "neuro", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "npte-005", version: 1, topic: "neuro", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient with Parkinson disease has a shuffling, festinating gait. Which strategy is commonly used to improve gait?",
       choices: [
         { id: "a", text: "External cues, such as rhythmic auditory cues or visual floor markers", why: "Correct. External cueing can improve stride length and gait initiation in Parkinson disease." },
@@ -84,7 +84,7 @@ export const npte: QuestionBank = {
       concept: "Parkinson gait interventions", objective: "Select neurological interventions.",
     },
     {
-      id: "npte-006", version: 1, topic: "neuro", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "npte-006", version: 1, topic: "neuro", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A complete spinal cord injury at C6 most likely preserves which function?",
       choices: [
         { id: "a", text: "Wrist extension", why: "Correct. C6 innervates the wrist extensors, enabling tenodesis grasp." },
@@ -97,7 +97,7 @@ export const npte: QuestionBank = {
       concept: "Spinal cord injury levels", objective: "Predict function from injury level.",
     },
     {
-      id: "npte-007", version: 1, topic: "cp", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "npte-007", version: 1, topic: "cp", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "During exercise, a patient's systolic blood pressure falls as workload increases. What should the therapist do?",
       choices: [
         { id: "a", text: "Stop the exercise and monitor the patient", why: "Correct. A drop in systolic pressure with increasing workload is an abnormal response and an indication to stop." },
@@ -110,7 +110,7 @@ export const npte: QuestionBank = {
       concept: "Exercise response monitoring", objective: "Recognise indications to stop exercise.",
     },
     {
-      id: "npte-008", version: 1, topic: "cp", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "npte-008", version: 1, topic: "cp", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which breathing technique is commonly taught to patients with COPD to reduce dyspnoea?",
       choices: [
         { id: "a", text: "Pursed-lip breathing", why: "Correct. It slows breathing and may reduce air trapping and breathlessness." },
@@ -123,7 +123,7 @@ export const npte: QuestionBank = {
       concept: "COPD breathing strategies", objective: "Select pulmonary interventions.",
     },
     {
-      id: "npte-009", version: 1, topic: "integ", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "npte-009", version: 1, topic: "integ", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A pressure injury shows full-thickness skin loss with visible fat, but no exposed bone, tendon or muscle. What stage is it?",
       choices: [
         { id: "a", text: "Stage 3", why: "Correct. Full-thickness skin loss with visible adipose tissue, without exposed deeper structures, is stage 3." },
@@ -136,7 +136,7 @@ export const npte: QuestionBank = {
       concept: "Pressure injury staging", objective: "Classify integumentary wounds.",
     },
     {
-      id: "npte-010", version: 1, topic: "other", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "npte-010", version: 1, topic: "other", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient with type 1 diabetes plans to exercise and has a pre-exercise blood glucose of 80 mg/dL. What is the most appropriate action?",
       choices: [
         { id: "a", text: "Have the patient eat a carbohydrate snack before exercising", why: "Correct. Low-normal glucose before exercise risks hypoglycaemia, so a carbohydrate snack is recommended." },
@@ -149,7 +149,7 @@ export const npte: QuestionBank = {
       concept: "Exercise and diabetes", objective: "Apply precautions for metabolic conditions.",
     },
     {
-      id: "npte-011", version: 1, topic: "other", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "npte-011", version: 1, topic: "other", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which intervention is a core component of complete decongestive therapy for lymphoedema?",
       choices: [
         { id: "a", text: "Manual lymphatic drainage with compression bandaging", why: "Correct. MLD and compression are central to complete decongestive therapy." },
@@ -162,7 +162,7 @@ export const npte: QuestionBank = {
       concept: "Lymphoedema management", objective: "Select lymphatic interventions.",
     },
     {
-      id: "npte-012", version: 1, topic: "non", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "npte-012", version: 1, topic: "non", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient with a recently fractured, non-weight-bearing left leg is learning to go up stairs with crutches. What is the correct sequence?",
       choices: [
         { id: "a", text: "Unaffected leg first, then crutches and the affected leg", why: "Correct. 'Up with the good': the stronger leg leads going up." },
@@ -175,7 +175,7 @@ export const npte: QuestionBank = {
       concept: "Crutch gait on stairs", objective: "Teach safe assistive device use.",
     },
     {
-      id: "npte-013", version: 1, topic: "non", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "npte-013", version: 1, topic: "non", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which is a contraindication to therapeutic ultrasound?",
       choices: [
         { id: "a", text: "Directly over a known malignancy", why: "Correct. Ultrasound over a malignancy is contraindicated." },
@@ -188,7 +188,7 @@ export const npte: QuestionBank = {
       concept: "Modality contraindications", objective: "Apply modality safety rules.",
     },
     {
-      id: "npte-014", version: 1, topic: "non", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "npte-014", version: 1, topic: "non", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A therapist wants to know whether a new intervention works better than standard care. Which study design gives the strongest single-study evidence?",
       choices: [
         { id: "a", text: "A randomised controlled trial", why: "Correct. Randomisation reduces bias in comparing interventions." },

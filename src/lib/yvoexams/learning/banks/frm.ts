@@ -23,7 +23,7 @@ export const frm: QuestionBank = {
   ],
   questions: [
     {
-      id: "frm-001", version: 1, topic: "found", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "frm-001", version: 1, topic: "found", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which describes the role of a firm's risk appetite statement?",
       choices: [
         { id: "a", text: "It sets out the types and amount of risk the firm is willing to take to meet its objectives", why: "Correct. Risk appetite guides decisions and limits across the firm." },
@@ -36,7 +36,7 @@ export const frm: QuestionBank = {
       concept: "Risk appetite and governance", objective: "Describe risk governance concepts.",
     },
     {
-      id: "frm-002", version: 1, topic: "quant", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "frm-002", version: 1, topic: "quant", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A portfolio's daily returns are normally distributed with mean 0 and standard deviation 2%. Using z = 1.645, what is the one-day 95% VaR as a percentage of the portfolio's value?",
       answer: 3.29, tolerance: 0.01, unit: "%",
       explanation: "Parametric VaR (mean 0) = z × σ.",
@@ -44,7 +44,7 @@ export const frm: QuestionBank = {
       concept: "Parametric value at risk", objective: "Calculate parametric VaR.",
     },
     {
-      id: "frm-003", version: 1, topic: "quant", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "frm-003", version: 1, topic: "quant", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In a linear regression, what does an R² of 0.80 indicate?",
       choices: [
         { id: "a", text: "80% of the variation in the dependent variable is explained by the model", why: "Correct. R² measures the share of variation explained." },
@@ -57,7 +57,7 @@ export const frm: QuestionBank = {
       concept: "Regression R-squared", objective: "Interpret regression output.",
     },
     {
-      id: "frm-004", version: 1, topic: "markets", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "frm-004", version: 1, topic: "markets", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A company that will receive euros in six months and wants to lock in today's exchange rate would most directly use which instrument?",
       choices: [
         { id: "a", text: "A forward contract to sell euros", why: "Correct. A forward fixes the rate for a future exchange, hedging the receivable." },
@@ -70,7 +70,7 @@ export const frm: QuestionBank = {
       concept: "Currency hedging with forwards", objective: "Select a hedging instrument.",
     },
     {
-      id: "frm-005", version: 1, topic: "valuation", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "frm-005", version: 1, topic: "valuation", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A bond has a modified duration of 6. If its yield rises by 0.5 percentage points, what is the approximate percentage change in its price? (Enter a negative number for a fall.)",
       answer: -3, tolerance: 0.001, unit: "%",
       explanation: "Approximate price change ≈ −modified duration × change in yield.",
@@ -78,7 +78,7 @@ export const frm: QuestionBank = {
       concept: "Modified duration", objective: "Estimate bond price sensitivity.",
     },
     {
-      id: "frm-006", version: 1, topic: "valuation", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "frm-006", version: 1, topic: "valuation", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Under put–call parity for European options on a non-dividend stock, which relationship holds?",
       choices: [
         { id: "a", text: "Call − Put = Stock price − PV(strike)", why: "Correct. A long call plus PV(strike) replicates a long put plus the stock." },
@@ -91,7 +91,7 @@ export const frm: QuestionBank = {
       concept: "Put–call parity", objective: "Apply option pricing relationships.",
     },
     {
-      id: "frm-007", version: 1, topic: "market", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "frm-007", version: 1, topic: "market", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is a key advantage of expected shortfall (ES) over VaR?",
       choices: [
         { id: "a", text: "ES considers the size of losses beyond the VaR threshold", why: "Correct. ES averages tail losses, capturing their severity, and is subadditive." },
@@ -104,7 +104,7 @@ export const frm: QuestionBank = {
       concept: "Expected shortfall vs VaR", objective: "Compare market risk measures.",
     },
     {
-      id: "frm-008", version: 1, topic: "credit", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "frm-008", version: 1, topic: "credit", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A loan has an exposure at default of $1,000,000, a probability of default of 2% and a loss given default of 40%. What is the expected loss, in dollars?",
       answer: 8000, tolerance: 0.001, unit: "$",
       explanation: "Expected loss = PD × LGD × EAD.",
@@ -112,7 +112,7 @@ export const frm: QuestionBank = {
       concept: "Expected credit loss", objective: "Calculate expected loss.",
     },
     {
-      id: "frm-009", version: 1, topic: "oprisk", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "frm-009", version: 1, topic: "oprisk", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which is an example of operational risk?",
       choices: [
         { id: "a", text: "Losses from a failed internal process or system outage", why: "Correct. Operational risk arises from inadequate or failed processes, people and systems, or external events." },
@@ -125,7 +125,7 @@ export const frm: QuestionBank = {
       concept: "Defining operational risk", objective: "Classify risk types.",
     },
     {
-      id: "frm-010", version: 1, topic: "liquidity", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "frm-010", version: 1, topic: "liquidity", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is funding liquidity risk?",
       choices: [
         { id: "a", text: "The risk that a firm can't meet its cash obligations as they fall due", why: "Correct. Funding liquidity risk is about the ability to raise cash to meet obligations." },
@@ -138,7 +138,7 @@ export const frm: QuestionBank = {
       concept: "Funding liquidity risk", objective: "Define liquidity risk types.",
     },
     {
-      id: "frm-011", version: 1, topic: "invest", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "frm-011", version: 1, topic: "invest", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A portfolio returned 9% with a standard deviation of 15%. The risk-free rate is 3%. What is its Sharpe ratio?",
       choices: [
         { id: "a", text: "0.40", why: "Correct. (9% − 3%) ÷ 15% = 0.40." },
@@ -152,7 +152,7 @@ export const frm: QuestionBank = {
       concept: "Sharpe ratio", objective: "Measure risk-adjusted performance.",
     },
     {
-      id: "frm-012", version: 1, topic: "current", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "frm-012", version: 1, topic: "current", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Why do risk managers increasingly assess climate-related financial risk?",
       choices: [
         { id: "a", text: "Physical and transition risks from climate change can affect asset values, credit quality and operations", why: "Correct. Climate risk can feed through to market, credit and operational risk." },

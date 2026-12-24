@@ -20,7 +20,7 @@ export const sat: QuestionBank = {
   ],
   questions: [
     {
-      id: "sat-001", version: 1, topic: "info", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sat-001", version: 1, topic: "info", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"Honeybees perform a 'waggle dance' to tell other bees where food is. In experiments, researchers moved feeders farther from the hive and found that the duration of the dance's waggle phase increased.\" Which choice best states a conclusion supported by the text?",
       choices: [
         { id: "a", text: "The length of the waggle phase is related to the distance to the food.", why: "Correct. Moving the feeder farther away made the waggle phase longer, which supports a link between the two." },
@@ -33,7 +33,7 @@ export const sat: QuestionBank = {
       concept: "Inferences from evidence", objective: "Draw a conclusion supported by a text.",
     },
     {
-      id: "sat-002", version: 1, topic: "info", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sat-002", version: 1, topic: "info", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A student claims that a city's new bike lanes increased cycling. Which finding, if true, would most directly support the claim?",
       choices: [
         { id: "a", text: "Daily bike counts on the streets with new lanes rose by 40% in the year after they opened, while counts on other streets were unchanged.", why: "Correct. It shows an increase where the lanes were added and no change elsewhere, which links the rise to the lanes." },
@@ -46,7 +46,7 @@ export const sat: QuestionBank = {
       concept: "Command of evidence", objective: "Select evidence that supports a claim.",
     },
     {
-      id: "sat-003", version: 1, topic: "craft", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sat-003", version: 1, topic: "craft", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"The committee's response was so ______ that no one could tell whether it supported the proposal or opposed it.\" Which choice completes the text with the most logical and precise word?",
       choices: [
         { id: "a", text: "ambiguous", why: "Correct. 'Ambiguous' means open to more than one interpretation, which explains why no one could tell its position." },
@@ -59,7 +59,7 @@ export const sat: QuestionBank = {
       concept: "Words in context", objective: "Choose the most precise word for the context.",
     },
     {
-      id: "sat-004", version: 1, topic: "craft", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "sat-004", version: 1, topic: "craft", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"Many people assume deserts are lifeless. In fact, after a rare rainfall, dormant seeds can sprout, flower and produce new seeds within a few weeks.\" Which choice best describes the function of the second sentence?",
       choices: [
         { id: "a", text: "It challenges an assumption stated in the first sentence.", why: "Correct. 'In fact' introduces evidence against the idea that deserts are lifeless." },
@@ -72,7 +72,7 @@ export const sat: QuestionBank = {
       concept: "Text structure and purpose", objective: "Describe the function of a sentence in a text.",
     },
     {
-      id: "sat-005", version: 1, topic: "expr", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sat-005", version: 1, topic: "expr", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"Solar panels have become much cheaper over the past decade. ______, more households are installing them.\" Which choice completes the text with the most logical transition?",
       choices: [
         { id: "a", text: "As a result", why: "Correct. Lower prices lead to more installations: a cause and its effect." },
@@ -85,7 +85,7 @@ export const sat: QuestionBank = {
       concept: "Transitions", objective: "Choose a logical transition.",
     },
     {
-      id: "sat-006", version: 1, topic: "expr", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "sat-006", version: 1, topic: "expr", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A student's notes: the Great Barrier Reef is the world's largest coral reef system; it is off the coast of Queensland, Australia; it can be seen from space. The student wants to emphasise the reef's size. Which choice best uses the notes?",
       choices: [
         { id: "a", text: "The world's largest coral reef system, the Great Barrier Reef is so vast that it can be seen from space.", why: "Correct. It combines 'largest' with 'seen from space' to emphasise size." },
@@ -98,7 +98,7 @@ export const sat: QuestionBank = {
       concept: "Rhetorical synthesis", objective: "Use information to meet a writing goal.",
     },
     {
-      id: "sat-007", version: 1, topic: "conv", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sat-007", version: 1, topic: "conv", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"The collection of rare manuscripts ______ kept in a climate-controlled room.\" Which choice conforms to the conventions of Standard English?",
       choices: [
         { id: "a", text: "is", why: "Correct. The subject is 'collection' (singular), so the verb is 'is'." },
@@ -111,7 +111,7 @@ export const sat: QuestionBank = {
       concept: "Subject–verb agreement", objective: "Apply subject–verb agreement.",
     },
     {
-      id: "sat-008", version: 1, topic: "conv", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sat-008", version: 1, topic: "conv", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"The museum's new exhibit features three artists ______ a painter, a sculptor and a photographer.\" Which choice conforms to the conventions of Standard English?",
       choices: [
         { id: "a", text: "artists:", why: "Correct. A colon can introduce a list that explains the preceding clause." },
@@ -124,7 +124,7 @@ export const sat: QuestionBank = {
       concept: "Punctuation: colons and semicolons", objective: "Use punctuation to join clauses and introduce lists.",
     },
     {
-      id: "sat-009", version: 1, topic: "alg", difficulty: 1, kind: "numeric", source: "original", review: "draft",
+      id: "sat-009", version: 1, topic: "alg", difficulty: 1, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "If 3x + 7 = 25, what is the value of x?",
       answer: 6, tolerance: 0.001, unit: "",
       explanation: "Undo the operations in reverse order.",
@@ -132,7 +132,7 @@ export const sat: QuestionBank = {
       concept: "Linear equations in one variable", objective: "Solve a linear equation.",
     },
     {
-      id: "sat-010", version: 1, topic: "alg", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sat-010", version: 1, topic: "alg", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A gym charges a $40 joining fee plus $25 per month. Which equation gives the total cost C, in dollars, for m months?",
       choices: [
         { id: "a", text: "C = 25m + 40", why: "Correct. $25 for each month, plus the one-time $40 fee." },
@@ -145,7 +145,7 @@ export const sat: QuestionBank = {
       concept: "Linear models", objective: "Write a linear equation from a context.",
     },
     {
-      id: "sat-011", version: 1, topic: "adv", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sat-011", version: 1, topic: "adv", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What are the solutions to x² − 5x + 6 = 0?",
       choices: [
         { id: "a", text: "x = 2 and x = 3", why: "Correct. x² − 5x + 6 = (x − 2)(x − 3), so x = 2 or x = 3." },
@@ -159,7 +159,7 @@ export const sat: QuestionBank = {
       concept: "Quadratic equations", objective: "Solve a quadratic by factoring.",
     },
     {
-      id: "sat-012", version: 1, topic: "adv", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "sat-012", version: 1, topic: "adv", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "f(x) = 2x² − 3. What is the value of f(4)?",
       answer: 29, tolerance: 0.001, unit: "",
       explanation: "Substitute 4 for x and follow the order of operations.",
@@ -168,7 +168,7 @@ export const sat: QuestionBank = {
       misconception: "Squaring 2 × 4 (getting 64) instead of squaring 4 first.",
     },
     {
-      id: "sat-013", version: 1, topic: "psda", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "sat-013", version: 1, topic: "psda", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A jacket costs $80. It is discounted by 25%. What is the sale price, in dollars?",
       answer: 60, tolerance: 0.001, unit: "dollars",
       explanation: "A 25% discount means you pay 75% of the price.",
@@ -176,7 +176,7 @@ export const sat: QuestionBank = {
       concept: "Percentages", objective: "Calculate a percentage decrease.",
     },
     {
-      id: "sat-014", version: 1, topic: "geo", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "sat-014", version: 1, topic: "geo", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A circle has a radius of 5. What is its area?",
       choices: [
         { id: "a", text: "25π", why: "Correct. Area = πr² = π × 5² = 25π." },

@@ -21,7 +21,7 @@ export const toefl: QuestionBank = {
   ],
   questions: [
     {
-      id: "toefl-001", version: 1, topic: "words", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "toefl-001", version: 1, topic: "words", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Complete the word: \"Plants conv___ sunlight into chemical energy through photosynthesis.\"",
       choices: [
         { id: "a", text: "ert (convert)", why: "Correct. 'Convert' means change from one form to another, which fits 'sunlight into chemical energy'." },
@@ -34,7 +34,7 @@ export const toefl: QuestionBank = {
       concept: "Word completion from context", objective: "Complete words using spelling and context clues.",
     },
     {
-      id: "toefl-002", version: 1, topic: "words", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "toefl-002", version: 1, topic: "words", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Complete the word: \"The results were not signif___, so the researchers could not draw firm conclusions.\"",
       choices: [
         { id: "a", text: "icant (significant)", why: "Correct. An adjective is needed after 'were not', and 'not significant' explains why no firm conclusions were possible." },
@@ -47,7 +47,7 @@ export const toefl: QuestionBank = {
       concept: "Word forms in context", objective: "Choose the correct word form from grammar clues.",
     },
     {
-      id: "toefl-003", version: 1, topic: "daily", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "toefl-003", version: 1, topic: "daily", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read: "${NOTICE}" What happens if a student arrives 20 minutes after their booking starts?`,
       choices: [
         { id: "a", text: "The room may already have been given to another student", why: "Correct. Rooms not claimed within 15 minutes are released." },
@@ -60,7 +60,7 @@ export const toefl: QuestionBank = {
       concept: "Detail in everyday texts", objective: "Locate specific information in a short practical text.",
     },
     {
-      id: "toefl-004", version: 1, topic: "daily", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "toefl-004", version: 1, topic: "daily", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read: "${NOTICE}" What is the main purpose of the notice?`,
       choices: [
         { id: "a", text: "To explain new rules for using the study rooms", why: "Correct. It announces online booking, a time limit and a release rule." },
@@ -73,7 +73,7 @@ export const toefl: QuestionBank = {
       concept: "Purpose of everyday texts", objective: "Identify the purpose of a practical text.",
     },
     {
-      id: "toefl-005", version: 1, topic: "academic", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "toefl-005", version: 1, topic: "academic", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read: "${PASSAGE}" According to the passage, what do the algae provide to corals?`,
       choices: [
         { id: "a", text: "Sugars produced by photosynthesis", why: "Correct. 'The algae supply sugars produced through photosynthesis.'" },
@@ -87,7 +87,7 @@ export const toefl: QuestionBank = {
       misconception: "Choosing the reversed relationship (option B).",
     },
     {
-      id: "toefl-006", version: 1, topic: "academic", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "toefl-006", version: 1, topic: "academic", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read: "${PASSAGE}" The word "persist" in the passage is closest in meaning to`,
       choices: [
         { id: "a", text: "continue", why: "Correct. If high temperatures 'persist', they continue for a long time." },
@@ -100,7 +100,7 @@ export const toefl: QuestionBank = {
       concept: "Vocabulary in context", objective: "Work out word meaning from context.",
     },
     {
-      id: "toefl-007", version: 1, topic: "academic", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "toefl-007", version: 1, topic: "academic", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read: "${PASSAGE}" What can be inferred about bleached corals?`,
       choices: [
         { id: "a", text: "They can survive if water temperatures return to normal fairly soon", why: "Correct. They 'are not dead' and starve only 'if high temperatures persist', which implies recovery is possible." },
@@ -113,7 +113,7 @@ export const toefl: QuestionBank = {
       concept: "Inference in academic texts", objective: "Draw a supported inference.",
     },
     {
-      id: "toefl-008", version: 1, topic: "build", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "toefl-008", version: 1, topic: "build", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Put the words in order to make a correct sentence answering \"Did you finish the report?\": [I / it / will / by / Friday / finish]",
       choices: [
         { id: "a", text: "I will finish it by Friday.", why: "Correct. Subject + modal + verb + object + time phrase is standard English word order." },
@@ -126,7 +126,7 @@ export const toefl: QuestionBank = {
       concept: "Sentence word order", objective: "Build grammatical sentences.",
     },
     {
-      id: "toefl-009", version: 1, topic: "build", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "toefl-009", version: 1, topic: "build", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Put the words in order to make a correct question: [know / do / you / the lab / opens / when]",
       choices: [
         { id: "a", text: "Do you know when the lab opens?", why: "Correct. In an embedded question, the part after 'when' uses statement order (the lab opens)." },
@@ -140,7 +140,7 @@ export const toefl: QuestionBank = {
       misconception: "Inverting the subject and verb inside an embedded question.",
     },
     {
-      id: "toefl-010", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "toefl-010", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "You are writing an email to a professor asking for an extension on an assignment. Which opening sentence is most appropriate?",
       choices: [
         { id: "a", text: "I am writing to ask whether I could have a short extension on Friday's assignment, as I have been unwell this week.", why: "Correct. It is polite, states the purpose clearly and gives a reason." },
@@ -153,7 +153,7 @@ export const toefl: QuestionBank = {
       concept: "Email register and purpose", objective: "Write a clear, appropriate email.",
     },
     {
-      id: "toefl-011", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "toefl-011", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In an online class discussion, the professor asks whether universities should require community service. Which response best contributes to the discussion?",
       choices: [
         { id: "a", text: "I think it should be encouraged but not required: required service can feel like a box to tick, whereas students who choose it, like my cousin who volunteers at a clinic, often stay involved for years.", why: "Correct. It takes a clear position, gives a reason and supports it with a specific example." },
@@ -166,7 +166,7 @@ export const toefl: QuestionBank = {
       concept: "Academic discussion writing", objective: "Contribute a supported opinion to a discussion.",
     },
     {
-      id: "toefl-012", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "toefl-012", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which sentence is grammatically correct?",
       choices: [
         { id: "a", text: "Each of the students has submitted a draft.", why: "Correct. The subject is 'each', which is singular, so the verb is 'has'." },

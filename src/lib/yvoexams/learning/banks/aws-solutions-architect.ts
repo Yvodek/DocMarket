@@ -16,7 +16,7 @@ export const awsSaa: QuestionBank = {
   ],
   questions: [
     {
-      id: "saa-001", version: 1, topic: "secure", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "saa-001", version: 1, topic: "secure", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "An application on Amazon EC2 needs to read objects from an S3 bucket. What is the most secure way to give it access?",
       choices: [
         { id: "a", text: "Attach an IAM role with the required S3 permissions to the EC2 instance", why: "Correct. Roles provide temporary credentials automatically, with no long-term keys to store or rotate." },
@@ -29,7 +29,7 @@ export const awsSaa: QuestionBank = {
       concept: "IAM roles for EC2", objective: "Grant applications secure access to AWS services.",
     },
     {
-      id: "saa-002", version: 1, topic: "secure", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "saa-002", version: 1, topic: "secure", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A company must encrypt S3 data at rest using keys it can control and audit, including rotation and usage logs. Which option meets this with the least operational overhead?",
       choices: [
         { id: "a", text: "Server-side encryption with AWS KMS keys (SSE-KMS)", why: "Correct. KMS gives key policies, rotation and an audit trail of key use, without managing encryption yourself." },
@@ -42,7 +42,7 @@ export const awsSaa: QuestionBank = {
       concept: "S3 encryption options", objective: "Choose an encryption approach that meets key-management requirements.",
     },
     {
-      id: "saa-003", version: 1, topic: "secure", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "saa-003", version: 1, topic: "secure", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A database in a private subnet should accept connections only from the application servers. What is the best way to allow this?",
       choices: [
         { id: "a", text: "Allow the database port in the database security group, with the application servers' security group as the source", why: "Correct. Referencing the app tier's security group allows only those instances, even as they scale." },
@@ -55,7 +55,7 @@ export const awsSaa: QuestionBank = {
       concept: "Security groups", objective: "Restrict network access between application tiers.",
     },
     {
-      id: "saa-004", version: 1, topic: "secure", difficulty: 1, kind: "multi", source: "original", review: "draft",
+      id: "saa-004", version: 1, topic: "secure", difficulty: 1, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "Which TWO actions improve the security of an AWS account's root user? Select all that apply.",
       choices: [
         { id: "a", text: "Enable multi-factor authentication (MFA) on the root user", why: "Correct. MFA protects the most privileged identity." },
@@ -69,7 +69,7 @@ export const awsSaa: QuestionBank = {
       concept: "Root user best practices", objective: "Apply security best practices to the root user.",
     },
     {
-      id: "saa-005", version: 1, topic: "resilient", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "saa-005", version: 1, topic: "resilient", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A production Amazon RDS database must fail over automatically if its Availability Zone has an outage. What should the architect configure?",
       choices: [
         { id: "a", text: "An RDS Multi-AZ deployment", why: "Correct. Multi-AZ keeps a standby in another AZ and fails over automatically." },
@@ -83,7 +83,7 @@ export const awsSaa: QuestionBank = {
       misconception: "Choosing read replicas for automatic failover. Their main purpose is scaling reads.",
     },
     {
-      id: "saa-006", version: 1, topic: "resilient", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "saa-006", version: 1, topic: "resilient", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "An order system's front end receives traffic spikes that overwhelm the processing tier, and orders are lost. Which change best decouples the tiers so no orders are lost?",
       choices: [
         { id: "a", text: "Send orders to an Amazon SQS queue that the processing tier polls", why: "Correct. The queue buffers spikes and holds messages until workers process them." },
@@ -96,7 +96,7 @@ export const awsSaa: QuestionBank = {
       concept: "Decoupling with Amazon SQS", objective: "Use queues to absorb load and improve resilience.",
     },
     {
-      id: "saa-007", version: 1, topic: "resilient", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "saa-007", version: 1, topic: "resilient", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A web application must keep running if one Availability Zone fails. Which design meets this?",
       choices: [
         { id: "a", text: "An Application Load Balancer in front of an Auto Scaling group spanning multiple AZs", why: "Correct. Instances in several AZs behind a load balancer keep serving if one AZ fails." },
@@ -109,7 +109,7 @@ export const awsSaa: QuestionBank = {
       concept: "Multi-AZ architectures", objective: "Design for Availability Zone failure.",
     },
     {
-      id: "saa-008", version: 1, topic: "perf", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "saa-008", version: 1, topic: "perf", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "An application repeatedly runs the same expensive database queries, causing high latency. Which service can reduce the load and latency most directly?",
       choices: [
         { id: "a", text: "Amazon ElastiCache as an in-memory cache", why: "Correct. Caching frequent query results serves them from memory with very low latency." },
@@ -122,7 +122,7 @@ export const awsSaa: QuestionBank = {
       concept: "Caching for read performance", objective: "Improve read performance with caching.",
     },
     {
-      id: "saa-009", version: 1, topic: "perf", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "saa-009", version: 1, topic: "perf", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Users around the world download static images and videos from an S3 bucket in one region and experience slow load times. What should be added?",
       choices: [
         { id: "a", text: "Amazon CloudFront in front of the bucket", why: "Correct. CloudFront caches content at edge locations close to users." },
@@ -135,7 +135,7 @@ export const awsSaa: QuestionBank = {
       concept: "Content delivery", objective: "Reduce latency for global users.",
     },
     {
-      id: "saa-010", version: 1, topic: "perf", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "saa-010", version: 1, topic: "perf", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A gaming application needs a managed NoSQL database with consistent single-digit-millisecond performance at any scale. Which service fits?",
       choices: [
         { id: "a", text: "Amazon DynamoDB", why: "Correct. DynamoDB is a managed key-value and document database designed for low latency at scale." },
@@ -148,7 +148,7 @@ export const awsSaa: QuestionBank = {
       concept: "Purpose-built databases", objective: "Choose a database for a high-scale, low-latency workload.",
     },
     {
-      id: "saa-011", version: 1, topic: "cost", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "saa-011", version: 1, topic: "cost", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Data is accessed only a few times a year, but must be available within milliseconds when needed. Which S3 storage class is most cost-effective?",
       choices: [
         { id: "a", text: "S3 Standard-Infrequent Access", why: "Correct. Lower storage cost for infrequently accessed data, with millisecond access." },
@@ -161,7 +161,7 @@ export const awsSaa: QuestionBank = {
       concept: "S3 storage classes", objective: "Pick a cost-effective storage class.",
     },
     {
-      id: "saa-012", version: 1, topic: "cost", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "saa-012", version: 1, topic: "cost", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A company runs a steady workload on EC2 all day, every day, and expects to for three years. Which purchasing option usually lowers cost the most while guaranteeing the capacity is available?",
       choices: [
         { id: "a", text: "A long-term commitment such as a Savings Plan or Reserved Instances", why: "Correct. Committing to steady usage for 1 or 3 years gives large discounts compared with On-Demand." },
@@ -174,7 +174,7 @@ export const awsSaa: QuestionBank = {
       concept: "EC2 purchasing options", objective: "Match workloads to purchasing options.",
     },
     {
-      id: "saa-013", version: 1, topic: "cost", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "saa-013", version: 1, topic: "cost", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Nightly batch jobs can be stopped and restarted without problems, and the deadline is flexible. Which EC2 option is most cost-effective?",
       choices: [
         { id: "a", text: "Spot Instances", why: "Correct. Interruption-tolerant, flexible workloads can use spare capacity at a steep discount." },

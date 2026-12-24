@@ -13,7 +13,7 @@ export const usmleStep3: QuestionBank = {
   ],
   questions: [
     {
-      id: "s3-001", version: 1, topic: "fip", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "s3-001", version: 1, topic: "fip", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "In a trial, 20% of patients in the control group and 15% in the treatment group have a stroke. What is the number needed to treat to prevent one stroke?",
       answer: 20, tolerance: 0.001, unit: "patients",
       explanation: "NNT = 1 ÷ absolute risk reduction.",
@@ -21,7 +21,7 @@ export const usmleStep3: QuestionBank = {
       concept: "Number needed to treat", objective: "Interpret clinical trial results.",
     },
     {
-      id: "s3-002", version: 1, topic: "fip", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s3-002", version: 1, topic: "fip", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "At what age does the US Preventive Services Task Force recommend average-risk adults start colorectal cancer screening?",
       choices: [
         { id: "a", text: "45", why: "Correct. The USPSTF lowered the starting age to 45 in 2021." },
@@ -34,7 +34,7 @@ export const usmleStep3: QuestionBank = {
       concept: "Colorectal cancer screening", objective: "Apply preventive care guidelines.",
     },
     {
-      id: "s3-003", version: 1, topic: "fip", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s3-003", version: 1, topic: "fip", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A study compares people with a rare disease with people without it, looking back at past exposures. Which measure of association is most appropriate?",
       choices: [
         { id: "a", text: "Odds ratio", why: "Correct. Case-control studies estimate the odds ratio." },
@@ -47,7 +47,7 @@ export const usmleStep3: QuestionBank = {
       concept: "Case-control study measures", objective: "Choose appropriate epidemiological measures.",
     },
     {
-      id: "s3-004", version: 1, topic: "fip", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s3-004", version: 1, topic: "fip", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is a type II error in hypothesis testing?",
       choices: [
         { id: "a", text: "Failing to reject a null hypothesis that is actually false", why: "Correct. This is a false negative." },
@@ -60,7 +60,7 @@ export const usmleStep3: QuestionBank = {
       concept: "Type I and type II errors", objective: "Interpret statistical results.",
     },
     {
-      id: "s3-005", version: 1, topic: "fip", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s3-005", version: 1, topic: "fip", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "During a session, a patient credibly threatens to kill a specific, named person. What is the physician's obligation?",
       choices: [
         { id: "a", text: "Take reasonable steps to protect the person, such as warning them and notifying the police", why: "Correct. The duty to protect is an exception to confidentiality." },
@@ -73,7 +73,7 @@ export const usmleStep3: QuestionBank = {
       concept: "Duty to protect third parties", objective: "Apply limits of confidentiality.",
     },
     {
-      id: "s3-006", version: 1, topic: "acm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s3-006", version: 1, topic: "acm", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A haemodynamically stable patient has sudden breathlessness and a high clinical probability of pulmonary embolism. Kidney function is normal. Which test is most appropriate to confirm the diagnosis?",
       choices: [
         { id: "a", text: "CT pulmonary angiography", why: "Correct. CTPA is the main diagnostic test in stable patients without contraindications." },
@@ -86,7 +86,7 @@ export const usmleStep3: QuestionBank = {
       concept: "Diagnosing pulmonary embolism", objective: "Choose diagnostic tests for acute conditions.",
     },
     {
-      id: "s3-007", version: 1, topic: "acm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s3-007", version: 1, topic: "acm", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient with kidney failure has potassium 7.1 mmol/L and peaked T waves on the ECG. What should be given first?",
       choices: [
         { id: "a", text: "IV calcium gluconate", why: "Correct. Calcium stabilises the cardiac membrane immediately." },
@@ -99,7 +99,7 @@ export const usmleStep3: QuestionBank = {
       concept: "Hyperkalaemia emergency treatment", objective: "Manage life-threatening electrolyte disorders.",
     },
     {
-      id: "s3-008", version: 1, topic: "acm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s3-008", version: 1, topic: "acm", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A healthy 35-year-old with no comorbidities or recent antibiotic use has community-acquired pneumonia and is well enough to be treated at home. What is an appropriate first-line antibiotic?",
       choices: [
         { id: "a", text: "Amoxicillin", why: "Correct. Amoxicillin is a recommended first-line option for healthy outpatients." },
@@ -112,7 +112,7 @@ export const usmleStep3: QuestionBank = {
       concept: "Outpatient pneumonia treatment", objective: "Select appropriate antimicrobial therapy.",
     },
     {
-      id: "s3-009", version: 1, topic: "acm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "s3-009", version: 1, topic: "acm", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A man vomiting blood has blood pressure 84/50 and heart rate 128. What is the first priority?",
       choices: [
         { id: "a", text: "Secure two large-bore IV lines and start resuscitation", why: "Correct. Haemodynamic stabilisation comes first." },
@@ -125,7 +125,7 @@ export const usmleStep3: QuestionBank = {
       concept: "Upper GI bleed resuscitation", objective: "Prioritise management of unstable patients.",
     },
     {
-      id: "s3-010", version: 1, topic: "acm", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "s3-010", version: 1, topic: "acm", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Minutes after a bee sting, a patient has wheezing, hypotension and widespread hives. What is the first-line treatment?",
       choices: [
         { id: "a", text: "Intramuscular epinephrine", why: "Correct. IM epinephrine is first-line for anaphylaxis." },

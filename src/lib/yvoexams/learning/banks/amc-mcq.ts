@@ -19,7 +19,7 @@ export const amcMcq: QuestionBank = {
   ],
   questions: [
     {
-      id: "amc-001", version: 1, topic: "med", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "amc-001", version: 1, topic: "med", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient on dialysis has a serum potassium of 7.2 mmol/L and peaked T waves on ECG. What is the first treatment?",
       choices: [
         { id: "a", text: "Intravenous calcium gluconate", why: "Correct. Calcium stabilises the cardiac membrane immediately." },
@@ -33,7 +33,7 @@ export const amcMcq: QuestionBank = {
       concept: "Hyperkalaemia management", objective: "Manage electrolyte emergencies.",
     },
     {
-      id: "amc-002", version: 1, topic: "med", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "amc-002", version: 1, topic: "med", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient on long-term prednisolone stops it suddenly, then presents with vomiting, hypotension and confusion. Which treatment is most urgent?",
       choices: [
         { id: "a", text: "Intravenous hydrocortisone", why: "Correct. This presentation suggests adrenal crisis, which needs IV hydrocortisone." },
@@ -47,7 +47,7 @@ export const amcMcq: QuestionBank = {
       concept: "Adrenal crisis", objective: "Recognise endocrine emergencies.",
     },
     {
-      id: "amc-003", version: 1, topic: "med", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "amc-003", version: 1, topic: "med", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which ECG change is characteristic of hypokalaemia?",
       choices: [
         { id: "a", text: "Prominent U waves", why: "Correct. U waves, with flattened T waves, suggest hypokalaemia." },
@@ -61,7 +61,7 @@ export const amcMcq: QuestionBank = {
       concept: "ECG in electrolyte disorders", objective: "Interpret investigations.",
     },
     {
-      id: "amc-004", version: 1, topic: "surg", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "amc-004", version: 1, topic: "surg", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 22-year-old has central abdominal pain that moved to the right iliac fossa, with nausea and low-grade fever. What is the most likely diagnosis?",
       choices: [
         { id: "a", text: "Acute appendicitis", why: "Correct. Pain migrating to the right iliac fossa is classic." },
@@ -75,7 +75,7 @@ export const amcMcq: QuestionBank = {
       concept: "Acute appendicitis", objective: "Diagnose the acute abdomen.",
     },
     {
-      id: "amc-005", version: 1, topic: "surg", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "amc-005", version: 1, topic: "surg", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 72-year-old man has sudden back pain, hypotension and a pulsatile abdominal mass. He remains unstable. What is the best next step?",
       choices: [
         { id: "a", text: "Immediate transfer for emergency vascular surgery", why: "Correct. A suspected ruptured AAA in an unstable patient needs immediate surgery." },
@@ -89,7 +89,7 @@ export const amcMcq: QuestionBank = {
       concept: "Ruptured abdominal aortic aneurysm", objective: "Manage surgical emergencies.",
     },
     {
-      id: "amc-006", version: 1, topic: "women", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "amc-006", version: 1, topic: "women", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A woman 7 weeks after her last period has lower abdominal pain and spotting. Her β-hCG is positive and transvaginal ultrasound shows no intrauterine pregnancy. What must be excluded first?",
       choices: [
         { id: "a", text: "Ectopic pregnancy", why: "Correct. A positive β-hCG with an empty uterus and pain suggests ectopic pregnancy." },
@@ -103,7 +103,7 @@ export const amcMcq: QuestionBank = {
       concept: "Ectopic pregnancy", objective: "Recognise early pregnancy complications.",
     },
     {
-      id: "amc-007", version: 1, topic: "women", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "amc-007", version: 1, topic: "women", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A woman at 36 weeks with severe pre-eclampsia has a seizure. Which drug is used to treat and prevent eclamptic seizures?",
       choices: [
         { id: "a", text: "Magnesium sulfate", why: "Correct. Magnesium sulfate is the treatment of choice for eclampsia." },
@@ -117,7 +117,7 @@ export const amcMcq: QuestionBank = {
       concept: "Eclampsia and magnesium sulfate", objective: "Manage obstetric emergencies.",
     },
     {
-      id: "amc-008", version: 1, topic: "child", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "amc-008", version: 1, topic: "child", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 5-month-old has cough, wheeze and mild breathing difficulty during winter, with good feeding and oxygen saturation. What is the most appropriate management?",
       choices: [
         { id: "a", text: "Supportive care and advice on warning signs", why: "Correct. Mild bronchiolitis is managed supportively." },
@@ -131,7 +131,7 @@ export const amcMcq: QuestionBank = {
       concept: "Bronchiolitis", objective: "Manage common childhood illness.",
     },
     {
-      id: "amc-009", version: 1, topic: "child", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "amc-009", version: 1, topic: "child", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 2-year-old has a barking cough, hoarse voice and stridor only when upset. What is the most appropriate treatment?",
       choices: [
         { id: "a", text: "A single dose of oral dexamethasone", why: "Correct. Corticosteroids reduce airway swelling in croup." },
@@ -145,7 +145,7 @@ export const amcMcq: QuestionBank = {
       concept: "Croup management", objective: "Manage childhood respiratory illness.",
     },
     {
-      id: "amc-010", version: 1, topic: "mental", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "amc-010", version: 1, topic: "mental", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient on lithium recently started a thiazide diuretic and now has coarse tremor, unsteadiness and confusion. What is the most likely cause?",
       choices: [
         { id: "a", text: "Lithium toxicity", why: "Correct. Thiazides raise lithium levels, and these are signs of toxicity." },
@@ -159,7 +159,7 @@ export const amcMcq: QuestionBank = {
       concept: "Lithium toxicity", objective: "Recognise drug toxicity in mental health care.",
     },
     {
-      id: "amc-011", version: 1, topic: "mental", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "amc-011", version: 1, topic: "mental", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient who recently added tramadol to an SSRI has agitation, sweating, fever, hyperreflexia and clonus. What is the most likely diagnosis?",
       choices: [
         { id: "a", text: "Serotonin syndrome", why: "Correct. Clonus and hyperreflexia after combining serotonergic drugs are typical." },
@@ -173,7 +173,7 @@ export const amcMcq: QuestionBank = {
       concept: "Serotonin syndrome", objective: "Recognise psychiatric medication emergencies.",
     },
     {
-      id: "amc-012", version: 1, topic: "pop", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "amc-012", version: 1, topic: "pop", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A screening test is used on 100 people who have the disease. It is positive in 90 of them and negative in 10. What is its sensitivity, as a percentage?",
       answer: 90, tolerance: 0.001, unit: "%",
       explanation: "Sensitivity is the proportion of people with the disease who test positive.",

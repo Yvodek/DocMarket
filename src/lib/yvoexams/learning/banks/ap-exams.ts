@@ -21,7 +21,7 @@ export const apExams: QuestionBank = {
   ],
   questions: [
     {
-      id: "ap-001", version: 1, topic: "u1", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "ap-001", version: 1, topic: "u1", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which property of water results most directly from hydrogen bonding between water molecules?",
       choices: [
         { id: "a", text: "High specific heat", why: "Correct. Hydrogen bonds absorb energy, so water resists temperature change." },
@@ -34,7 +34,7 @@ export const apExams: QuestionBank = {
       concept: "Properties of water", objective: "Explain how water's properties support life.",
     },
     {
-      id: "ap-002", version: 1, topic: "u2", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ap-002", version: 1, topic: "u2", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A red blood cell is placed in a solution with a much higher solute concentration than its cytoplasm. What happens?",
       choices: [
         { id: "a", text: "Water leaves the cell and it shrinks", why: "Correct. In a hypertonic solution, water moves out by osmosis." },
@@ -47,7 +47,7 @@ export const apExams: QuestionBank = {
       concept: "Osmosis and tonicity", objective: "Explain movement across membranes.",
     },
     {
-      id: "ap-003", version: 1, topic: "u3", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ap-003", version: 1, topic: "u3", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In aerobic respiration, where is most ATP produced?",
       choices: [
         { id: "a", text: "By oxidative phosphorylation at the inner mitochondrial membrane", why: "Correct. The electron transport chain and ATP synthase make most ATP." },
@@ -60,7 +60,7 @@ export const apExams: QuestionBank = {
       concept: "Cellular respiration", objective: "Describe how cells capture energy.",
     },
     {
-      id: "ap-004", version: 1, topic: "u3", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ap-004", version: 1, topic: "u3", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "An enzyme's activity falls sharply above 45 °C. What is the best explanation?",
       choices: [
         { id: "a", text: "High temperature changes the enzyme's shape (denaturation), altering the active site", why: "Correct. Denaturation disrupts the active site." },
@@ -73,7 +73,7 @@ export const apExams: QuestionBank = {
       concept: "Enzyme activity and denaturation", objective: "Explain factors affecting enzyme activity.",
     },
     {
-      id: "ap-005", version: 1, topic: "u4", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ap-005", version: 1, topic: "u4", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "During which phase of mitosis do sister chromatids separate and move to opposite poles?",
       choices: [
         { id: "a", text: "Anaphase", why: "Correct. Sister chromatids separate in anaphase." },
@@ -86,7 +86,7 @@ export const apExams: QuestionBank = {
       concept: "Phases of mitosis", objective: "Describe the cell cycle.",
     },
     {
-      id: "ap-006", version: 1, topic: "u5", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ap-006", version: 1, topic: "u5", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Two heterozygous pea plants (Aa × Aa) are crossed, where A is dominant. What fraction of offspring are expected to show the recessive phenotype?",
       choices: [
         { id: "a", text: "1/4", why: "Correct. Only aa offspring show the recessive trait: 1 in 4." },
@@ -99,7 +99,7 @@ export const apExams: QuestionBank = {
       concept: "Monohybrid crosses", objective: "Predict inheritance patterns.",
     },
     {
-      id: "ap-007", version: 1, topic: "u6", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ap-007", version: 1, topic: "u6", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which process makes an mRNA copy of a gene?",
       choices: [
         { id: "a", text: "Transcription", why: "Correct. RNA polymerase builds mRNA from a DNA template." },
@@ -112,7 +112,7 @@ export const apExams: QuestionBank = {
       concept: "Transcription", objective: "Describe gene expression.",
     },
     {
-      id: "ap-008", version: 1, topic: "u6", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "ap-008", version: 1, topic: "u6", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In the lac operon of E. coli, what happens when lactose is present and glucose is absent?",
       choices: [
         { id: "a", text: "The repressor is inactivated and the genes are transcribed at a high level", why: "Correct. Lactose inactivates the repressor, and low glucose boosts transcription." },
@@ -125,7 +125,7 @@ export const apExams: QuestionBank = {
       concept: "Operon regulation", objective: "Explain regulation of gene expression.",
     },
     {
-      id: "ap-009", version: 1, topic: "u7", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "ap-009", version: 1, topic: "u7", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "In a population in Hardy–Weinberg equilibrium, 16% of individuals show a recessive phenotype (aa). What is the frequency of the recessive allele (q), as a decimal?",
       answer: 0.4, tolerance: 0.001, unit: "",
       explanation: "The frequency of aa is q², so q is the square root of that frequency.",
@@ -134,7 +134,7 @@ export const apExams: QuestionBank = {
       misconception: "Giving q² (0.16) as q.",
     },
     {
-      id: "ap-010", version: 1, topic: "u7", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ap-010", version: 1, topic: "u7", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "After repeated antibiotic use, a bacterial population becomes mostly resistant. What is the best explanation?",
       choices: [
         { id: "a", text: "Resistant bacteria already present survived and reproduced more", why: "Correct. Natural selection favoured existing resistant variants." },
@@ -147,7 +147,7 @@ export const apExams: QuestionBank = {
       concept: "Natural selection", objective: "Explain evolution by natural selection.",
     },
     {
-      id: "ap-011", version: 1, topic: "u8", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ap-011", version: 1, topic: "u8", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Roughly what percentage of energy is passed from one trophic level to the next?",
       choices: [
         { id: "a", text: "About 10%", why: "Correct. Most energy is lost as heat and through metabolism at each level." },
@@ -160,7 +160,7 @@ export const apExams: QuestionBank = {
       concept: "Energy flow in ecosystems", objective: "Describe energy flow through ecosystems.",
     },
     {
-      id: "ap-012", version: 1, topic: "u8", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ap-012", version: 1, topic: "u8", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A population grows rapidly, then levels off as resources become limited. Which growth model does this describe?",
       choices: [
         { id: "a", text: "Logistic growth", why: "Correct. Growth slows as the population approaches carrying capacity." },

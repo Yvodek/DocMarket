@@ -15,7 +15,7 @@ export const pmp: QuestionBank = {
   ],
   questions: [
     {
-      id: "pmp-001", version: 1, topic: "people", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pmp-001", version: 1, topic: "people", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Two team members disagree strongly about a technical approach, and the conflict is slowing the work. What should the project manager do first?",
       choices: [
         { id: "a", text: "Meet with both to understand their views and work toward a solution together", why: "Correct. Collaborating to solve the problem addresses the root cause." },
@@ -28,7 +28,7 @@ export const pmp: QuestionBank = {
       concept: "Managing team conflict", objective: "Lead and support the project team.",
     },
     {
-      id: "pmp-002", version: 1, topic: "people", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pmp-002", version: 1, topic: "people", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "On an agile team, who is responsible for prioritising the product backlog?",
       choices: [
         { id: "a", text: "The product owner", why: "Correct. The product owner orders the backlog to maximise value." },
@@ -41,7 +41,7 @@ export const pmp: QuestionBank = {
       concept: "Product owner role", objective: "Apply agile roles.",
     },
     {
-      id: "pmp-003", version: 1, topic: "people", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pmp-003", version: 1, topic: "people", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A key stakeholder seems disengaged and has missed several reviews. What should the project manager do?",
       choices: [
         { id: "a", text: "Talk with the stakeholder to understand their concerns and adjust engagement", why: "Correct. Engaging the stakeholder directly addresses the issue." },
@@ -54,7 +54,7 @@ export const pmp: QuestionBank = {
       concept: "Stakeholder engagement", objective: "Engage stakeholders effectively.",
     },
     {
-      id: "pmp-004", version: 1, topic: "process", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "pmp-004", version: 1, topic: "process", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A project has earned value (EV) of $40,000 and actual cost (AC) of $50,000. What is the cost performance index (CPI)?",
       answer: 0.8, tolerance: 0.001, unit: "",
       explanation: "CPI = EV ÷ AC; below 1 means over budget.",
@@ -62,7 +62,7 @@ export const pmp: QuestionBank = {
       concept: "Cost performance index", objective: "Measure project performance with earned value.",
     },
     {
-      id: "pmp-005", version: 1, topic: "process", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "pmp-005", version: 1, topic: "process", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "Using a three-point (PERT) estimate, an activity has optimistic 4 days, most likely 6 days and pessimistic 14 days. What is the expected duration, in days?",
       answer: 7, tolerance: 0.001, unit: "days",
       explanation: "PERT estimate = (O + 4M + P) ÷ 6.",
@@ -70,7 +70,7 @@ export const pmp: QuestionBank = {
       concept: "Three-point estimating", objective: "Estimate activity durations.",
     },
     {
-      id: "pmp-006", version: 1, topic: "process", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pmp-006", version: 1, topic: "process", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A stakeholder asks a team member to add a new feature that isn't in the approved scope. What should happen?",
       choices: [
         { id: "a", text: "Assess the impact and submit it through the change control process", why: "Correct. Changes to approved scope go through integrated change control." },
@@ -83,7 +83,7 @@ export const pmp: QuestionBank = {
       concept: "Change control", objective: "Manage scope changes.",
     },
     {
-      id: "pmp-007", version: 1, topic: "process", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pmp-007", version: 1, topic: "process", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which response strategy for a negative risk transfers its impact to a third party?",
       choices: [
         { id: "a", text: "Transfer, for example through insurance or a fixed-price contract", why: "Correct. Transfer shifts ownership of the impact." },
@@ -96,7 +96,7 @@ export const pmp: QuestionBank = {
       concept: "Risk response strategies", objective: "Plan risk responses.",
     },
     {
-      id: "pmp-008", version: 1, topic: "biz", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pmp-008", version: 1, topic: "biz", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A new regulation affects the project's deliverables. What should the project manager do first?",
       choices: [
         { id: "a", text: "Assess the impact on the project and plan the needed changes", why: "Correct. Evaluate compliance impacts and act through governance." },
@@ -109,7 +109,7 @@ export const pmp: QuestionBank = {
       concept: "Managing compliance requirements", objective: "Respond to changes in the business environment.",
     },
     {
-      id: "pmp-009", version: 1, topic: "biz", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pmp-009", version: 1, topic: "biz", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the main purpose of a project's business case?",
       choices: [
         { id: "a", text: "To justify the project's value and confirm it supports organisational goals", why: "Correct. The business case explains why the project is worth doing." },
@@ -122,7 +122,7 @@ export const pmp: QuestionBank = {
       concept: "Business case purpose", objective: "Deliver business value.",
     },
     {
-      id: "pmp-010", version: 1, topic: "biz", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "pmp-010", version: 1, topic: "biz", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "At the end of a project phase, what should the project manager do to support organisational learning?",
       choices: [
         { id: "a", text: "Capture lessons learned and share them in the organisation's knowledge base", why: "Correct. This helps future projects." },

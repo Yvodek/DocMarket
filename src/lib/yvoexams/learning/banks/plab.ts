@@ -15,7 +15,7 @@ export const plab: QuestionBank = {
   ],
   questions: [
     {
-      id: "plab-001", version: 1, topic: "acute", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "plab-001", version: 1, topic: "acute", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 72-year-old woman has sudden weakness of the right arm and face and difficulty speaking that started 90 minutes ago. What is the most appropriate immediate investigation?",
       choices: [
         { id: "a", text: "Non-contrast CT of the head", why: "Correct. Urgent brain imaging is needed to rule out haemorrhage before thrombolysis." },
@@ -28,7 +28,7 @@ export const plab: QuestionBank = {
       concept: "Acute stroke imaging", objective: "Manage suspected acute stroke.",
     },
     {
-      id: "plab-002", version: 1, topic: "acute", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "plab-002", version: 1, topic: "acute", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 30-year-old has known asthma and is unable to complete sentences, with a peak flow 30% of best and oxygen saturation 91%. What should be given first?",
       choices: [
         { id: "a", text: "Oxygen and nebulised salbutamol", why: "Correct. Treat hypoxaemia and give high-dose inhaled bronchodilator." },
@@ -41,7 +41,7 @@ export const plab: QuestionBank = {
       concept: "Acute severe asthma", objective: "Manage respiratory emergencies.",
     },
     {
-      id: "plab-003", version: 1, topic: "acute", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "plab-003", version: 1, topic: "acute", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A patient weighing 80 kg is prescribed an antibiotic at 5 mg/kg. What dose should be given, in milligrams?",
       answer: 400, tolerance: 0.001, unit: "mg",
       explanation: "Multiply the dose per kilogram by the patient's weight.",
@@ -49,7 +49,7 @@ export const plab: QuestionBank = {
       concept: "Weight-based drug doses", objective: "Calculate medication doses safely.",
     },
     {
-      id: "plab-004", version: 1, topic: "chronic", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "plab-004", version: 1, topic: "chronic", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 55-year-old with type 2 diabetes has an HbA1c of 58 mmol/mol despite diet and exercise. Kidney function is normal. What is the usual first-line medication?",
       choices: [
         { id: "a", text: "Metformin", why: "Correct. Metformin is the usual first-line drug for type 2 diabetes." },
@@ -62,7 +62,7 @@ export const plab: QuestionBank = {
       concept: "Type 2 diabetes first-line treatment", objective: "Manage long-term conditions.",
     },
     {
-      id: "plab-005", version: 1, topic: "chronic", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "plab-005", version: 1, topic: "chronic", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 60-year-old smoker has a cough lasting over 3 weeks and has lost weight. What should the GP arrange?",
       choices: [
         { id: "a", text: "An urgent chest X-ray", why: "Correct. Persistent cough with weight loss in a smoker needs urgent investigation for lung cancer." },
@@ -75,7 +75,7 @@ export const plab: QuestionBank = {
       concept: "Suspected lung cancer", objective: "Recognise red-flag symptoms.",
     },
     {
-      id: "plab-006", version: 1, topic: "special", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "plab-006", version: 1, topic: "special", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 2-year-old has a fever, a rash that doesn't fade under a glass, and is drowsy. What should the GP do first?",
       choices: [
         { id: "a", text: "Give intramuscular or IV benzylpenicillin and arrange urgent hospital transfer", why: "Correct. Suspected meningococcal disease needs antibiotics without delay." },
@@ -88,7 +88,7 @@ export const plab: QuestionBank = {
       concept: "Suspected meningococcal disease", objective: "Manage pediatric emergencies.",
     },
     {
-      id: "plab-007", version: 1, topic: "special", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "plab-007", version: 1, topic: "special", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A woman who gave birth 2 weeks ago has low mood, poor sleep and loss of interest, but no thoughts of harm. What is the most appropriate initial approach?",
       choices: [
         { id: "a", text: "Assess for postnatal depression and offer support, including psychological therapy", why: "Correct. Assessment and supportive treatment are appropriate." },
@@ -101,7 +101,7 @@ export const plab: QuestionBank = {
       concept: "Postnatal depression", objective: "Manage perinatal mental health.",
     },
     {
-      id: "plab-008", version: 1, topic: "prof", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "plab-008", version: 1, topic: "prof", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 15-year-old asks for contraception and doesn't want her parents told. She understands the advice and its implications. What should the doctor do?",
       choices: [
         { id: "a", text: "Provide contraception if she is Gillick competent and Fraser guidelines are met, keeping it confidential", why: "Correct. A competent young person can consent to contraception." },
@@ -114,7 +114,7 @@ export const plab: QuestionBank = {
       concept: "Gillick competence and Fraser guidelines", objective: "Apply consent law for young people.",
     },
     {
-      id: "plab-009", version: 1, topic: "prof", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "plab-009", version: 1, topic: "prof", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A doctor notices a colleague smelling of alcohol before a clinical shift. What should they do?",
       choices: [
         { id: "a", text: "Act promptly to protect patients, for example by raising it with a senior colleague", why: "Correct. Patient safety comes first under GMC guidance." },

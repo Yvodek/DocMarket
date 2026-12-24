@@ -134,7 +134,7 @@ for (const vp of [{ name: "desktop", width: 1440, height: 900 }, { name: "tablet
       expect(errors).toEqual([]);
     });
 
-    test("catalogue filter -> exam page (noindex until reviewed)", async ({ page }) => {
+    test("catalogue filter -> exam page (reviewed, indexable)", async ({ page }) => {
       const errors = trackErrors(page);
       await page.goto("/exams");
       await expect(page.locator(".category-grid .category")).toHaveCount(9);
@@ -144,7 +144,7 @@ for (const vp of [{ name: "desktop", width: 1440, height: 900 }, { name: "tablet
       await page.locator(".exam-grid a.exam", { hasText: "CompTIA A+" }).click();
       await expect(page).toHaveURL(/\/exams\/comptia-a-plus$/);
       await expect(page.locator("h1")).toHaveText("CompTIA A+ exam guide");
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/exams\/comptia-a-plus$/);
       await expect(page.locator(".related-grid a.exam")).toHaveCount(5);
       await page.locator(".exam-hero [data-enquire]").first().click();

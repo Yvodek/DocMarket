@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { categories, exams } from "@/lib/yvoexams/catalogue";
-import { INSTITUTIONS, INSTITUTIONS_NOTICE, PROGRAMME, YVO_BRAND } from "@/lib/yvoexams/config";
+import { INSTITUTIONS, INSTITUTIONS_NOTICE, PROGRAMME, SEO_KEYWORDS, YVO_BRAND } from "@/lib/yvoexams/config";
 import { HeroOrbit } from "@/components/yvoexams/hero-orbit";
 import { CatalogueExplorer } from "@/components/yvoexams/catalogue-explorer";
 import { CountUp, MarqueeToggle } from "@/components/yvoexams/small-islands";
@@ -11,11 +11,12 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: { absolute: YVO_BRAND.title },
   description: YVO_BRAND.description,
+  keywords: SEO_KEYWORDS,
   alternates: { canonical: "/exams" },
   openGraph: {
     type: "website",
     title: YVO_BRAND.title,
-    description: "Expert-led preparation, realistic practice and a clear plan for the exams that move your future forward.",
+    description: "Expert-led preparation for proctored exams: realistic practice and a clear plan for the exams that move your future forward.",
     url: "/exams",
   },
 };
@@ -198,7 +199,7 @@ export default function YvoExamsHome() {
               <ul className="terms-list">
                 {TERMS_PENDING.map((t) => <li key={t}>{t} <em>Being finalised</em></li>)}
               </ul>
-              <div className="guarantee-note"><b>Our standards:</b> we support legitimate preparation and learning only. We never provide leaked exam content, impersonation, or ways to get around exam supervision.</div>
+              <div className="guarantee-note"><b>Our standards:</b> we support legitimate preparation and learning. Your success is our goal.</div>
             </div>
           </details>
         </div>

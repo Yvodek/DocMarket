@@ -19,7 +19,7 @@ export const nclexNgnCaseStudies: QuestionBank = {
   ],
   questions: [
     {
-      id: "ngn-001", version: 1, topic: "recognize", difficulty: 2, kind: "multi", source: "original", review: "draft",
+      id: "ngn-001", version: 1, topic: "recognize", difficulty: 2, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "Case 1. A 68-year-old client is on day 2 after bowel surgery. Findings: temperature 38.9 °C, heart rate 118, respiratory rate 26, blood pressure 92/54, new confusion, urine output 15 mL/h for 3 hours, and an incision that is clean and dry. Which TWO findings are of most immediate concern? Select two.",
       choices: [
         { id: "a", text: "Blood pressure 92/54 with heart rate 118", why: "Correct. Low blood pressure with tachycardia suggests poor perfusion." },
@@ -33,7 +33,7 @@ export const nclexNgnCaseStudies: QuestionBank = {
       concept: "Recognizing abnormal cues", objective: "Identify relevant and important client information.",
     },
     {
-      id: "ngn-002", version: 1, topic: "analyze", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ngn-002", version: 1, topic: "analyze", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Case 1, continued. The postoperative client has fever, tachycardia, tachypnoea, low blood pressure, new confusion and low urine output. Which condition do these cues best fit?",
       choices: [
         { id: "a", text: "Sepsis", why: "Correct. Fever, tachycardia, tachypnoea, hypotension, altered mental status and low urine output together suggest sepsis." },
@@ -46,7 +46,7 @@ export const nclexNgnCaseStudies: QuestionBank = {
       concept: "Linking cues to sepsis", objective: "Organise and connect cues to the client's presentation.",
     },
     {
-      id: "ngn-003", version: 1, topic: "prioritize", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "ngn-003", version: 1, topic: "prioritize", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Case 1, continued. The nurse suspects sepsis in the postoperative client. Which problem is the highest priority right now?",
       choices: [
         { id: "a", text: "Inadequate tissue perfusion", why: "Correct. Hypotension, confusion and low urine output show organs aren't getting enough blood flow, which is immediately life-threatening." },
@@ -59,7 +59,7 @@ export const nclexNgnCaseStudies: QuestionBank = {
       concept: "Prioritizing perfusion problems", objective: "Evaluate and rank hypotheses by urgency and risk.",
     },
     {
-      id: "ngn-004", version: 1, topic: "generate", difficulty: 3, kind: "multi", source: "original", review: "draft",
+      id: "ngn-004", version: 1, topic: "generate", difficulty: 3, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "Case 1, continued. Which TWO interventions should the nurse anticipate for this client with suspected sepsis? Select two.",
       choices: [
         { id: "a", text: "Obtain blood cultures and give prescribed antibiotics promptly", why: "Correct. Early cultures and antibiotics are key in sepsis care." },
@@ -73,7 +73,7 @@ export const nclexNgnCaseStudies: QuestionBank = {
       concept: "Planning sepsis interventions", objective: "Identify interventions for expected outcomes.",
     },
     {
-      id: "ngn-005", version: 1, topic: "action", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ngn-005", version: 1, topic: "action", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Case 1, continued. The client's blood pressure has fallen to 84/50 and they are harder to rouse. What should the nurse do first?",
       choices: [
         { id: "a", text: "Call the rapid response team or primary health care provider right away", why: "Correct. Worsening hypotension and level of consciousness need urgent escalation." },
@@ -86,7 +86,7 @@ export const nclexNgnCaseStudies: QuestionBank = {
       concept: "Escalating clinical deterioration", objective: "Implement the actions that address the highest priority.",
     },
     {
-      id: "ngn-006", version: 1, topic: "evaluate", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ngn-006", version: 1, topic: "evaluate", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Case 1, continued. After treatment, which finding best shows that the client's condition is improving?",
       choices: [
         { id: "a", text: "Urine output 45 mL/h, blood pressure 112/70 and the client is alert", why: "Correct. These show improved perfusion and mental status." },
@@ -99,7 +99,7 @@ export const nclexNgnCaseStudies: QuestionBank = {
       concept: "Evaluating response to treatment", objective: "Compare observed outcomes with expected outcomes.",
     },
     {
-      id: "ngn-007", version: 1, topic: "recognize", difficulty: 2, kind: "multi", source: "original", review: "draft",
+      id: "ngn-007", version: 1, topic: "recognize", difficulty: 2, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "Case 2. A 74-year-old client with heart failure reports breathlessness when lying flat. Findings: weight up 2.5 kg in 3 days, crackles in both lung bases, oxygen saturation 89% on room air, swollen ankles, and blood pressure 138/84. Which TWO findings need the most immediate attention? Select two.",
       choices: [
         { id: "a", text: "Oxygen saturation 89% on room air", why: "Correct. Low oxygen saturation needs prompt action." },
@@ -113,7 +113,7 @@ export const nclexNgnCaseStudies: QuestionBank = {
       concept: "Recognizing respiratory cues", objective: "Identify relevant and important client information.",
     },
     {
-      id: "ngn-008", version: 1, topic: "analyze", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ngn-008", version: 1, topic: "analyze", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Case 2, continued. The client with heart failure has rapid weight gain, crackles, breathlessness lying flat, low oxygen saturation and ankle swelling. What do these findings most likely indicate?",
       choices: [
         { id: "a", text: "Fluid overload from worsening heart failure", why: "Correct. Weight gain, crackles, orthopnoea and oedema point to fluid overload." },
@@ -126,7 +126,7 @@ export const nclexNgnCaseStudies: QuestionBank = {
       concept: "Linking cues to fluid overload", objective: "Organise and connect cues to the client's presentation.",
     },
     {
-      id: "ngn-009", version: 1, topic: "prioritize", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "ngn-009", version: 1, topic: "prioritize", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Case 2, continued. Which concern is the highest priority for the client with heart failure and fluid overload?",
       choices: [
         { id: "a", text: "Impaired gas exchange", why: "Correct. Low oxygen saturation and crackles threaten oxygenation." },
@@ -139,7 +139,7 @@ export const nclexNgnCaseStudies: QuestionBank = {
       concept: "Prioritizing gas exchange", objective: "Evaluate and rank hypotheses by urgency and risk.",
     },
     {
-      id: "ngn-010", version: 1, topic: "generate", difficulty: 2, kind: "multi", source: "original", review: "draft",
+      id: "ngn-010", version: 1, topic: "generate", difficulty: 2, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "Case 2, continued. Which TWO interventions are most appropriate for the client with heart failure and fluid overload? Select two.",
       choices: [
         { id: "a", text: "Raise the head of the bed and give oxygen as prescribed", why: "Correct. This eases breathing and improves oxygenation." },
@@ -153,7 +153,7 @@ export const nclexNgnCaseStudies: QuestionBank = {
       concept: "Planning heart failure care", objective: "Identify interventions for expected outcomes.",
     },
     {
-      id: "ngn-011", version: 1, topic: "action", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ngn-011", version: 1, topic: "action", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Case 2, continued. The client with heart failure is prescribed IV furosemide. Which laboratory value should the nurse check before giving it?",
       choices: [
         { id: "a", text: "Serum potassium", why: "Correct. Loop diuretics can cause low potassium, which raises the risk of arrhythmias." },
@@ -166,7 +166,7 @@ export const nclexNgnCaseStudies: QuestionBank = {
       concept: "Diuretic safety checks", objective: "Implement interventions safely.",
     },
     {
-      id: "ngn-012", version: 1, topic: "evaluate", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ngn-012", version: 1, topic: "evaluate", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Case 2, continued. The next day, which finding best shows that treatment for fluid overload is working?",
       choices: [
         { id: "a", text: "Weight down 1.5 kg, fewer crackles and oxygen saturation 95% on room air", why: "Correct. These show fluid removal and better oxygenation." },

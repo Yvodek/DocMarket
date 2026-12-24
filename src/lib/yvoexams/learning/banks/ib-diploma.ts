@@ -16,7 +16,7 @@ export const ibDiploma: QuestionBank = {
   ],
   questions: [
     {
-      id: "ib-001", version: 1, topic: "math", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "ib-001", version: 1, topic: "math", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "Find the derivative of f(x) = x³ − 4x at x = 3.",
       answer: 23, tolerance: 0.001, unit: "",
       explanation: "Differentiate, then substitute.",
@@ -24,7 +24,7 @@ export const ibDiploma: QuestionBank = {
       concept: "Derivatives of polynomials", objective: "Apply differentiation rules.",
     },
     {
-      id: "ib-002", version: 1, topic: "math", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "ib-002", version: 1, topic: "math", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A geometric sequence has first term 3 and common ratio 2. What is the 6th term?",
       answer: 96, tolerance: 0.001, unit: "",
       explanation: "uₙ = u₁ × r^(n − 1).",
@@ -32,7 +32,7 @@ export const ibDiploma: QuestionBank = {
       concept: "Geometric sequences", objective: "Use sequence formulae.",
     },
     {
-      id: "ib-003", version: 1, topic: "math", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ib-003", version: 1, topic: "math", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the solution of log₂ x = 5?",
       choices: [
         { id: "a", text: "x = 32", why: "Correct. 2⁵ = 32." },
@@ -45,7 +45,7 @@ export const ibDiploma: QuestionBank = {
       concept: "Logarithm definition", objective: "Solve logarithmic equations.",
     },
     {
-      id: "ib-004", version: 1, topic: "sci", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ib-004", version: 1, topic: "sci", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In biology, where in the cell does the Krebs cycle take place?",
       choices: [
         { id: "a", text: "The mitochondrial matrix", why: "Correct. The Krebs cycle occurs in the matrix of the mitochondrion." },
@@ -58,7 +58,7 @@ export const ibDiploma: QuestionBank = {
       concept: "Cell respiration locations", objective: "Describe cellular respiration.",
     },
     {
-      id: "ib-005", version: 1, topic: "sci", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "ib-005", version: 1, topic: "sci", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "In chemistry, how many moles are in 36 g of water? (Molar mass of water = 18 g/mol.)",
       answer: 2, tolerance: 0.001, unit: "mol",
       explanation: "n = mass ÷ molar mass.",
@@ -66,7 +66,7 @@ export const ibDiploma: QuestionBank = {
       concept: "Mole calculations", objective: "Use the mole concept.",
     },
     {
-      id: "ib-006", version: 1, topic: "sci", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "ib-006", version: 1, topic: "sci", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "In physics, a 2 kg object accelerates at 3 m/s². What is the resultant force on it, in newtons?",
       answer: 6, tolerance: 0.001, unit: "N",
       explanation: "Newton's second law: F = ma.",
@@ -74,7 +74,7 @@ export const ibDiploma: QuestionBank = {
       concept: "Newton's second law", objective: "Apply laws of motion.",
     },
     {
-      id: "ib-007", version: 1, topic: "econ", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ib-007", version: 1, topic: "econ", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "If the price of a good rises and the quantity demanded falls by a larger percentage, demand is:",
       choices: [
         { id: "a", text: "Price elastic", why: "Correct. A larger percentage change in quantity than price means elastic demand (PED greater than 1)." },
@@ -87,7 +87,7 @@ export const ibDiploma: QuestionBank = {
       concept: "Price elasticity of demand", objective: "Analyse elasticity.",
     },
     {
-      id: "ib-008", version: 1, topic: "econ", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ib-008", version: 1, topic: "econ", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which is an example of a negative externality of production?",
       choices: [
         { id: "a", text: "A factory polluting a river used by local fishers", why: "Correct. Third parties bear a cost not paid by the producer." },
@@ -100,7 +100,7 @@ export const ibDiploma: QuestionBank = {
       concept: "Negative externalities", objective: "Analyse market failure.",
     },
     {
-      id: "ib-009", version: 1, topic: "core", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "ib-009", version: 1, topic: "core", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What is the maximum word count for the IB extended essay?",
       choices: [
         { id: "a", text: "4,000 words", why: "Correct. The extended essay is an independent research paper of up to 4,000 words." },
@@ -113,7 +113,7 @@ export const ibDiploma: QuestionBank = {
       concept: "Extended essay requirements", objective: "Understand the DP core.",
     },
     {
-      id: "ib-010", version: 1, topic: "core", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "ib-010", version: 1, topic: "core", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "What does Theory of Knowledge (TOK) mainly ask students to reflect on?",
       choices: [
         { id: "a", text: "How we know what we claim to know", why: "Correct. TOK explores the nature of knowledge and knowing." },

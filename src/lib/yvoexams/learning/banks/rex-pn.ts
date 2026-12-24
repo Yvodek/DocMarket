@@ -20,7 +20,7 @@ export const rexPn: QuestionBank = {
   ],
   questions: [
     {
-      id: "rexpn-001", version: 1, topic: "moc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "rexpn-001", version: 1, topic: "moc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A practical nurse is assigning tasks for the shift. Which task is most appropriate to assign to an unregulated care provider?",
       choices: [
         { id: "a", text: "Helping a stable client with bathing and ambulation", why: "Correct. Routine personal care for a stable client can be assigned to an unregulated care provider." },
@@ -33,7 +33,7 @@ export const rexPn: QuestionBank = {
       concept: "Assigning tasks to care providers", objective: "Assign and supervise care within scope.",
     },
     {
-      id: "rexpn-002", version: 1, topic: "moc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "rexpn-002", version: 1, topic: "moc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client refuses a scheduled medication after the nurse explains its purpose. The client is alert and capable of deciding. What should the nurse do?",
       choices: [
         { id: "a", text: "Respect the refusal, explore the reasons, and document and report it", why: "Correct. A capable client has the right to refuse treatment." },
@@ -46,7 +46,7 @@ export const rexPn: QuestionBank = {
       concept: "Client right to refuse", objective: "Advocate for client rights and informed consent.",
     },
     {
-      id: "rexpn-003", version: 1, topic: "safety", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "rexpn-003", version: 1, topic: "safety", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client has confirmed Clostridioides difficile infection. Which precautions should the nurse use?",
       choices: [
         { id: "a", text: "Contact precautions, with gown and gloves, and handwashing with soap and water", why: "Correct. C. difficile spores aren't reliably killed by alcohol hand rub." },
@@ -59,7 +59,7 @@ export const rexPn: QuestionBank = {
       concept: "Contact precautions for C. difficile", objective: "Apply infection prevention and control measures.",
     },
     {
-      id: "rexpn-004", version: 1, topic: "safety", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "rexpn-004", version: 1, topic: "safety", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Before giving a medication, how should the nurse confirm the client's identity?",
       choices: [
         { id: "a", text: "Use at least two client identifiers, such as name and date of birth", why: "Correct. Two identifiers reduce the risk of errors." },
@@ -72,7 +72,7 @@ export const rexPn: QuestionBank = {
       concept: "Client identification", objective: "Use safety practices to prevent errors.",
     },
     {
-      id: "rexpn-005", version: 1, topic: "health", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "rexpn-005", version: 1, topic: "health", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A nurse is teaching a client how to prevent type 2 diabetes. Which statement shows the client understood?",
       choices: [
         { id: "a", text: "\"Being more active and keeping a healthy weight can lower my risk.\"", why: "Correct. Physical activity and weight management reduce risk." },
@@ -85,7 +85,7 @@ export const rexPn: QuestionBank = {
       concept: "Health promotion teaching", objective: "Promote health and prevent illness.",
     },
     {
-      id: "rexpn-006", version: 1, topic: "psych", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "rexpn-006", version: 1, topic: "psych", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client tells the nurse, \"I don't see the point in going on anymore.\" What is the nurse's best response?",
       choices: [
         { id: "a", text: "\"Are you thinking about ending your life?\"", why: "Correct. Asking directly about suicidal thoughts is the right first step." },
@@ -98,7 +98,7 @@ export const rexPn: QuestionBank = {
       concept: "Suicide risk assessment", objective: "Respond therapeutically to clients at risk.",
     },
     {
-      id: "rexpn-007", version: 1, topic: "basic", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "rexpn-007", version: 1, topic: "basic", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "An older adult in long-term care has had no bowel movement for four days. What should the nurse do first?",
       choices: [
         { id: "a", text: "Assess the abdomen, bowel sounds, intake and usual bowel pattern", why: "Correct. Assessment comes before intervention." },
@@ -111,7 +111,7 @@ export const rexPn: QuestionBank = {
       concept: "Elimination assessment", objective: "Provide basic care and comfort.",
     },
     {
-      id: "rexpn-008", version: 1, topic: "pharm", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "rexpn-008", version: 1, topic: "pharm", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A client is to receive 500 mL of IV fluid over 4 hours by gravity. The tubing drop factor is 15 gtt/mL. How many drops per minute should the nurse set? Record a whole number.",
       answer: 31, tolerance: 0.5, unit: "gtt/min",
       explanation: "Drops per minute = (volume × drop factor) ÷ time in minutes.",
@@ -119,7 +119,7 @@ export const rexPn: QuestionBank = {
       concept: "IV drip rate calculation", objective: "Calculate parenteral infusion rates.",
     },
     {
-      id: "rexpn-009", version: 1, topic: "pharm", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "rexpn-009", version: 1, topic: "pharm", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client is due for digoxin. Which finding should make the nurse hold the dose and report it?",
       choices: [
         { id: "a", text: "An apical pulse of 52 beats per minute", why: "Correct. Digoxin is usually held if the apical pulse is below 60 in adults, per agency policy and the prescriber's orders." },
@@ -132,7 +132,7 @@ export const rexPn: QuestionBank = {
       concept: "Digoxin safety checks", objective: "Administer medications safely.",
     },
     {
-      id: "rexpn-010", version: 1, topic: "pharm", difficulty: 3, kind: "multi", source: "original", review: "draft",
+      id: "rexpn-010", version: 1, topic: "pharm", difficulty: 3, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "A client is starting warfarin. Which TWO statements should the nurse include in teaching? Select two.",
       choices: [
         { id: "a", text: "Keep your vitamin K intake consistent", why: "Correct. Big changes in vitamin K intake affect warfarin's effect." },
@@ -146,7 +146,7 @@ export const rexPn: QuestionBank = {
       concept: "Anticoagulant teaching", objective: "Teach clients about their medications.",
     },
     {
-      id: "rexpn-011", version: 1, topic: "risk", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "rexpn-011", version: 1, topic: "risk", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "After a cardiac catheterisation through the femoral artery, which finding should the nurse report right away?",
       choices: [
         { id: "a", text: "A cool, pale foot with a weak pedal pulse on the affected leg", why: "Correct. This suggests reduced blood flow to the limb." },
@@ -159,7 +159,7 @@ export const rexPn: QuestionBank = {
       concept: "Post-procedure complications", objective: "Reduce the risk of complications from procedures.",
     },
     {
-      id: "rexpn-012", version: 1, topic: "adapt", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "rexpn-012", version: 1, topic: "adapt", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client with COPD has an oxygen saturation of 89% on 1 L/min nasal oxygen and is comfortable. The prescribed target is 88–92%. What should the nurse do?",
       choices: [
         { id: "a", text: "Continue the current oxygen and keep monitoring", why: "Correct. The saturation is within the prescribed target range." },

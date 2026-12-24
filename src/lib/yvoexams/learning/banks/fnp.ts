@@ -16,7 +16,7 @@ export const fnp: QuestionBank = {
   ],
   questions: [
     {
-      id: "fnp-001", version: 1, topic: "assess", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "fnp-001", version: 1, topic: "assess", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "After an ankle injury, which finding means an X-ray is indicated under the Ottawa ankle rules?",
       choices: [
         { id: "a", text: "Bone tenderness at the posterior edge or tip of the lateral malleolus", why: "Correct. Malleolar bone tenderness at these sites is an Ottawa criterion." },
@@ -29,7 +29,7 @@ export const fnp: QuestionBank = {
       concept: "Ottawa ankle rules", objective: "Select diagnostic tests appropriately.",
     },
     {
-      id: "fnp-002", version: 1, topic: "assess", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "fnp-002", version: 1, topic: "assess", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which heart murmur should always be considered pathological and investigated?",
       choices: [
         { id: "a", text: "A diastolic murmur", why: "Correct. Diastolic murmurs are always pathological." },
@@ -42,7 +42,7 @@ export const fnp: QuestionBank = {
       concept: "Evaluating heart murmurs", objective: "Perform focused physical assessment.",
     },
     {
-      id: "fnp-003", version: 1, topic: "assess", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "fnp-003", version: 1, topic: "assess", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "At about what age do most infants sit without support?",
       choices: [
         { id: "a", text: "Around 6 months", why: "Correct. Most infants sit without support at around 6 months." },
@@ -55,7 +55,7 @@ export const fnp: QuestionBank = {
       concept: "Developmental milestones", objective: "Assess growth and development.",
     },
     {
-      id: "fnp-004", version: 1, topic: "assess", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "fnp-004", version: 1, topic: "assess", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "An 80-year-old reports a recent fall. Which quick assessment helps evaluate gait, balance and fall risk?",
       choices: [
         { id: "a", text: "Timed Up and Go test", why: "Correct. It times standing, walking 3 metres, turning and sitting back down." },
@@ -68,7 +68,7 @@ export const fnp: QuestionBank = {
       concept: "Fall risk assessment", objective: "Assess older adults.",
     },
     {
-      id: "fnp-005", version: 1, topic: "diagnose", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "fnp-005", version: 1, topic: "diagnose", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A healthy, non-pregnant 28-year-old woman has dysuria, urinary frequency and urgency, with no fever or flank pain. What is the most likely diagnosis?",
       choices: [
         { id: "a", text: "Acute uncomplicated cystitis", why: "Correct. Lower urinary symptoms without systemic signs fit cystitis." },
@@ -81,7 +81,7 @@ export const fnp: QuestionBank = {
       concept: "Urinary tract infection", objective: "Formulate a diagnosis.",
     },
     {
-      id: "fnp-006", version: 1, topic: "diagnose", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "fnp-006", version: 1, topic: "diagnose", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient has fatigue and weight gain. TSH is high and free T4 is low. What is the diagnosis?",
       choices: [
         { id: "a", text: "Primary hypothyroidism", why: "Correct. The thyroid isn't producing enough hormone, so TSH rises." },
@@ -94,7 +94,7 @@ export const fnp: QuestionBank = {
       concept: "Thyroid function tests", objective: "Interpret laboratory results.",
     },
     {
-      id: "fnp-007", version: 1, topic: "diagnose", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "fnp-007", version: 1, topic: "diagnose", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which combination of findings most suggests streptococcal pharyngitis?",
       choices: [
         { id: "a", text: "Fever, tonsillar exudate, tender anterior cervical nodes and no cough", why: "Correct. These are the Centor criteria." },
@@ -107,7 +107,7 @@ export const fnp: QuestionBank = {
       concept: "Diagnosing pharyngitis", objective: "Use clinical decision rules.",
     },
     {
-      id: "fnp-008", version: 1, topic: "plan", difficulty: 2, kind: "numeric", source: "original", review: "draft",
+      id: "fnp-008", version: 1, topic: "plan", difficulty: 2, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A 20 kg child with acute otitis media is prescribed amoxicillin 90 mg/kg/day divided into two doses. How many milligrams are in each dose?",
       answer: 900, tolerance: 0.001, unit: "mg",
       explanation: "Calculate the total daily dose, then divide by the number of doses.",
@@ -116,7 +116,7 @@ export const fnp: QuestionBank = {
       misconception: "Giving the full daily dose (1,800 mg) as a single dose.",
     },
     {
-      id: "fnp-009", version: 1, topic: "plan", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "fnp-009", version: 1, topic: "plan", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A healthy, non-pregnant woman has acute uncomplicated cystitis and no drug allergies. Which treatment is a recommended first-line option?",
       choices: [
         { id: "a", text: "Nitrofurantoin for 5 days", why: "Correct. Nitrofurantoin is a first-line agent for uncomplicated cystitis." },
@@ -129,7 +129,7 @@ export const fnp: QuestionBank = {
       concept: "Treating uncomplicated cystitis", objective: "Develop a treatment plan.",
     },
     {
-      id: "fnp-010", version: 1, topic: "plan", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "fnp-010", version: 1, topic: "plan", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 50-year-old with stage 2 hypertension and no other conditions needs medication. Which class is an appropriate first-line choice?",
       choices: [
         { id: "a", text: "A thiazide diuretic", why: "Correct. Thiazides are a first-line option, along with ACE inhibitors, ARBs and calcium channel blockers." },
@@ -142,7 +142,7 @@ export const fnp: QuestionBank = {
       concept: "First-line antihypertensives", objective: "Select pharmacological therapy.",
     },
     {
-      id: "fnp-011", version: 1, topic: "evaluate", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "fnp-011", version: 1, topic: "evaluate", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient started levothyroxine for hypothyroidism. When should TSH be rechecked to evaluate the dose?",
       choices: [
         { id: "a", text: "In about 6–8 weeks", why: "Correct. TSH takes several weeks to reach a new steady state." },
@@ -155,7 +155,7 @@ export const fnp: QuestionBank = {
       concept: "Monitoring thyroid therapy", objective: "Evaluate treatment response.",
     },
     {
-      id: "fnp-012", version: 1, topic: "evaluate", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "fnp-012", version: 1, topic: "evaluate", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient takes metformin for type 2 diabetes. Which test should be monitored regularly because it affects whether metformin can be continued safely?",
       choices: [
         { id: "a", text: "Kidney function (eGFR)", why: "Correct. Metformin dosing depends on kidney function." },

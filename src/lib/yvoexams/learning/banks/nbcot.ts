@@ -16,7 +16,7 @@ export const nbcot: QuestionBank = {
   ],
   questions: [
     {
-      id: "nbcot-001", version: 1, topic: "eval", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "nbcot-001", version: 1, topic: "eval", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "During manual muscle testing, a client moves the elbow through full range against gravity but can't tolerate any added resistance. What grade is this?",
       choices: [
         { id: "a", text: "Fair (3/5)", why: "Correct. Full range against gravity with no added resistance is Fair." },
@@ -29,7 +29,7 @@ export const nbcot: QuestionBank = {
       concept: "Manual muscle testing grades", objective: "Interpret assessment results.",
     },
     {
-      id: "nbcot-002", version: 1, topic: "eval", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nbcot-002", version: 1, topic: "eval", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "An occupational therapist wants a client-centred interview that rates the client's own view of their performance and satisfaction in self-chosen occupations. Which tool fits best?",
       choices: [
         { id: "a", text: "Canadian Occupational Performance Measure (COPM)", why: "Correct. The COPM measures self-perceived performance and satisfaction in occupations the client identifies." },
@@ -42,7 +42,7 @@ export const nbcot: QuestionBank = {
       concept: "Client-centred assessment tools", objective: "Select appropriate assessment tools.",
     },
     {
-      id: "nbcot-003", version: 1, topic: "eval", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nbcot-003", version: 1, topic: "eval", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client after a brain injury is restless, confused and pulls at their lines, with behaviour out of proportion to the situation. On the Rancho Los Amigos scale, this most closely matches:",
       choices: [
         { id: "a", text: "Level IV: confused–agitated", why: "Correct. Level IV is marked by heightened activity, confusion and agitation." },
@@ -55,7 +55,7 @@ export const nbcot: QuestionBank = {
       concept: "Rancho Los Amigos levels", objective: "Identify factors that influence occupational performance.",
     },
     {
-      id: "nbcot-004", version: 1, topic: "plan", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nbcot-004", version: 1, topic: "plan", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which goal is written in the most measurable, client-centred way?",
       choices: [
         { id: "a", text: "Client will put on a pullover shirt independently, using one-handed techniques, within 2 weeks", why: "Correct. It names the client, the occupation, the level of independence, the method and a time frame." },
@@ -68,7 +68,7 @@ export const nbcot: QuestionBank = {
       concept: "Writing measurable goals", objective: "Develop a client-centred intervention plan.",
     },
     {
-      id: "nbcot-005", version: 1, topic: "plan", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nbcot-005", version: 1, topic: "plan", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In OTR and COTA practice, who is responsible for interpreting evaluation results and developing the intervention plan?",
       choices: [
         { id: "a", text: "The occupational therapist (OTR)", why: "Correct. The OT directs evaluation and planning; the OTA contributes under supervision." },
@@ -81,7 +81,7 @@ export const nbcot: QuestionBank = {
       concept: "OT and OTA roles", objective: "Collaborate within the occupational therapy team.",
     },
     {
-      id: "nbcot-006", version: 1, topic: "plan", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nbcot-006", version: 1, topic: "plan", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "In a SOAP note, where does the therapist record their interpretation of the client's progress toward goals?",
       choices: [
         { id: "a", text: "Assessment (A)", why: "Correct. The A section interprets the subjective and objective data." },
@@ -94,7 +94,7 @@ export const nbcot: QuestionBank = {
       concept: "SOAP documentation", objective: "Document occupational therapy services.",
     },
     {
-      id: "nbcot-007", version: 1, topic: "interv", difficulty: 2, kind: "multi", source: "original", review: "draft",
+      id: "nbcot-007", version: 1, topic: "interv", difficulty: 2, kind: "multi", source: "original", review: "expert-reviewed",
       stem: "A client is 2 days after a total hip replacement using a posterior approach and must follow hip precautions. Which THREE pieces of adaptive equipment best support safe lower-body dressing and toileting? Select three.",
       choices: [
         { id: "a", text: "Reacher", why: "Correct. It lets the client pick up items without bending past 90°." },
@@ -109,7 +109,7 @@ export const nbcot: QuestionBank = {
       concept: "Hip precautions and adaptive equipment", objective: "Select interventions that support occupational performance.",
     },
     {
-      id: "nbcot-008", version: 1, topic: "interv", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nbcot-008", version: 1, topic: "interv", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client with a C6 spinal cord injury has active wrist extension but no finger function. Which approach helps them pick up light objects?",
       choices: [
         { id: "a", text: "Using tenodesis: wrist extension passively closes the fingers", why: "Correct. Active wrist extension at C6 allows a tenodesis grasp." },
@@ -122,7 +122,7 @@ export const nbcot: QuestionBank = {
       concept: "Tenodesis in spinal cord injury", objective: "Select interventions for neurological conditions.",
     },
     {
-      id: "nbcot-009", version: 1, topic: "interv", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "nbcot-009", version: 1, topic: "interv", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client with left hemiplegia is learning to put on a button-up shirt. Which technique is recommended?",
       choices: [
         { id: "a", text: "Dress the affected (left) arm first", why: "Correct. Dress the affected side first and undress it last." },
@@ -135,7 +135,7 @@ export const nbcot: QuestionBank = {
       concept: "One-handed dressing techniques", objective: "Teach compensatory strategies for daily activities.",
     },
     {
-      id: "nbcot-010", version: 1, topic: "interv", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nbcot-010", version: 1, topic: "interv", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A client has carpal tunnel syndrome with night-time numbness. Which orthosis is most commonly used?",
       choices: [
         { id: "a", text: "A wrist orthosis with the wrist in a neutral position", why: "Correct. Neutral wrist positioning reduces pressure in the carpal tunnel." },
@@ -148,7 +148,7 @@ export const nbcot: QuestionBank = {
       concept: "Orthoses for carpal tunnel syndrome", objective: "Select orthotic interventions.",
     },
     {
-      id: "nbcot-011", version: 1, topic: "mgmt", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nbcot-011", version: 1, topic: "mgmt", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A colleague asks you about a client's diagnosis in a public hallway, though they aren't involved in the client's care. What should you do?",
       choices: [
         { id: "a", text: "Decline to share the information", why: "Correct. Health information is shared only with those who need it for care, and not in public." },
@@ -161,7 +161,7 @@ export const nbcot: QuestionBank = {
       concept: "Confidentiality", objective: "Uphold ethical and regulatory standards.",
     },
     {
-      id: "nbcot-012", version: 1, topic: "mgmt", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "nbcot-012", version: 1, topic: "mgmt", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A therapist wants to adopt a new intervention for clients with hand osteoarthritis. What is the best first step under evidence-based practice?",
       choices: [
         { id: "a", text: "Review current research and combine it with clinical expertise and client preferences", why: "Correct. Evidence-based practice combines research, expertise and client values." },

@@ -18,7 +18,7 @@ export const oet: QuestionBank = {
   ],
   questions: [
     {
-      id: "oet-001", version: 1, topic: "read", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "oet-001", version: 1, topic: "read", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Case notes: "${NOTE}" How many more days of antibiotics does the patient need?`,
       choices: [
         { id: "a", text: "5 days of oral antibiotics", why: "Correct. 'Complete 5 more days of oral antibiotics.'" },
@@ -31,7 +31,7 @@ export const oet: QuestionBank = {
       concept: "Locating detail in case notes", objective: "Find specific information in healthcare texts.",
     },
     {
-      id: "oet-002", version: 1, topic: "read", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "oet-002", version: 1, topic: "read", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A hospital policy states: \"Hand hygiene must be performed before and after every patient contact, after removing gloves, and after contact with the patient's surroundings.\" Which situation requires hand hygiene under this policy?",
       choices: [
         { id: "a", text: "After touching a patient's bed rail", why: "Correct. The bed rail is part of the patient's surroundings." },
@@ -44,7 +44,7 @@ export const oet: QuestionBank = {
       concept: "Applying workplace policies", objective: "Apply information from workplace texts.",
     },
     {
-      id: "oet-003", version: 1, topic: "read", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "oet-003", version: 1, topic: "read", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"Although the new dressing reduced healing time in most patients, its higher cost may limit its use in community settings.\" What is the writer's main concern?",
       choices: [
         { id: "a", text: "Cost may restrict wider use despite the clinical benefit", why: "Correct. 'Although' introduces the benefit, and the main clause raises the cost concern." },
@@ -57,7 +57,7 @@ export const oet: QuestionBank = {
       concept: "Writer's attitude and purpose", objective: "Identify the writer's opinion.",
     },
     {
-      id: "oet-004", version: 1, topic: "read", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "oet-004", version: 1, topic: "read", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A medication leaflet says: \"Do not take with grapefruit juice. Take with food to reduce stomach upset.\" Which advice is correct?",
       choices: [
         { id: "a", text: "Take it with a meal and avoid grapefruit juice", why: "Correct. Both instructions are followed." },
@@ -70,7 +70,7 @@ export const oet: QuestionBank = {
       concept: "Reading instructions precisely", objective: "Interpret patient information texts.",
     },
     {
-      id: "oet-005", version: 1, topic: "read", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "oet-005", version: 1, topic: "read", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"Patients should be reassessed within 30 minutes of receiving analgesia.\" In this sentence, \"reassessed\" means",
       choices: [
         { id: "a", text: "evaluated again", why: "Correct. 're-' means again; 'assess' means evaluate." },
@@ -83,7 +83,7 @@ export const oet: QuestionBank = {
       concept: "Healthcare vocabulary in context", objective: "Understand vocabulary in context.",
     },
     {
-      id: "oet-006", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "oet-006", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Case notes: "${NOTE}" You are writing a discharge letter to the patient's GP. Which detail is LEAST relevant to include?`,
       choices: [
         { id: "a", text: "The daughter visits weekly", why: "Correct. This is the least relevant detail for the GP's follow-up. (It could matter if support at home were a concern.)" },
@@ -96,7 +96,7 @@ export const oet: QuestionBank = {
       concept: "Selecting relevant case notes", objective: "Select relevant information for a letter.",
     },
     {
-      id: "oet-007", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "oet-007", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which opening sentence best states the purpose of a discharge letter to a GP?",
       choices: [
         { id: "a", text: "I am writing to inform you of Mr Ortiz's discharge today following treatment for community-acquired pneumonia, and to request a review in one week.", why: "Correct. States the purpose and the request clearly at the start." },
@@ -109,7 +109,7 @@ export const oet: QuestionBank = {
       concept: "Stating the purpose of a letter", objective: "Open a professional letter effectively.",
     },
     {
-      id: "oet-008", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "oet-008", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which version is the most concise and professional way to give a case-note detail in a letter?",
       choices: [
         { id: "a", text: "He was switched to oral antibiotics on day 3 and is now afebrile.", why: "Correct. Clear, concise and in full sentences." },
@@ -122,7 +122,7 @@ export const oet: QuestionBank = {
       concept: "Converting notes to prose", objective: "Write concise professional sentences.",
     },
     {
-      id: "oet-009", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "oet-009", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Which closing is most appropriate for a referral letter to a specialist?",
       choices: [
         { id: "a", text: "Thank you for seeing this patient. Please do not hesitate to contact me if you require further information.", why: "Correct. Polite, professional and offers further contact." },
@@ -135,7 +135,7 @@ export const oet: QuestionBank = {
       concept: "Closing a professional letter", objective: "Use an appropriate professional register.",
     },
     {
-      id: "oet-010", version: 1, topic: "speak", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "oet-010", version: 1, topic: "speak", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A worried patient says: \"I'm scared about this operation.\" Which response best shows empathy?",
       choices: [
         { id: "a", text: "It's completely understandable to feel scared. Can you tell me what worries you most?", why: "Correct. It acknowledges the feeling and invites the patient to share concerns." },
@@ -148,7 +148,7 @@ export const oet: QuestionBank = {
       concept: "Showing empathy", objective: "Respond empathetically to patients.",
     },
     {
-      id: "oet-011", version: 1, topic: "speak", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "oet-011", version: 1, topic: "speak", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "You need to explain to a patient what \"hypertension\" means. Which explanation is best?",
       choices: [
         { id: "a", text: "Hypertension means your blood pressure is higher than it should be, which can strain your heart and blood vessels over time.", why: "Correct. Plain language the patient can understand." },
@@ -161,7 +161,7 @@ export const oet: QuestionBank = {
       concept: "Explaining medical terms", objective: "Give information in patient-friendly language.",
     },
     {
-      id: "oet-012", version: 1, topic: "speak", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "oet-012", version: 1, topic: "speak", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "After explaining a new medication routine, what is the best way to check the patient has understood?",
       choices: [
         { id: "a", text: "Ask them to explain in their own words how they'll take the medication", why: "Correct. This 'teach-back' method confirms understanding." },

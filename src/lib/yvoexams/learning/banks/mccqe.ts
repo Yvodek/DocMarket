@@ -16,7 +16,7 @@ export const mccqe: QuestionBank = {
   ],
   questions: [
     {
-      id: "mccqe-001", version: 1, topic: "hp", difficulty: 1, kind: "numeric", source: "original", review: "draft",
+      id: "mccqe-001", version: 1, topic: "hp", difficulty: 1, kind: "numeric", source: "original", review: "expert-reviewed",
       stem: "A patient weighs 90 kg and is 1.80 m tall. What is their body mass index (BMI) in kg/m², to one decimal place?",
       answer: 27.8, tolerance: 0.1, unit: "kg/m²",
       explanation: "BMI is weight in kilograms divided by height in metres squared.",
@@ -25,7 +25,7 @@ export const mccqe: QuestionBank = {
       misconception: "Dividing by height without squaring it.",
     },
     {
-      id: "mccqe-002", version: 1, topic: "hp", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "mccqe-002", version: 1, topic: "hp", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 55-year-old with no symptoms and no family history asks about colorectal cancer screening. Which option is most appropriate?",
       choices: [
         { id: "a", text: "A fecal immunochemical test (FIT) every 2 years", why: "Correct. FIT every 2 years is a standard screening option for average-risk adults aged 50–74." },
@@ -38,7 +38,7 @@ export const mccqe: QuestionBank = {
       concept: "Colorectal cancer screening", objective: "Recommend appropriate screening.",
     },
     {
-      id: "mccqe-003", version: 1, topic: "acute", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "mccqe-003", version: 1, topic: "acute", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 62-year-old has 40 minutes of crushing chest pain. The ECG shows ST elevation in leads II, III and aVF. Besides arranging urgent reperfusion, which medication should be given first?",
       choices: [
         { id: "a", text: "Chewable acetylsalicylic acid (ASA)", why: "Correct. Early ASA reduces mortality in acute myocardial infarction." },
@@ -51,7 +51,7 @@ export const mccqe: QuestionBank = {
       concept: "Acute STEMI management", objective: "Manage acute coronary syndromes.",
     },
     {
-      id: "mccqe-004", version: 1, topic: "acute", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "mccqe-004", version: 1, topic: "acute", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "Minutes after eating peanuts, a patient has hives, wheeze, lip swelling and low blood pressure. What is the first treatment?",
       choices: [
         { id: "a", text: "Intramuscular epinephrine", why: "Correct. IM epinephrine is the first-line treatment for anaphylaxis." },
@@ -64,7 +64,7 @@ export const mccqe: QuestionBank = {
       concept: "Anaphylaxis management", objective: "Manage life-threatening emergencies.",
     },
     {
-      id: "mccqe-005", version: 1, topic: "acute", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "mccqe-005", version: 1, topic: "acute", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 19-year-old with type 1 diabetes has vomiting, deep rapid breathing, glucose 28 mmol/L, a low bicarbonate level and ketones. What is the first priority?",
       choices: [
         { id: "a", text: "Intravenous fluid resuscitation with isotonic saline", why: "Correct. Patients with DKA are very dehydrated; fluids come first, with potassium checked before insulin." },
@@ -77,7 +77,7 @@ export const mccqe: QuestionBank = {
       concept: "Diabetic ketoacidosis", objective: "Manage acute metabolic emergencies.",
     },
     {
-      id: "mccqe-006", version: 1, topic: "acute", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "mccqe-006", version: 1, topic: "acute", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 20-year-old has fever, headache, neck stiffness and a petechial rash. Blood cultures have been drawn. What is the next step?",
       choices: [
         { id: "a", text: "Give empirical intravenous antibiotics immediately", why: "Correct. Suspected bacterial meningitis needs antibiotics without delay." },
@@ -90,7 +90,7 @@ export const mccqe: QuestionBank = {
       concept: "Bacterial meningitis", objective: "Recognise and treat serious infections.",
     },
     {
-      id: "mccqe-007", version: 1, topic: "chronic", difficulty: 1, kind: "single", source: "original", review: "draft",
+      id: "mccqe-007", version: 1, topic: "chronic", difficulty: 1, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A 50-year-old is newly diagnosed with type 2 diabetes, with normal kidney function and no contraindications. Which medication is usually started first, alongside lifestyle changes?",
       choices: [
         { id: "a", text: "Metformin", why: "Correct. Metformin is the usual first-line agent." },
@@ -103,7 +103,7 @@ export const mccqe: QuestionBank = {
       concept: "First-line therapy for type 2 diabetes", objective: "Manage chronic disease.",
     },
     {
-      id: "mccqe-008", version: 1, topic: "chronic", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "mccqe-008", version: 1, topic: "chronic", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient has heart failure with reduced ejection fraction. Which medication class is shown to reduce mortality?",
       choices: [
         { id: "a", text: "Beta-blockers such as bisoprolol", why: "Correct. Evidence-based beta-blockers reduce mortality in HFrEF." },
@@ -116,7 +116,7 @@ export const mccqe: QuestionBank = {
       concept: "Heart failure pharmacotherapy", objective: "Manage chronic cardiovascular disease.",
     },
     {
-      id: "mccqe-009", version: 1, topic: "chronic", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "mccqe-009", version: 1, topic: "chronic", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient with asthma uses their salbutamol inhaler most days and wakes at night with symptoms twice a week. What is the best next step?",
       choices: [
         { id: "a", text: "Start or step up an inhaled corticosteroid-based controller", why: "Correct. These symptoms show poor control, which needs anti-inflammatory controller therapy." },
@@ -129,7 +129,7 @@ export const mccqe: QuestionBank = {
       concept: "Asthma control", objective: "Adjust therapy in chronic disease.",
     },
     {
-      id: "mccqe-010", version: 1, topic: "chronic", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "mccqe-010", version: 1, topic: "chronic", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "For most non-pregnant adults with type 2 diabetes, what is the usual HbA1c target?",
       choices: [
         { id: "a", text: "7.0% or less", why: "Correct. This is the usual target, individualised to the patient." },
@@ -142,7 +142,7 @@ export const mccqe: QuestionBank = {
       concept: "Glycaemic targets", objective: "Monitor chronic disease control.",
     },
     {
-      id: "mccqe-011", version: 1, topic: "psych", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "mccqe-011", version: 1, topic: "psych", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A patient with depression says they feel hopeless. What should the physician do next?",
       choices: [
         { id: "a", text: "Ask directly whether they are having thoughts of suicide", why: "Correct. Asking directly is essential and doesn't increase suicide risk." },
@@ -155,7 +155,7 @@ export const mccqe: QuestionBank = {
       concept: "Suicide risk assessment", objective: "Assess psychosocial risk.",
     },
     {
-      id: "mccqe-012", version: 1, topic: "psych", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "mccqe-012", version: 1, topic: "psych", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "A competent adult understands the risks and refuses a recommended blood transfusion for personal reasons. What should the physician do?",
       choices: [
         { id: "a", text: "Respect the refusal and offer acceptable alternatives", why: "Correct. A capable adult may refuse treatment." },

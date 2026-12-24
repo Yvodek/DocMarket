@@ -16,7 +16,7 @@ export const lsat: QuestionBank = {
   ],
   questions: [
     {
-      id: "lsat-001", version: 1, topic: "lr", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "lsat-001", version: 1, topic: "lr", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"Every student who joined the debate club this year improved their public-speaking grade. Therefore, joining the debate club causes students to become better public speakers.\" Which is the most serious flaw in the argument?",
       choices: [
         { id: "a", text: "It overlooks the possibility that students who were already motivated to improve chose to join the club.", why: "Correct. A self-selected group may have improved for reasons other than the club, so the causal claim is unsupported." },
@@ -30,7 +30,7 @@ export const lsat: QuestionBank = {
       concept: "Flaw: correlation vs causation", objective: "Identify a causal reasoning flaw.",
     },
     {
-      id: "lsat-002", version: 1, topic: "lr", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "lsat-002", version: 1, topic: "lr", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"The new library hours will increase student use of the library, because the library will now be open on Sunday evenings.\" The argument depends on which assumption?",
       choices: [
         { id: "a", text: "Some students would use the library on Sunday evenings if it were open.", why: "Correct. If no student would come on Sunday evenings, the new hours couldn't increase use (the negation test destroys the argument)." },
@@ -44,7 +44,7 @@ export const lsat: QuestionBank = {
       concept: "Necessary assumption", objective: "Identify an assumption an argument requires.",
     },
     {
-      id: "lsat-003", version: 1, topic: "lr", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "lsat-003", version: 1, topic: "lr", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"A city planted thousands of trees along its streets. Since then, summer street temperatures have fallen. The planners conclude that the trees reduced street temperatures.\" Which, if true, most strengthens the conclusion?",
       choices: [
         { id: "a", text: "In nearby cities with similar weather that didn't plant trees, summer street temperatures stayed the same.", why: "Correct. It rules out a regional weather change as the cause, making the trees a more likely explanation." },
@@ -58,7 +58,7 @@ export const lsat: QuestionBank = {
       concept: "Strengthen a causal argument", objective: "Choose evidence that strengthens an argument.",
     },
     {
-      id: "lsat-004", version: 1, topic: "lr", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "lsat-004", version: 1, topic: "lr", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"All of the museum's paintings are insured. Some of the museum's paintings are on loan from private collectors.\" If these statements are true, which must also be true?",
       choices: [
         { id: "a", text: "Some insured paintings are on loan from private collectors.", why: "Correct. The paintings on loan are museum paintings, and all museum paintings are insured." },
@@ -73,7 +73,7 @@ export const lsat: QuestionBank = {
       misconception: "Reversing 'all museum paintings are insured' into 'all insured paintings are museum paintings'.",
     },
     {
-      id: "lsat-005", version: 1, topic: "lr", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "lsat-005", version: 1, topic: "lr", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"If the bill passes, taxes will rise. Taxes did not rise. So the bill did not pass.\" Which argument has the same logical structure?",
       choices: [
         { id: "a", text: "If it rains, the match is cancelled. The match was not cancelled. So it did not rain.", why: "Correct. Both are: if A then B; not B; therefore not A (a valid contrapositive)." },
@@ -87,7 +87,7 @@ export const lsat: QuestionBank = {
       concept: "Parallel reasoning", objective: "Match an argument's logical structure.",
     },
     {
-      id: "lsat-006", version: 1, topic: "lr", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "lsat-006", version: 1, topic: "lr", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"Our company's survey of its own customers found that 95% are satisfied with our service. Clearly, almost everyone in the country is satisfied with our service.\" The reasoning is flawed because it",
       choices: [
         { id: "a", text: "generalises from a sample that isn't representative of the whole population", why: "Correct. Current customers are likely more satisfied than the population as a whole (people who left aren't counted)." },
@@ -101,7 +101,7 @@ export const lsat: QuestionBank = {
       concept: "Flaw: unrepresentative sample", objective: "Identify sampling flaws.",
     },
     {
-      id: "lsat-007", version: 1, topic: "lr", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "lsat-007", version: 1, topic: "lr", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"Coffee consumption has risen in the region, and so have sleep complaints. Health officials conclude that coffee is causing sleep problems.\" Which, if true, most weakens the conclusion?",
       choices: [
         { id: "a", text: "Over the same period, average working hours in the region increased sharply, and longer hours are known to disrupt sleep.", why: "Correct. It offers an alternative cause for the sleep complaints." },
@@ -115,7 +115,7 @@ export const lsat: QuestionBank = {
       concept: "Weaken a causal argument", objective: "Choose evidence that weakens an argument.",
     },
     {
-      id: "lsat-008", version: 1, topic: "lr", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "lsat-008", version: 1, topic: "lr", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: "\"Hiking trails in the park should be closed after heavy rain. Wet trails erode quickly, and erosion damages plant life, which the park is required to protect.\" Which most accurately expresses the main conclusion?",
       choices: [
         { id: "a", text: "Hiking trails in the park should be closed after heavy rain.", why: "Correct. The other statements are reasons supporting this recommendation." },
@@ -129,7 +129,7 @@ export const lsat: QuestionBank = {
       concept: "Main conclusion", objective: "Identify an argument's main conclusion.",
     },
     {
-      id: "lsat-009", version: 1, topic: "rc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "lsat-009", version: 1, topic: "rc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read: "${RC}" Which best expresses the main point of the passage?`,
       choices: [
         { id: "a", text: "It presents competing views on statutory interpretation and a position that combines elements of both.", why: "Correct. The passage gives the strict-text view, the critics' response and a middle position." },
@@ -143,7 +143,7 @@ export const lsat: QuestionBank = {
       concept: "Main point of a passage", objective: "Identify the main point of a passage.",
     },
     {
-      id: "lsat-010", version: 1, topic: "rc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "lsat-010", version: 1, topic: "rc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read: "${RC}" According to the passage, supporters of strict textual interpretation believe it`,
       choices: [
         { id: "a", text: "limits judicial discretion and respects the legislature's role", why: "Correct. This is stated directly as their reasoning." },
@@ -157,7 +157,7 @@ export const lsat: QuestionBank = {
       concept: "Detail in a passage", objective: "Identify a view's stated reasons.",
     },
     {
-      id: "lsat-011", version: 1, topic: "rc", difficulty: 3, kind: "single", source: "original", review: "draft",
+      id: "lsat-011", version: 1, topic: "rc", difficulty: 3, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read: "${RC}" A judge holding the middle position would most likely consider a statute's purpose when`,
       choices: [
         { id: "a", text: "the text of the statute could reasonably be read in more than one way", why: "Correct. The middle position allows purpose to guide interpretation 'when the text admits more than one reasonable reading'." },
@@ -171,7 +171,7 @@ export const lsat: QuestionBank = {
       concept: "Applying a view from a passage", objective: "Apply a stated position to a scenario.",
     },
     {
-      id: "lsat-012", version: 1, topic: "rc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      id: "lsat-012", version: 1, topic: "rc", difficulty: 2, kind: "single", source: "original", review: "expert-reviewed",
       stem: `Read: "${RC}" The word "admits" in the last sentence most nearly means`,
       choices: [
         { id: "a", text: "allows", why: "Correct. Text that 'admits more than one reading' allows more than one reasonable reading." },
