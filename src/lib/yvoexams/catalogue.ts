@@ -45,7 +45,7 @@ export const categories: Category[] = [
   { name: "Business & Management", short: "Business", desc: "Business school admissions and management credentials", exams: "GMAT · CBAP · Six Sigma", icon: "◆" },
   { name: "Information Technology", short: "Technology", desc: "IT, cloud, networking and cybersecurity", exams: "CompTIA · Cisco · AWS · Azure · CISSP", icon: "⌘" },
   { name: "Academic", short: "Academic", desc: "School-leaving, admissions and university exams", exams: "SAT · ACT · AP · GRE · A-levels · IB", icon: "▤" },
-  { name: "Languages", short: "Languages", desc: "International language proficiency tests", exams: "IELTS · TOEFL · PTE · OET", icon: "文" },
+  { name: "Languages", short: "Languages", desc: "International language proficiency tests", exams: "IELTS · TOEFL · PTE · OET · Duolingo", icon: "文" },
   { name: "Professional Certifications", short: "Certifications", desc: "Credentials across industries and occupations", exams: "PMP · SHRM · PRINCE2 · Safety", icon: "✓" },
 ];
 
@@ -77,6 +77,8 @@ export const exams: Exam[] = [
   { slug: "npte", name: "PT / NPTE", field: H, note: "National Physical Therapy Examination", tag: "Allied Health" },
   { slug: "mccqe-part-1", name: "MCCQE Part I", field: H, note: "Medical Council of Canada Qualifying Examination", tag: "Medical" },
   { slug: "usmle", name: "USMLE", field: H, note: "United States Medical Licensing Examination", tag: "Licensing" },
+  { slug: "mcat", name: "MCAT", field: H, note: "Medical College Admission Test for US and Canadian medical schools", tag: "Admissions" },
+  { slug: "ptce", name: "PTCE (PTCB CPhT)", field: H, note: "Pharmacy Technician Certification Exam", tag: "Pharmacy" },
   { slug: "plab", name: "PLAB", field: H, note: "UK medical licensing assessment", tag: "Licensing" },
   { slug: "fe-exam", name: "FE / EIT", field: "Engineering", note: "Fundamentals of Engineering", tag: "Licensing" },
   { slug: "pe-exam", name: "PE", field: "Engineering", note: "Professional Engineer licensure", tag: "Licensing" },
@@ -96,6 +98,7 @@ export const exams: Exam[] = [
   { slug: "cisco-ccna", name: "Cisco CCNA", field: "Information Technology", note: "Networking certification", tag: "Certification" },
   { slug: "aws-solutions-architect", name: "AWS Solutions Architect", field: "Information Technology", note: "Cloud architecture certification", tag: "Certification" },
   { slug: "azure-fundamentals", name: "Microsoft Azure Fundamentals", field: "Information Technology", note: "Cloud fundamentals certification", tag: "Certification" },
+  { slug: "comptia-network-plus", name: "CompTIA Network+", field: "Information Technology", note: "Networking certification (N10-009)", tag: "Certification" },
   { slug: "cissp", name: "CISSP", field: "Information Technology", note: "Advanced information security certification", tag: "Certification" },
   { slug: "sat", name: "SAT", field: "Academic", note: "College admission assessment", tag: "Admissions" },
   { slug: "act", name: "ACT", field: "Academic", note: "College readiness and admission test", tag: "Admissions" },
@@ -106,6 +109,7 @@ export const exams: Exam[] = [
   { slug: "ielts-academic", name: "IELTS Academic", field: "Languages", note: "Academic English proficiency", tag: "International" },
   { slug: "toefl-ibt", name: "TOEFL iBT", field: "Languages", note: "English language proficiency", tag: "International" },
   { slug: "pte-academic", name: "PTE Academic", field: "Languages", note: "Computer-based English proficiency test", tag: "International" },
+  { slug: "duolingo-english-test", name: "Duolingo English Test", field: "Languages", note: "Online English proficiency test for university admissions", tag: "International" },
   { slug: "oet", name: "OET Medicine & Nursing", field: "Languages", note: "Occupational English Test for healthcare professionals", tag: "Healthcare" },
   { slug: "pmp", name: "PMP", field: "Professional Certifications", note: "Project Management Professional", tag: "Certification" },
   { slug: "shrm-cp", name: "SHRM-CP", field: "Professional Certifications", note: "Human resources certification", tag: "Certification" },

@@ -57,6 +57,10 @@ import { ibDiploma } from "./banks/ib-diploma";
 import { hesiA2 } from "./banks/hesi-a2";
 import { hesiExitExam } from "./banks/hesi-exit-exam";
 import { ascpBoc } from "./banks/ascp-boc";
+import { mcat } from "./banks/mcat";
+import { duolingoEnglishTest } from "./banks/duolingo-english-test";
+import { comptiaNetworkPlus } from "./banks/comptia-network-plus";
+import { ptce } from "./banks/ptce";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
@@ -118,6 +122,10 @@ export const banks: Record<string, QuestionBank> = {
   [hesiA2.examSlug]: hesiA2,
   [hesiExitExam.examSlug]: hesiExitExam,
   [ascpBoc.examSlug]: ascpBoc,
+  [mcat.examSlug]: mcat,
+  [duolingoEnglishTest.examSlug]: duolingoEnglishTest,
+  [comptiaNetworkPlus.examSlug]: comptiaNetworkPlus,
+  [ptce.examSlug]: ptce,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];

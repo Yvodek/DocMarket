@@ -390,3 +390,14 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
   - The keywords live in `SEO_KEYWORDS` and `examKeywords()` in `src/lib/yvoexams/config.ts`.
 - Guide body text that describes how an exam is delivered (for example "online proctored" or "remote proctoring") is unchanged, because it is factual exam information.
 - Google ignores the `keywords` meta tag. Titles and descriptions are what count for ranking and click-through.
+
+## Batch 20: new catalogue exams (2026-12-24)
+
+- Every one of the original 58 exams already had a guide, so this batch adds four new exams that students search for a lot: **MCAT**, **Duolingo English Test**, **CompTIA Network+** and **PTCE (PTCB CPhT)**. Each has a guide and a practice bank of 12 original questions. The catalogue now has 62 exams and 62 banks.
+- **Facts checked on official sites:**
+  - MCAT: fees, retake limits and delivery (AAMC). The AAMC exam-overview page returned 404, so the section counts and times and the 472–528 scale were written from general knowledge (`unverified: true`).
+  - CompTIA Network+ N10-009: question count, time, pass score, domains and languages.
+  - PTCE: question count, time, scores, fee, eligibility and recertification. The domain weights come from the PTCE Content Outline PDF, effective January 2026.
+- **Duolingo English Test:** the official pages didn't render for automated reading, so the guide was written from general knowledge (`unverified: true`) and leaves out the fee.
+- **Network+ and PTCE delivery and renewal details** (online option, 3-year renewal, Pearson VUE) were added from general knowledge.
+- **Test count updates:** 62 exam cards, 63 practice cards, 7 IT exams, 6 related exams. The IT category now fills all six related-exam slots.
