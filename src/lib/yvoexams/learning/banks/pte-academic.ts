@@ -1,0 +1,177 @@
+import type { QuestionBank } from "../types";
+
+// Original practice items in PTE Academic Reading question types and related
+// writing skills, as described on pearsonpte.com. Speaking and Listening need
+// audio and recording, so they are covered in the guide.
+
+export const pte: QuestionBank = {
+  examSlug: "pte-academic",
+  outlineNote: "Topics are PTE Academic Reading question types and writing skills described by Pearson. Speaking and Listening need audio and recording, so they're covered in the guide.",
+  secondsPerQuestion: 75,
+  approach: "Reading items in PTE formats (fill in the blanks, multiple choice, reorder paragraphs) and writing skills such as grammar, vocabulary and summarising. Rationales explain the grammar or meaning clue that decides each answer.",
+  topics: [
+    { id: "fib", name: "Reading · Fill in the Blanks", share: 0.3 },
+    { id: "mc", name: "Reading · Multiple Choice", share: 0.25 },
+    { id: "reorder", name: "Reading · Reorder Paragraph", share: 0.15 },
+    { id: "write", name: "Writing skills (grammar, vocabulary, summarising)", share: 0.3 },
+  ],
+  questions: [
+    {
+      id: "pte-001", version: 1, topic: "fib", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "Choose the word that best fills the blank: \"The new policy had a significant ______ on employee morale.\"",
+      choices: [
+        { id: "a", text: "impact", why: "Correct. 'Have an impact on' is a natural collocation, and 'impact' fits after 'significant'." },
+        { id: "b", text: "affect", why: "'Affect' is usually a verb; the noun needed here is 'effect' or 'impact'." },
+        { id: "c", text: "impacted", why: "A verb form; a noun is needed after 'a significant'." },
+        { id: "d", text: "influencing", why: "A verb form, so it doesn't fit after an adjective." },
+      ],
+      answer: "a",
+      explanation: "Check the word form needed (noun after 'a significant') and common collocations.",
+      concept: "Collocations and word forms", objective: "Choose words that fit grammar and collocation.",
+    },
+    {
+      id: "pte-002", version: 1, topic: "fib", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "Choose the word that best fills the blank: \"Despite the heavy rain, the match went ______ as planned.\"",
+      choices: [
+        { id: "a", text: "ahead", why: "Correct. 'Go ahead' means proceed, which fits 'as planned'." },
+        { id: "b", text: "off", why: "'Went off' can mean exploded or happened, but 'went ahead as planned' is the natural phrase." },
+        { id: "c", text: "over", why: "'Went over' means reviewed or exceeded, which doesn't fit." },
+        { id: "d", text: "out", why: "'Went out' means left or was extinguished." },
+      ],
+      answer: "a",
+      explanation: "Phrasal verbs are common in fill-in-the-blank items. Learn them in context.",
+      concept: "Phrasal verbs in context", objective: "Choose the correct phrasal verb.",
+    },
+    {
+      id: "pte-003", version: 1, topic: "fib", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "Choose the word that best fills the blank: \"The research was ______ by a grant from the university.\"",
+      choices: [
+        { id: "a", text: "funded", why: "Correct. A passive verb is needed ('was funded by'), and 'funded' fits a grant." },
+        { id: "b", text: "fund", why: "Base form; the passive needs a past participle." },
+        { id: "c", text: "funding", why: "'Was funding by' is ungrammatical." },
+        { id: "d", text: "fundamental", why: "An adjective with a different meaning." },
+      ],
+      answer: "a",
+      explanation: "'Was ___ by' signals the passive voice, which needs a past participle.",
+      concept: "Passive voice", objective: "Use verb forms correctly.",
+    },
+    {
+      id: "pte-004", version: 1, topic: "mc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "\"Remote work has grown rapidly. While many employees value the flexibility, some managers worry about collaboration and company culture. Hybrid arrangements, combining office and home days, are becoming a popular compromise.\" What is the main point of the passage?",
+      choices: [
+        { id: "a", text: "Hybrid work is emerging as a compromise between the benefits and concerns of remote work.", why: "Correct. The passage weighs the benefits and concerns and ends with hybrid work as the compromise." },
+        { id: "b", text: "All managers oppose remote work.", why: "'Some managers' are concerned; not all." },
+        { id: "c", text: "Remote work has declined.", why: "The passage says it has grown." },
+        { id: "d", text: "Employees dislike flexibility.", why: "The passage says many value it." },
+      ],
+      answer: "a",
+      explanation: "Main-point answers reflect the whole passage. Avoid extreme words like 'all'.",
+      concept: "Main idea in short texts", objective: "Identify the main point.",
+    },
+    {
+      id: "pte-005", version: 1, topic: "mc", difficulty: 3, kind: "multi", source: "original", review: "draft",
+      stem: "\"Urban trees provide shade that lowers street temperatures, absorb rainwater that would otherwise flood drains, and offer habitat for birds. However, roots can damage pavements if species are poorly chosen.\" Which benefits of urban trees are mentioned? Select all that apply.",
+      choices: [
+        { id: "a", text: "Lowering street temperatures", why: "Correct. 'Provide shade that lowers street temperatures.'" },
+        { id: "b", text: "Reducing flooding of drains", why: "Correct. They 'absorb rainwater that would otherwise flood drains'." },
+        { id: "c", text: "Providing habitat for birds", why: "Correct. 'Offer habitat for birds.'" },
+        { id: "d", text: "Repairing pavements", why: "Incorrect. Roots can damage pavements." },
+        { id: "e", text: "Producing fruit for residents", why: "Incorrect. Not mentioned." },
+      ],
+      answer: ["a", "b", "c"],
+      explanation: "In multiple-answer items, check each option against the text. A drawback isn't a benefit.",
+      concept: "Multiple answers: detail", objective: "Identify all supported details.",
+    },
+    {
+      id: "pte-006", version: 1, topic: "reorder", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "Put the sentences in the most logical order. (1) As a result, many coastal towns now invest in sea walls. (2) Sea levels have been rising for decades. (3) This has increased the risk of flooding in low-lying areas. (4) However, sea walls are expensive to build and maintain.",
+      choices: [
+        { id: "a", text: "2, 3, 1, 4", why: "Correct. Cause (rising seas), effect (flood risk), response (sea walls), then a drawback (cost)." },
+        { id: "b", text: "1, 2, 3, 4", why: "'As a result' can't open the paragraph; it needs a cause before it." },
+        { id: "c", text: "3, 2, 4, 1", why: "'This' in sentence 3 refers back to sentence 2, so sentence 2 must come first." },
+        { id: "d", text: "4, 1, 2, 3", why: "'However' needs something before it to contrast with." },
+      ],
+      answer: "a",
+      explanation: "Find the opening sentence (one that doesn't depend on another), then follow pronouns and linking words.",
+      concept: "Cohesion clues for ordering", objective: "Order sentences using cohesion clues.",
+    },
+    {
+      id: "pte-007", version: 1, topic: "reorder", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "Which sentence is most likely to open a paragraph?",
+      choices: [
+        { id: "a", text: "Many universities now offer online degree programmes.", why: "Correct. It introduces the topic without referring back to anything." },
+        { id: "b", text: "This trend has accelerated in recent years.", why: "'This trend' refers back to something earlier." },
+        { id: "c", text: "However, not all employers value these degrees equally.", why: "'However' contrasts with an earlier point." },
+        { id: "d", text: "They also allow students to study at their own pace.", why: "'They also' depends on an earlier sentence." },
+      ],
+      answer: "a",
+      explanation: "Opening sentences usually introduce the topic and don't start with pronouns or linking words.",
+      concept: "Topic sentences", objective: "Identify opening sentences.",
+    },
+    {
+      id: "pte-008", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "Which sentence is grammatically correct?",
+      choices: [
+        { id: "a", text: "Neither the manager nor the employees were informed.", why: "Correct. With 'neither … nor', the verb agrees with the nearer subject ('employees', plural)." },
+        { id: "b", text: "Neither the manager nor the employees was informed.", why: "The verb should agree with the nearer subject, 'employees'." },
+        { id: "c", text: "Neither the manager or the employees were informed.", why: "'Neither' pairs with 'nor', not 'or'." },
+        { id: "d", text: "Neither the manager nor the employees been informed.", why: "Missing an auxiliary verb." },
+      ],
+      answer: "a",
+      explanation: "With either/or and neither/nor, the verb agrees with the closer subject.",
+      concept: "Agreement with correlative conjunctions", objective: "Write grammatically accurate sentences.",
+    },
+    {
+      id: "pte-009", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "Which one-sentence summary best captures this text? \"Electric buses cost more to buy than diesel buses, but they are cheaper to run and maintain. Over a bus's lifetime, many cities find the total cost is similar or lower, while air quality improves.\"",
+      choices: [
+        { id: "a", text: "Although electric buses cost more upfront, their lower running and maintenance costs can make their lifetime cost similar or lower than diesel buses while improving air quality.", why: "Correct. It covers the cost trade-off, the lifetime result and the air-quality benefit in one complete sentence." },
+        { id: "b", text: "Electric buses are expensive.", why: "Leaves out the main point about lifetime costs and air quality." },
+        { id: "c", text: "Diesel buses are always cheaper.", why: "Contradicts the text." },
+        { id: "d", text: "Cities like buses. Air is important.", why: "Two vague sentences that miss the key ideas." },
+      ],
+      answer: "a",
+      explanation: "A good summary includes all the main ideas, accurately, in one grammatical sentence.",
+      concept: "Summarising in one sentence", objective: "Summarise key ideas accurately.",
+    },
+    {
+      id: "pte-010", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "Which word is spelled correctly?",
+      choices: [
+        { id: "a", text: "accommodation", why: "Correct. Double 'c' and double 'm'." },
+        { id: "b", text: "acommodation", why: "Missing one 'c'." },
+        { id: "c", text: "accomodation", why: "Missing one 'm'." },
+        { id: "d", text: "acomodation", why: "Missing a 'c' and an 'm'." },
+      ],
+      answer: "a",
+      explanation: "Spelling is assessed in written responses, so learn commonly misspelled academic words.",
+      concept: "Spelling of academic words", objective: "Spell common academic words correctly.",
+    },
+    {
+      id: "pte-011", version: 1, topic: "write", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "Which sentence best introduces an essay arguing that public transport should be free?",
+      choices: [
+        { id: "a", text: "While free public transport would require significant funding, I believe its benefits for congestion, the environment and social equity outweigh the costs.", why: "Correct. It acknowledges the other side and states a clear position with reasons." },
+        { id: "b", text: "Transport is when you go places.", why: "Vague, and gives no position." },
+        { id: "c", text: "I will write about transport now.", why: "Announces the topic without a position." },
+        { id: "d", text: "Free public transport.", why: "A fragment, not a sentence." },
+      ],
+      answer: "a",
+      explanation: "A strong introduction states a clear position and previews the main reasons.",
+      concept: "Essay introductions", objective: "Write a clear thesis statement.",
+    },
+    {
+      id: "pte-012", version: 1, topic: "mc", difficulty: 2, kind: "single", source: "original", review: "draft",
+      stem: "\"The museum, which reopened last spring after a two-year renovation, now attracts twice as many visitors as before.\" What can be concluded?",
+      choices: [
+        { id: "a", text: "Visitor numbers have increased since the renovation.", why: "Correct. It 'now attracts twice as many visitors as before'." },
+        { id: "b", text: "The renovation took two months.", why: "It took two years." },
+        { id: "c", text: "The museum closed permanently.", why: "It reopened." },
+        { id: "d", text: "Visitor numbers fell by half.", why: "They doubled." },
+      ],
+      answer: "a",
+      explanation: "Base the answer only on what the sentence states.",
+      concept: "Single-answer detail questions", objective: "Identify supported conclusions.",
+    },
+  ],
+};

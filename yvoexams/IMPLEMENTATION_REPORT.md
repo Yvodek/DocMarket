@@ -199,3 +199,15 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Test change:** the "guide in preparation" browser test now uses A-levels, because LSAT has a guide.
 - **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
 - **Tests:** 11 unit tests (15 banks) and 34 browser tests. One run had a single intermittent failure in the existing mobile Guaranteed Pass test (the test taps the button before the page is interactive); it passed 3 of 3 reruns.
+
+## Guides batch 6 (2026-12-24)
+
+- **New guides and practice banks:**
+  - **NAPLEX:** 225 questions in 6 hours, pass/fail, 5 attempts (3 per 12 months), results timing, and the five-domain content outline effective May 1, 2025, read from NABP's PDF; 13 questions, including typed calculations.
+  - **PANCE:** 300 questions in five 60-minute blocks, 200–800 scale with a passing standard of 350, $550 fee, eligibility and retake rules, and the January 2025 blueprint (task and medical content categories); 15 clinical vignettes.
+  - **PTE Academic:** about 2 hours in three parts with timings and question types (including the two added after August 7, 2025), 10–90 scale, AI scoring with human review, results and validity, test-centre-only delivery; 12 Reading and writing-skills questions.
+- **Left out:** facts that couldn't be confirmed, including the NAPLEX exam fee and break structure, PANCE retake fees, PTE fees (they vary by country), and PTE question counts.
+- **Skipped:** USMLE Step 1, because usmle.org returned HTTP 403 for every page.
+- **Test reliability:** the Guaranteed Pass browser test checked the scroll position once after a fixed 2.2-second wait. As the homepage grew, smooth scrolling sometimes took longer on a busy machine. The test now waits for the page to load and polls for up to 6 seconds. A standalone trace confirmed the button scrolls to the section and focuses its heading.
+- **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
+- **Tests:** 11 unit tests (18 banks) and 37 browser tests pass against the production build.

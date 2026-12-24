@@ -127,7 +127,7 @@ test("homepage sample question and practice links", async ({ page }) => {
   await sample.getByRole("button", { name: "Check answer" }).click();
   await expect(sample.locator(".feedback")).toContainText("Correct");
   await expect(sample.getByRole("link", { name: "Keep practising →" })).toHaveAttribute("href", "/exams/nclex-rn/practice");
-  await expect(page.locator("#practice .practice-cards a")).toHaveCount(16); // 15 practice banks + dashboard
+  await expect(page.locator("#practice .practice-cards a")).toHaveCount(19); // 18 practice banks + dashboard
   expect(errors).toEqual([]);
 });
 
@@ -154,6 +154,9 @@ for (const [slug, fact, topic] of [
   ["sat", "54 questions, 64 minutes", "Advanced Math"],
   ["act", "50 questions, 35 minutes (required)", "Science · 40 questions, 40 minutes"],
   ["lsat", "120–180", "Logical Reasoning (2 sections)"],
+  ["naplex", "225, in a computerised fixed form", "Person-Centered Assessment and Treatment Planning"],
+  ["pance", "200–800; passing standard 350", "Formulating Most Likely Diagnosis"],
+  ["pte-academic", "10–90 overall", "Reorder Paragraph"],
 ] as const) {
   test(`new guide ${slug}: facts, blueprint, unreviewed noindex, working practice`, async ({ page }) => {
     const errors = trackErrors(page);

@@ -96,11 +96,12 @@ for (const vp of [{ name: "desktop", width: 1440, height: 900 }, { name: "tablet
     test("Guaranteed Pass + Talk to an Expert enquiry", async ({ page }) => {
       const errors = trackErrors(page);
       await page.goto("/exams");
+      // The button's click handler attaches on hydration; wait for scripts to finish loading first.
+      await page.waitForLoadState("networkidle");
       await page.locator("#gpFloat").click();
-      await page.waitForTimeout(2200);
-      const gp = await page.evaluate(() => ({ top: document.getElementById("guaranteed-pass")!.getBoundingClientRect().top, focus: document.activeElement?.id }));
-      expect(gp.top).toBeLessThan(120);
-      expect(gp.focus).toBe("gpTitle");
+      // Smooth scrolling over a long page can take longer on a busy machine, so poll rather than sleep.
+      await expect.poll(() => page.evaluate(() => document.getElementById("guaranteed-pass")!.getBoundingClientRect().top), { timeout: 6000 }).toBeLessThan(120);
+      expect(await page.evaluate(() => document.activeElement?.id)).toBe("gpTitle");
       await expect(page.locator("#guaranteed-pass")).toContainText("LET AN EXPERT HANDLE YOUR HASSLE.");
       await expect(page.locator("#guaranteed-pass .programme-price")).toHaveText("$400");
       await page.locator("#guaranteed-pass .programme-card [data-enquire]").click();
