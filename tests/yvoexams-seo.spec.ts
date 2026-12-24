@@ -49,6 +49,12 @@ test("category page lists every exam in the field with guide and practice links"
   await page.goto("/exams/category/information-technology");
   await expect(page.locator("h1")).toContainText("Information Technology");
   await expect(page.locator(".cat-exam")).toHaveCount(9);
+  await expect(page.locator(".cat-art")).toBeVisible();
+  const og = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(og).toContain("/yvoexams/og/information-technology.png");
+  const img = await page.request.get(new URL(og!).pathname);
+  expect(img.status()).toBe(200);
+  expect(img.headers()["content-type"]).toContain("image/png");
   await expect(page.locator(".cat-exam h3 a", { hasText: "CISA" })).toHaveAttribute("href", "/exams/cisa");
   await expect(page.locator(".programme-price")).toHaveText("$400");
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);

@@ -6,6 +6,7 @@ import { getGuide } from "@/lib/yvoexams/guides";
 import { getBank, practicePath } from "@/lib/yvoexams/learning";
 import { PROGRAMME, YVO_BRAND, clip } from "@/lib/yvoexams/config";
 import { categoryPath, categorySlug } from "@/lib/yvoexams/seo";
+import { CATEGORY_ART_VIEWBOX, categoryArt } from "@/lib/yvoexams/category-art";
 import { JsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo/jsonld";
 import { absoluteUrl } from "@/lib/config/site";
 
@@ -18,6 +19,8 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return categories.map((c) => ({ category: categorySlug(c.name) }));
 }
+
+const shareImage = (name: string) => `/yvoexams/og/${categorySlug(name)}.png`;
 
 const findCategory = (slug: string) => categories.find((c) => categorySlug(c.name) === slug);
 
@@ -32,7 +35,8 @@ export async function generateMetadata({ params }: PageProps<"/exams/category/[c
     description,
     keywords: [`${cat.short.toLowerCase()} exam help`, `${cat.short.toLowerCase()} exam preparation`, `${cat.short.toLowerCase()} practice questions`, ...list.slice(0, 6).map((e) => `${e.name} exam help`)],
     alternates: { canonical: categoryPath(cat.name) },
-    openGraph: { type: "website", title, description, url: categoryPath(cat.name) },
+    openGraph: { type: "website", title, description, url: categoryPath(cat.name), images: [{ url: shareImage(cat.name), width: 1200, height: 630, alt: `${cat.name} exam preparation` }] },
+    twitter: { card: "summary_large_image", title, description, images: [shareImage(cat.name)] },
   };
 }
 
@@ -41,6 +45,7 @@ export default async function CategoryPage({ params }: PageProps<"/exams/categor
   if (!cat) notFound();
   const list = exams.filter((e) => e.field === cat.name);
   const withPractice = list.filter((e) => getBank(e.slug));
+  const art = categoryArt(cat.name);
   const faqs = [
     { q: `Which ${cat.short.toLowerCase()} exams can you help me prepare for?`, a: `We have guides for ${list.length} ${cat.short.toLowerCase()} exams: ${list.map((e) => e.name).join(", ")}. If your exam isn't listed, ask an expert and we'll tell you how we can help.` },
     { q: `Do you have free ${cat.short.toLowerCase()} practice questions?`, a: `Yes. ${withPractice.length} of these exams have free practice questions with an explanation for every answer option, in tutor, timed, custom and diagnostic modes.` },
@@ -59,12 +64,18 @@ export default async function CategoryPage({ params }: PageProps<"/exams/categor
       }} />
 
       <section className="exam-hero compact">
-        <div className="wrap">
+        <div className={art ? "wrap cat-hero" : "wrap"}>
+          <div>
           <nav className="crumbs" aria-label="Breadcrumb">
             <ol><li><Link href="/exams">Exams</Link></li><li aria-current="page">{cat.name}</li></ol>
           </nav>
           <h1>{cat.name} <span>exam preparation</span></h1>
           <p className="lead">{cat.desc}. Guides, free practice questions and expert support for {list.length} exams.</p>
+          </div>
+          {art ? (
+            // Static, first-party markup from category-art.ts (no user input).
+            <svg className="cat-art" viewBox={CATEGORY_ART_VIEWBOX} role="img" aria-label={`${cat.name} illustration`} dangerouslySetInnerHTML={{ __html: art }} />
+          ) : null}
         </div>
       </section>
 

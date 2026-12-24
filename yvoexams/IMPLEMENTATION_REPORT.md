@@ -473,3 +473,10 @@ The owner asked for continued SEO work, approached as a student looking for help
 - **Proctored-exams hub:** AWS Cloud Practitioner added to the online list and C1 Advanced to the centre-only list.
 - **Finance category card:** now lists CFA · CPA · CFP · Enrolled Agent · Series 7.
 - **Checks:** unit tests 11/11, tsc and eslint clean, build green, Playwright 104 passed.
+
+## Category illustrations and share images (2026-12-24)
+
+- **Illustrations:** nine original line drawings, one per field, in the V4 palette. They're drawn in code in `src/lib/yvoexams/category-art.ts`: no stock images, no paid image service and no licensing questions. Each one sits in its category page header (smaller on mobile). The homepage V4 design is unchanged.
+- **Share images:** `npm run yvo:og` renders a 1200 × 630 share image per category with sharp into `public/yvoexams/og/`. Category pages now set `og:image` and a large Twitter/X card, so links shared on WhatsApp, Facebook or X show a picture.
+- **21st.dev:** signed in on the free plan. It has 0 AI credits until 1 January 2027, so drafting designs from prompts isn't available without the paid plan.
+- **Checks:** unit tests 11/11, tsc and eslint clean, build green, Playwright 104 passed (the category test now checks the art and the share image).
