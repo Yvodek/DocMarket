@@ -409,3 +409,14 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
   - **Testing is suspended.** AACN suspended CCRN (Adult) testing in December 2026 after exam content was compromised, and expects to resume around the end of Q1 2027, at test centres only. The guide shows this in its "changes" section.
   - The body-system weights are the commonly published outline (`unverified` isn't set, because the core facts were checked).
 - **GED, Praxis Core and CELPIP:** the official sites refused automated reading (TLS error, 404/redirect, 403), so these guides are written from general knowledge (`unverified: true`) and leave out fees.
+
+## Batch 22: DAT, CEN, CISA, Series 7 (2026-12-24)
+
+- Four new catalogue exams, each with a guide and a practice bank of 12 original questions. The catalogue now has 70 exams and 70 banks.
+- **Checked on official sites:**
+  - CEN: fee, 4-year renewal, PSI centres and live remote proctoring, 90-day window. The question count and time weren't on BCEN's pages; the standard 175/150 in 3 hours was used.
+  - CISA: 150 questions, domain weights, fees, PSI and remote delivery, scheduling rules. The 4-hour time and 200–800/450 scale are from general knowledge.
+  - Series 7: 125 questions, 3 hr 45 min, pass 72, $395, SIE corequisite, sponsorship and the item counts per function.
+- **Series 7 rule change:** shorter retake waiting periods take effect on 19 January 2027 (FINRA Regulatory Notice 26-18). The guide shows this in "changes" and the FAQ.
+- **DAT:** all three ADA URLs tried returned 404, so the guide is written from general knowledge (`unverified: true`) and leaves out fees and exact retake rules.
+- **Test count updates:** 70 exam cards, 71 practice cards, 8 IT exams.

@@ -65,6 +65,10 @@ import { ged } from "./banks/ged";
 import { praxisCore } from "./banks/praxis-core";
 import { ccrnAdult } from "./banks/ccrn-adult";
 import { celpipGeneral } from "./banks/celpip-general";
+import { dat } from "./banks/dat";
+import { cen } from "./banks/cen";
+import { cisa } from "./banks/cisa";
+import { series7 } from "./banks/series-7";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
@@ -134,6 +138,10 @@ export const banks: Record<string, QuestionBank> = {
   [praxisCore.examSlug]: praxisCore,
   [ccrnAdult.examSlug]: ccrnAdult,
   [celpipGeneral.examSlug]: celpipGeneral,
+  [dat.examSlug]: dat,
+  [cen.examSlug]: cen,
+  [cisa.examSlug]: cisa,
+  [series7.examSlug]: series7,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];
