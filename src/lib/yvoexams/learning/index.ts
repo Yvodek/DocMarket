@@ -33,6 +33,9 @@ import { mccqe } from "./banks/mccqe";
 import { amcMcq } from "./banks/amc-mcq";
 import { fnp } from "./banks/fnp";
 import { shrmCp } from "./banks/shrm-cp";
+import { usBarExam } from "./banks/us-bar-exam";
+import { nmcCbt } from "./banks/nmc-cbt";
+import { apExams } from "./banks/ap-exams";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
@@ -70,6 +73,9 @@ export const banks: Record<string, QuestionBank> = {
   [amcMcq.examSlug]: amcMcq,
   [fnp.examSlug]: fnp,
   [shrmCp.examSlug]: shrmCp,
+  [usBarExam.examSlug]: usBarExam,
+  [nmcCbt.examSlug]: nmcCbt,
+  [apExams.examSlug]: apExams,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];

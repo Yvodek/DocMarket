@@ -272,3 +272,14 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Left out:** the FNP exam fee and AMC retake limits (not published on the readable pages), and per-cluster SHRM weights beyond the 50/50 split.
 - **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
 - **Tests:** 11 unit tests (34 banks) pass, and 53 browser tests pass against the production build (139 pages).
+
+## Guides batch 12 (2026-12-24)
+
+- **New guides and practice banks (3 this batch):**
+  - **US Bar Exam:** the legacy UBE (MBE 50%, MEE 30%, MPT 20%; scored out of 400) and the NextGen UBE (three 3-hour sections; scored 500–750). Blueprint weights from NCBE: standalone MCQs 49%, integrated sets 21%, performance tasks 30%. Also covers the jurisdiction adoption timeline, legacy dates through February 2028, the content scope and the MPRE ($185 in 2027). Practice questions use general US law across the eight Foundational Concepts. 12 questions, including a select-two item and a comparative-negligence calculation.
+  - **NMC CBT (UK):** 115 questions (Part A numeracy 15 in 30 minutes; Part B clinical 100 in 2h30m), fees and resit fees, the attempt rules, the 2-year and 5-year validity rules, Pearson VUE delivery and the OSCE centres. The practice bank weights by part only, because the NMC publishes no weights for the platforms. 12 questions (3 numeric drug calculations).
+  - **AP Exams:** the 1–5 scale with its descriptors, the 2027 dates, US and international fees, late fees, fee reductions, ordering deadlines, digital and hybrid modes, and the changes for 2027. AP Biology is the worked example: unit weightings and the exam format (60 MCQs and 6 FRQs, each 50%). 12 questions, including a Hardy–Weinberg calculation.
+- **Sources:** NCBE web pages and the NextGen UBE Blueprint PDF; the NMC CBT candidate booklet (V.3, April 2025), the NMC Test of Competence pages and the published blueprints; College Board AP Central and AP Students pages.
+- **Left out:** bar exam fees and passing scores for individual jurisdictions (each jurisdiction sets its own; the guide points to the bar authority), the NMC CBT pass mark (not published), and per-subject details for AP exams other than Biology.
+- **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
+- **Tests:** 11 unit tests (37 banks) pass, and 56 browser tests pass against the production build.

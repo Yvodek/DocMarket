@@ -127,7 +127,7 @@ test("homepage sample question and practice links", async ({ page }) => {
   await sample.getByRole("button", { name: "Check answer" }).click();
   await expect(sample.locator(".feedback")).toContainText("Correct");
   await expect(sample.getByRole("link", { name: "Keep practising →" })).toHaveAttribute("href", "/exams/nclex-rn/practice");
-  await expect(page.locator("#practice .practice-cards a")).toHaveCount(35); // 34 practice banks + dashboard
+  await expect(page.locator("#practice .practice-cards a")).toHaveCount(38); // 37 practice banks + dashboard
   expect(errors).toEqual([]);
 });
 
@@ -173,6 +173,9 @@ for (const [slug, fact, topic] of [
   ["amc-mcq", "150 multiple-choice, one correct answer from five options", "Population Health and Ethics"],
   ["fnp-certification", "150 multiple-choice (135 scored, 15 unscored pretest)", "Assess (43 items)"],
   ["shrm-cp", "134: 80 knowledge items and 54 situational judgement items", "Behavioural competency clusters"],
+  ["us-bar-exam", "Three 3-hour sections over one and a half days", "Integrated question sets"],
+  ["nmc-cbt", "115: Part A numeracy (15) and Part B clinical (100)", "Part A: Numeracy"],
+  ["ap-exams", "60 multiple-choice (50%) and 6 free-response (50%)", "Unit 7: Natural Selection"],
 ] as const) {
   test(`new guide ${slug}: facts, blueprint, unreviewed noindex, working practice`, async ({ page }) => {
     const errors = trackErrors(page);
