@@ -22,7 +22,7 @@ test("NCLEX-RN guide shows verified facts, blueprint, sources and is indexable o
   await page.locator(".toc a[href='#scoring']").click();
   await expect(page.locator("#scoring")).toBeInViewport();
   // An exam without a guide keeps the honest placeholder and no practice link.
-  await page.goto("/exams/a-levels");
+  await page.goto("/exams/ib-diploma");
   await expect(page.locator(".notice-card")).toContainText("Exam guide in preparation");
   await expect(page.getByRole("link", { name: /Start free practice/ })).toHaveCount(0);
   expect(errors).toEqual([]);
@@ -127,7 +127,7 @@ test("homepage sample question and practice links", async ({ page }) => {
   await sample.getByRole("button", { name: "Check answer" }).click();
   await expect(sample.locator(".feedback")).toContainText("Correct");
   await expect(sample.getByRole("link", { name: "Keep practising →" })).toHaveAttribute("href", "/exams/nclex-rn/practice");
-  await expect(page.locator("#practice .practice-cards a")).toHaveCount(41); // 40 practice banks + dashboard
+  await expect(page.locator("#practice .practice-cards a")).toHaveCount(43); // 42 practice banks + dashboard
   expect(errors).toEqual([]);
 });
 
@@ -179,6 +179,8 @@ for (const [slug, fact, topic] of [
   ["cpnre", "160–170 four-option multiple-choice questions", "Foundations of practice (25 competencies)"],
   ["acca", "36 months' relevant experience and 9 performance objectives", "Strategic Professional: SBL and SBR"],
   ["six-sigma-green-belt", "110 multiple-choice (100 scored, 10 unscored)", "VI. Control phase"],
+  ["a-levels", "Three 2-hour papers, 100 marks each", "Paper 2: Paper 1 content plus vectors and mechanics"],
+  ["nclex-ngn-case-studies", "3 per exam, 6 items each (18 items)", "Prioritize hypotheses"],
 ] as const) {
   test(`new guide ${slug}: facts, blueprint, unreviewed noindex, working practice`, async ({ page }) => {
     const errors = trackErrors(page);

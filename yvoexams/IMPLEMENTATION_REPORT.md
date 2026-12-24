@@ -294,3 +294,14 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Left out:** the ACCA pass mark and per-exam durations (not stated on the pages read), the ACCA Strategic Professional fees (summary-only figures), and the 2027 exam list; the CPNRE fees, attempt limits and current exam windows (all set by regulators; the dates on the CPNRE site are from 2024); and the CSSGB passing score (not published on the pages read).
 - **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
 - **Tests:** 11 unit tests (40 banks) pass, and 59 browser tests pass against the production build (145 pages).
+
+## Guides batch 14 (2026-12-24)
+
+- **New guides and practice banks (2 this batch):**
+  - **A-levels:** level 3 status, linear assessment, the A*–E grade scale (U below E), the June 2027 series (exams 10 May to 22 June, contingency day 23 June, results 12 August, entry deadline 21 February) from the JCQ key dates PDF, and timetable changes from the JCQ commentary. AQA A-level Mathematics (7357) is the worked example: three 2-hour, 100-mark papers, calculator required, and resits allowed within the shelf life. 12 maths questions across pure, mechanics and statistics.
+  - **NCLEX-RN NGN Case Studies:** from the 2026 NCLEX-RN Test Plan (read in full from the official PDF). Covers the three 6-item case studies, about 10% stand-alone clinical judgment items, the six Clinical Judgment Measurement Model steps, the 85–150 items in 5 hours, the minimum-length composition (52 + 18 + 15), the three partial-credit methods, the 95% confidence interval rule, and the fee change on February 1, 2027. 12 questions in two original unfolding cases (sepsis and heart failure), one item per step.
+- **Could not be researched:** the IB Diploma (every ibo.org page returns HTTP 403), now on the blocked list.
+- **Left out:** A-level entry fees (set by each board) and a general resit rule beyond AQA's Mathematics specification; specific NGN item-format names (the test plan points to the candidate tutorial instead of listing them).
+- **Test change:** the "exam without a guide" check now uses `ib-diploma`, since `a-levels` has a guide.
+- **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
+- **Tests:** 11 unit tests (42 banks) pass, and 61 browser tests pass against the production build (147 pages).

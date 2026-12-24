@@ -39,6 +39,8 @@ import { apExams } from "./banks/ap-exams";
 import { cpnre } from "./banks/cpnre";
 import { acca } from "./banks/acca";
 import { sixSigmaGreenBelt } from "./banks/six-sigma-green-belt";
+import { aLevels } from "./banks/a-levels";
+import { nclexNgnCaseStudies } from "./banks/nclex-ngn-case-studies";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
@@ -82,6 +84,8 @@ export const banks: Record<string, QuestionBank> = {
   [cpnre.examSlug]: cpnre,
   [acca.examSlug]: acca,
   [sixSigmaGreenBelt.examSlug]: sixSigmaGreenBelt,
+  [aLevels.examSlug]: aLevels,
+  [nclexNgnCaseStudies.examSlug]: nclexNgnCaseStudies,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];
