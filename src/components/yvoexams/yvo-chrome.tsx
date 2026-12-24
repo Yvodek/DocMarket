@@ -4,6 +4,20 @@ import { MobileMenu } from "./small-islands";
 
 // Absolute /exams#... links work from every YvoExams page; the shell turns them
 // into smooth in-page scrolls on /exams and client navigations elsewhere.
+// Popular guides, linked from every YvoExams page so students (and search engines)
+// can reach them in one click.
+const FOOTER_GUIDES = [
+  { href: "/exams/online-proctored-exams", label: "Online proctored exams" },
+  { href: "/exams/nclex-rn", label: "NCLEX-RN" },
+  { href: "/exams/ati-teas", label: "ATI TEAS" },
+  { href: "/exams/hesi-a2", label: "HESI A2" },
+  { href: "/exams/mcat", label: "MCAT" },
+  { href: "/exams/gre", label: "GRE" },
+  { href: "/exams/ielts-academic", label: "IELTS" },
+  { href: "/exams/pmp", label: "PMP" },
+  { href: "/exams/comptia-security-plus", label: "Security+" },
+];
+
 const NAV = [
   { href: "/exams#exams", label: "Explore Exams" },
   { href: "/exams#guaranteed-pass", label: "Guaranteed Pass" },
@@ -40,6 +54,9 @@ export function YvoFooter() {
         <div>
           <b style={{ color: "var(--text)" }}>{YVO_BRAND.name}</b>
           <p>Your destination for global examination preparation and tutoring.</p>
+          <nav className="footer-links" aria-label="Popular exam guides">
+            {FOOTER_GUIDES.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
+          </nav>
         </div>
         <div>
           Part of the <Link href="/" style={{ color: "var(--text)" }}>DocMarket</Link> platform

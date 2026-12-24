@@ -6,6 +6,8 @@ import { getGuide, isIndexable, type ExamGuide } from "@/lib/yvoexams/guides";
 import { getBank, practicePath } from "@/lib/yvoexams/learning";
 import { INTAKE, PROGRAMME, YVO_BRAND, clip, examKeywords } from "@/lib/yvoexams/config";
 import { JsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo/jsonld";
+import { absoluteUrl } from "@/lib/config/site";
+import { guideTitle } from "@/lib/yvoexams/seo";
 
 // Every exam page is pre-rendered at build time. Unknown slugs reach this page and
 // call notFound(), so they get the YvoExams 404 (exams/not-found.tsx). With
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/exams/[slug]">): 
   const exam = getExam(slug);
   if (!exam) return {};
   const guide = getGuide(exam);
-  const title = guide ? `${exam.name} Exam Guide: Format, Scoring & Practice | ${YVO_BRAND.name}` : `${exam.name} Exam Preparation | ${YVO_BRAND.name}`;
+  const title = guide ? `${guideTitle(exam.name)} | ${YVO_BRAND.name}` : `${exam.name} Exam Preparation | ${YVO_BRAND.name}`;
   const description = clip(guide
     ? `Help preparing for the proctored ${exam.name} exam. ${guide.summary}`
     : `Prepare for the proctored ${exam.name} (${exam.note.toLowerCase()}) with practice questions, mock exams, a personal study plan and expert tutoring.`);
@@ -128,6 +130,11 @@ export default async function ExamPage({ params }: PageProps<"/exams/[slug]">) {
   const related = exams.filter((e) => e.field === exam.field && e.slug !== exam.slug).slice(0, 6);
   const g = getGuide(exam);
   const bank = getBank(exam.slug);
+  // Students often search for free practice; answer that on every guide with a bank.
+  const faqs = g ? [...g.faqs, ...(bank ? [{
+    q: `Where can I practise ${exam.name} questions for free?`,
+    a: `Our free ${exam.name} practice page has ${bank.questions.length} original questions with an explanation for every answer option, in tutor, timed, custom and diagnostic modes.`,
+  }] : [])] : [];
 
   return (
     <>
@@ -135,7 +142,18 @@ export default async function ExamPage({ params }: PageProps<"/exams/[slug]">) {
         { name: "Exams", path: "/exams" },
         { name: exam.name, path: examPath(exam) },
       ])} />
-      {g?.faqs.length ? <JsonLd data={faqJsonLd(g.faqs)} /> : null}
+      {faqs.length ? <JsonLd data={faqJsonLd(faqs)} /> : null}
+      {g ? <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "Article",
+        headline: guideTitle(exam.name),
+        description: g.summary,
+        dateModified: g.lastReviewed ?? g.verifiedOn,
+        author: { "@type": "Organization", name: g.reviewedBy ?? YVO_BRAND.name },
+        publisher: { "@type": "Organization", name: YVO_BRAND.name },
+        mainEntityOfPage: absoluteUrl(examPath(exam)),
+        about: { "@type": "Thing", name: exam.name, description: exam.note },
+      }} /> : null}
 
       <section className="exam-hero">
         <div className="wrap">
@@ -191,11 +209,11 @@ export default async function ExamPage({ params }: PageProps<"/exams/[slug]">) {
               </div>
             </div>
 
-            {g?.faqs.length ? (
+            {faqs.length ? (
               <div>
                 <div className="section-head" style={{ marginBottom: 16 }}><div><div className="eyebrow">FAQs</div><h2 style={{ fontSize: 26 }}>{exam.name} questions</h2></div></div>
                 <div className="faq-list">
-                  {g.faqs.map((f) => (
+                  {faqs.map((f) => (
                     <details className="gp-terms" key={f.q}><summary>{f.q}</summary><div className="terms-body"><p style={{ margin: 0 }}>{f.a}</p></div></details>
                   ))}
                 </div>

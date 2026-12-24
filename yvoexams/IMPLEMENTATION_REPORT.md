@@ -420,3 +420,25 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Series 7 rule change:** shorter retake waiting periods take effect on 19 January 2027 (FINRA Regulatory Notice 26-18). The guide shows this in "changes" and the FAQ.
 - **DAT:** all three ADA URLs tried returned 404, so the guide is written from general knowledge (`unverified: true`) and leaves out fees and exact retake rules.
 - **Test count updates:** 70 exam cards, 71 practice cards, 8 IT exams.
+
+## SEO round 1: written from the student's side (2026-12-24)
+
+The owner asked for continued SEO work, approached as a student looking for help. Changes:
+
+- **Exam sitemap at `/exams/sitemap.xml`** (`src/app/exams/sitemap.ts`). It uses static data only, so the 140+ exam URLs stay discoverable even if the database behind the main sitemap fails. `robots.txt` lists both sitemaps.
+- **Titles that match searches:**
+  - Guides: "X Exam Guide: Passing Score, Format & Free Practice Questions".
+  - Practice pages: "Free X Practice Questions & Answers with Explanations".
+  - The helpers are in `src/lib/yvoexams/seo.ts`.
+- **Practice pages now have content crawlers can read.** Before, the HTML held only the mode picker. Now each page shows three worked sample questions (choices, answer, explanation), the topic list and a link to the guide, plus `Quiz` structured data.
+- **Guide pages:**
+  - `Article` structured data with dateModified.
+  - An extra FAQ, "Where can I practise X questions for free?", which is also in the FAQPage data.
+- **New page: `/exams/online-proctored-exams`.** A practical guide (what proctoring is, system checks, room setup, rules, what gets a session flagged, accommodations) that links to the 18 exams whose guides confirm an online option and the 5 that are test-centre only. It has FAQ and Article structured data.
+  - This is how the site ranks for "proctored exam" searches with real, visible content. Hidden keyword text would break search engine rules.
+- **Internal links:**
+  - The footer on every YvoExams page now links to the new page and the most-searched guides.
+  - The homepage practice section links to the new page.
+  - The homepage has `ItemList` structured data of all exam guides.
+- **Deliberately not targeted:** searches like "take my exam for me" or "pay someone to take my proctored exam". Those are requests to cheat, which exam bodies treat as fraud. Targeting them would contradict the site's standards and risk penalties.
+- **Tests:** `tests/yvoexams-seo.spec.ts` (4 tests).

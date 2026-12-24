@@ -7,6 +7,8 @@ import { CountUp, MarqueeToggle } from "@/components/yvoexams/small-islands";
 import { SampleQuestion } from "@/components/yvoexams/practice-engine";
 import { banks, practicePath } from "@/lib/yvoexams/learning";
 import Link from "next/link";
+import { JsonLd } from "@/lib/seo/jsonld";
+import { absoluteUrl } from "@/lib/config/site";
 
 export const metadata: Metadata = {
   title: { absolute: YVO_BRAND.title },
@@ -68,6 +70,12 @@ export default function YvoExamsHome() {
 
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Exam preparation guides",
+        itemListElement: exams.map((e, i) => ({ "@type": "ListItem", position: i + 1, name: `${e.name} exam guide`, url: absoluteUrl(`/exams/${e.slug}`) })),
+      }} />
       <section className="hero hero-v2">
         <div className="hero-glow" />
         <div className="wrap hero-grid hero-grid-v2">
@@ -127,7 +135,7 @@ export default function YvoExamsHome() {
         <div className="wrap">
           <div className="section-head">
             <div><div className="eyebrow">Free practice</div><h2 id="practiceTitle">Practise like it&apos;s exam day.</h2></div>
-            <p>Original questions written to each exam&apos;s official outline, with an explanation for every option. Tutor, timed, custom, diagnostic and weak-area modes. No account needed.</p>
+            <p>Original questions written to each exam&apos;s official outline, with an explanation for every option. Tutor, timed, custom, diagnostic and weak-area modes. No account needed. Taking your exam online? <Link href="/exams/online-proctored-exams">See how online proctored exams work</Link>.</p>
           </div>
           <div className="practice-home">
             <SampleQuestion q={banks["nclex-rn"].questions[0]} href={practicePath("nclex-rn")} examName="NCLEX-RN" />

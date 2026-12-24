@@ -146,3 +146,10 @@
 .yvo .school-chip{border-style:solid;color:var(--muted);font-weight:700;white-space:nowrap}
 .yvo #institutionsNotice b{color:var(--text)}
 .yvo #institutionsNotice{font-size:12px;max-width:760px;margin:14px auto 0;line-height:1.6}
+.yvo .hub-body{display:grid;gap:18px;max-width:860px}
+.yvo .content-card .hub-links,.yvo .hub-links{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0}
+.yvo .hub-links a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;color:var(--text)}
+.yvo .hub-links a:hover{border-color:var(--green);color:var(--green)}
+.yvo .footer-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+.yvo .footer-links a{color:var(--text)}
+.yvo .footer-links a:hover{color:var(--green)}
