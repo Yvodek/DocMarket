@@ -222,3 +222,13 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Left out:** facts that couldn't be confirmed, including CFA per-level early/standard fees and Level III pathway names, CPA content-area allocations, credit window and per-section fees (set by jurisdictions), and NPTE fees and total time.
 - **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
 - **Tests:** 11 unit tests (21 banks) and 40 browser tests pass against the production build.
+
+## Guides batch 8 (2026-12-24)
+
+- **New guides and practice banks:**
+  - **OET:** 12 professions; four sub-tests with question counts and Writing/Speaking criteria; 0–500 scale with grades A–E (B = 350); results timing; paper testing limited to Nursing and Medicine from January 2027; NABP acceptance for Pharmacy from January 11, 2027; 12 questions on reading, letter writing and clinical communication.
+  - **FRM:** Part I (100 questions) and Part II (80 questions), 4 hours each; May/August/November windows with 2027 dates; fees (US$400 enrollment, US$600/800 per exam); PSI delivery; calculator list; experience and time-limit rules; 12 questions across all 10 topic areas.
+  - **CMA:** two parts (100 MCQs plus 2 essays, 4 hours each); 2024 content specification weights read from the ICMA PDF; requirements, testing windows and Prometric delivery from imaglobal.org (imanet.org now redirects there); 12 questions across all 12 topics.
+- **Left out:** facts that couldn't be confirmed, including OET fees and sub-test timings (except Listening), FRM topic weights (in a gated GARP document), and CMA fees, score scale and passing score.
+- **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
+- **Tests:** 11 unit tests (24 banks) and 43 browser tests pass against the production build.

@@ -127,7 +127,7 @@ test("homepage sample question and practice links", async ({ page }) => {
   await sample.getByRole("button", { name: "Check answer" }).click();
   await expect(sample.locator(".feedback")).toContainText("Correct");
   await expect(sample.getByRole("link", { name: "Keep practising →" })).toHaveAttribute("href", "/exams/nclex-rn/practice");
-  await expect(page.locator("#practice .practice-cards a")).toHaveCount(22); // 21 practice banks + dashboard
+  await expect(page.locator("#practice .practice-cards a")).toHaveCount(25); // 24 practice banks + dashboard
   expect(errors).toEqual([]);
 });
 
@@ -160,6 +160,9 @@ for (const [slug, fact, topic] of [
   ["cfa", "180 multiple-choice questions", "Portfolio Construction"],
   ["cpa", "75 in each section", "Information Systems and Controls"],
   ["npte", "225: five sections of 45", "Neuromuscular and Nervous Systems"],
+  ["oet", "0–500 for each sub-test", "profession-specific role-plays"],
+  ["frm", "100 multiple-choice questions, 4 hours", "Operational Risk and Resilience"],
+  ["cma", "100 multiple-choice questions (3 hours) and 2 essays", "Business Decision Analysis"],
 ] as const) {
   test(`new guide ${slug}: facts, blueprint, unreviewed noindex, working practice`, async ({ page }) => {
     const errors = trackErrors(page);
