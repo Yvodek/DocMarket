@@ -127,7 +127,7 @@ test("homepage sample question and practice links", async ({ page }) => {
   await sample.getByRole("button", { name: "Check answer" }).click();
   await expect(sample.locator(".feedback")).toContainText("Correct");
   await expect(sample.getByRole("link", { name: "Keep practising →" })).toHaveAttribute("href", "/exams/nclex-rn/practice");
-  await expect(page.locator("#practice .practice-cards a")).toHaveCount(10); // 9 practice banks + dashboard
+  await expect(page.locator("#practice .practice-cards a")).toHaveCount(13); // 12 practice banks + dashboard
   expect(errors).toEqual([]);
 });
 
@@ -148,6 +148,9 @@ for (const [slug, fact, topic] of [
   ["azure-fundamentals", "45 minutes", "Describe Azure management and governance"],
   ["aws-solutions-architect", "720 (scaled score of 100–1,000)", "Design Cost-Optimized Architectures"],
   ["gre", "About 1 hour and 58 minutes", "Quantitative Comparison"],
+  ["cisco-ccna", "v2.0: first date to test February 3, 2027", "Automation and Programmability"],
+  ["toefl-ibt", "1–6 in half-point steps", "Build a Sentence"],
+  ["ielts-academic", "2 hours and 45 minutes", "True/False/Not Given"],
 ] as const) {
   test(`new guide ${slug}: facts, blueprint, unreviewed noindex, working practice`, async ({ page }) => {
     const errors = trackErrors(page);

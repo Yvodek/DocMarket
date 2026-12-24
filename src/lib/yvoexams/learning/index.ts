@@ -8,6 +8,9 @@ import { aPlus } from "./banks/comptia-a-plus";
 import { azureFundamentals } from "./banks/azure-fundamentals";
 import { awsSaa } from "./banks/aws-solutions-architect";
 import { gre } from "./banks/gre";
+import { ccna } from "./banks/cisco-ccna";
+import { toefl } from "./banks/toefl-ibt";
+import { ielts } from "./banks/ielts-academic";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
@@ -20,6 +23,9 @@ export const banks: Record<string, QuestionBank> = {
   [azureFundamentals.examSlug]: azureFundamentals,
   [awsSaa.examSlug]: awsSaa,
   [gre.examSlug]: gre,
+  [ccna.examSlug]: ccna,
+  [toefl.examSlug]: toefl,
+  [ielts.examSlug]: ielts,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];

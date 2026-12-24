@@ -176,3 +176,15 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Review status:** all new content is `draft` with no `reviewedBy`, so these pages are noindex and stay out of the sitemap until the owner confirms the expert review.
 - **Skipped:** CISSP (isc2.org returned HTTP 403). PMP is still blocked.
 - **Tests:** 11 unit tests (integrity checks now cover all 9 banks) and 28 browser tests pass against the production build.
+
+## Guides batch 4 (2026-12-24)
+
+- **New guides and practice banks:**
+  - **Cisco CCNA (200-301):** v1.1 domain weights from Cisco's exam-topics PDF; the v2.0 switch on February 3, 2027 is shown prominently; retake and recertification rules from Cisco's policy page; 15 questions, including typed subnetting answers.
+  - **TOEFL iBT:** the 2026 format (1–6 score scale since January 21, 2026, with a two-year 0–120 comparison), task types from ets.org, and the retake rule from the 2026–27 Information Bulletin; 12 Reading and Writing questions.
+  - **IELTS Academic:** format, band rounding, One Skill Retake and the move away from paper-based testing announced March 5, 2026; 12 Reading and Writing questions.
+  - Listening and Speaking need audio or an examiner, so for TOEFL and IELTS they are covered in the guides only.
+- **Left out:** facts that couldn't be confirmed, including CCNA question count and passing score, TOEFL and IELTS test fees (they vary by location), and the TOEFL additional score report fee (ETS pages disagree: US$25 vs US$29).
+- **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
+- **Skipped:** GMAT, because mba.com pages load their content with JavaScript and couldn't be read.
+- **Tests:** 11 unit tests (integrity checks cover all 12 banks) and 31 browser tests pass against the production build.
