@@ -29,6 +29,10 @@ import { inbde } from "./banks/inbde";
 import { nbcot } from "./banks/nbcot";
 import { arrt } from "./banks/arrt-certification";
 import { cbap } from "./banks/cbap";
+import { mccqe } from "./banks/mccqe";
+import { amcMcq } from "./banks/amc-mcq";
+import { fnp } from "./banks/fnp";
+import { shrmCp } from "./banks/shrm-cp";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
@@ -62,6 +66,10 @@ export const banks: Record<string, QuestionBank> = {
   [nbcot.examSlug]: nbcot,
   [arrt.examSlug]: arrt,
   [cbap.examSlug]: cbap,
+  [mccqe.examSlug]: mccqe,
+  [amcMcq.examSlug]: amcMcq,
+  [fnp.examSlug]: fnp,
+  [shrmCp.examSlug]: shrmCp,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];

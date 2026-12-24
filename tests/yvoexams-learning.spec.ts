@@ -127,7 +127,7 @@ test("homepage sample question and practice links", async ({ page }) => {
   await sample.getByRole("button", { name: "Check answer" }).click();
   await expect(sample.locator(".feedback")).toContainText("Correct");
   await expect(sample.getByRole("link", { name: "Keep practising →" })).toHaveAttribute("href", "/exams/nclex-rn/practice");
-  await expect(page.locator("#practice .practice-cards a")).toHaveCount(31); // 30 practice banks + dashboard
+  await expect(page.locator("#practice .practice-cards a")).toHaveCount(35); // 34 practice banks + dashboard
   expect(errors).toEqual([]);
 });
 
@@ -169,6 +169,10 @@ for (const [slug, fact, topic] of [
   ["nbcot", "three- and four-option multiple-choice and six-option multi-select", "Select and Manage Interventions"],
   ["arrt-certification", "200 scored plus 30 unscored pilot questions", "radiation physics and radiobiology"],
   ["cbap", "120 case-study and scenario-based multiple-choice questions", "Requirements Analysis and Design Definition"],
+  ["mccqe-part-1", "230 multiple-choice, in two sections of 115", "Physician Activities: Assessment/Diagnosis"],
+  ["amc-mcq", "150 multiple-choice, one correct answer from five options", "Population Health and Ethics"],
+  ["fnp-certification", "150 multiple-choice (135 scored, 15 unscored pretest)", "Assess (43 items)"],
+  ["shrm-cp", "134: 80 knowledge items and 54 situational judgement items", "Behavioural competency clusters"],
 ] as const) {
   test(`new guide ${slug}: facts, blueprint, unreviewed noindex, working practice`, async ({ page }) => {
     const errors = trackErrors(page);

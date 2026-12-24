@@ -259,3 +259,16 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Left out:** the CBAP score scale and passing score (not published), and IIBA member and promotional pricing, which conflicts across IIBA pages.
 - **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
 - **Tests:** 11 unit tests (30 banks) pass, and 49 browser tests pass against the production build (135 pages).
+
+## Guides batch 11 (2026-12-24)
+
+- **New guides and practice banks (4 this batch):**
+  - **MCCQE (Canada):** 230 MCQs in two sections, the 300–600 scale with a pass score of 439 (July 2025), 4 attempts, CAD fees, Prometric delivery only (remote proctoring ended), the April 2025 format change and the 2027 sessions. The blueprint weights (Dimensions of Care 20/35/30/15, Physician Activities 45/35/10/10, each ±5%) were read from the MCC's official grid image.
+  - **AMC CAT MCQ (Australia):** 150 five-option adaptive questions in 3.5 hours, the 0–500 scale with 250 to pass, the patient-group blueprint from Specifications V8, the AUD fee and refunds, and Pearson VUE delivery. The bank uses `minChoices: 5`.
+  - **FNP (NPCB):** 150 questions (135 scored) in 3 hours, the cognitive-task blueprint, eligibility (500 clinical hours, RN licence), up to 3 attempts a year, Prometric delivery and 5-year certification. The catalogue entry also names ANCC; the guide says clearly that it covers the NPCB exam only.
+  - **SHRM-CP:** 134 items (110 scored), 3h40m, the 120–200 scale, the 50/50 content split, fees, Prometric in-person delivery and recertification. HR-knowledge questions use US employment law.
+- **Sources:** the NPCB FNP Candidate Handbook (June 2026), the AMC MCQ Specifications V8, the SHRM Certification Handbook 2026 and SHRM BASK, plus the official web pages.
+- **Could not be researched:** PLAB (gmc-uk.org returns 403), SQE (the assessment site returns empty pages), PRINCE2 (the PeopleCert page returns 404 and axelos.com refuses connections) and REx-PN (the NCSBN pages return 404).
+- **Left out:** the FNP exam fee and AMC retake limits (not published on the readable pages), and per-cluster SHRM weights beyond the 50/50 split.
+- **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
+- **Tests:** 11 unit tests (34 banks) pass, and 53 browser tests pass against the production build (139 pages).

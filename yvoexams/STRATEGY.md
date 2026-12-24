@@ -31,8 +31,8 @@ All **58** exams in `src/lib/yvoexams/catalogue.ts` are kept, each with its own 
 | Status | Exams |
 |---|---|
 | Full guide + practice bank, expert-reviewed (indexed) | NCLEX-RN, FE, CompTIA Security+ |
-| Full guide + practice bank, awaiting review (noindex) | NCLEX-PN, ATI TEAS, CompTIA A+, Microsoft Azure Fundamentals (AZ-900), AWS Solutions Architect – Associate (SAA-C03), GRE General Test, Cisco CCNA, TOEFL iBT, IELTS Academic, SAT, ACT, LSAT, NAPLEX, PANCE, PTE Academic, CFA, CPA, NPTE, OET, FRM, CMA, MPJE, NBDHE, INBDE, NBCOT, ARRT Certification, CBAP (added 2026-12-24) |
-| Page with services + "guide in preparation" notice | the other 28 |
+| Full guide + practice bank, awaiting review (noindex) | NCLEX-PN, ATI TEAS, CompTIA A+, Microsoft Azure Fundamentals (AZ-900), AWS Solutions Architect – Associate (SAA-C03), GRE General Test, Cisco CCNA, TOEFL iBT, IELTS Academic, SAT, ACT, LSAT, NAPLEX, PANCE, PTE Academic, CFA, CPA, NPTE, OET, FRM, CMA, MPJE, NBDHE, INBDE, NBCOT, ARRT Certification, CBAP, MCCQE, AMC MCQ, FNP (NPCB), SHRM-CP (added 2026-12-24) |
+| Page with services + "guide in preparation" notice | the other 24 |
 
 No exam was removed or downgraded.
 
@@ -40,7 +40,7 @@ No exam was removed or downgraded.
 
 Candidates. Each needs official-source research before it is added.
 - **Done 2026-12-24:** NCLEX-PN, ATI TEAS, CompTIA A+.
-- **Blocked:** PMP and CISSP (pmi.org and isc2.org return HTTP 403) GMAT (mba.com pages load their content with JavaScript, so nothing could be read) and USMLE (usmle.org returns HTTP 403). Also not reachable on 2026-12-24: the NCEES PE exam (ncees.org returns HTTP 520) and ASCP BOC (ascp.org returns HTTP 403). The official facts need to be checked manually or supplied by the owner.
+- **Blocked:** PMP and CISSP (pmi.org and isc2.org return HTTP 403) GMAT (mba.com pages load their content with JavaScript, so nothing could be read) and USMLE (usmle.org returns HTTP 403). Also not reachable on 2026-12-24: the NCEES PE exam (ncees.org returns HTTP 520) ASCP BOC (ascp.org returns HTTP 403), PLAB (gmc-uk.org returns HTTP 403), SQE (the assessment site returns empty pages), PRINCE2 (PeopleCert page not found; axelos.com refuses connections) and REx-PN (NCSBN pages not found). The official facts need to be checked manually or supplied by the owner.
 - **Next wave (high demand, clear official sources):** HESI A2; CompTIA Network+; AWS Certified Cloud Practitioner; PMP and CAPM; SIE / Series 7 (FINRA); MCAT; PTE Academic; OET.
 - **New categories:** Teaching (Praxis); Aviation (FAA knowledge tests); Skilled trades (EPA Section 608); Internal audit (CIA); US tax (Enrolled Agent); Legal ethics (MPRE).
 - **Rule:** an exam joins the catalogue with a services page straight away. It gets a guide only when official facts are verified, and a practice bank only when original questions pass the integrity tests.
