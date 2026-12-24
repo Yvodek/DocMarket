@@ -127,7 +127,7 @@ test("homepage sample question and practice links", async ({ page }) => {
   await sample.getByRole("button", { name: "Check answer" }).click();
   await expect(sample.locator(".feedback")).toContainText("Correct");
   await expect(sample.getByRole("link", { name: "Keep practising →" })).toHaveAttribute("href", "/exams/nclex-rn/practice");
-  await expect(page.locator("#practice .practice-cards a")).toHaveCount(25); // 24 practice banks + dashboard
+  await expect(page.locator("#practice .practice-cards a")).toHaveCount(28); // 27 practice banks + dashboard
   expect(errors).toEqual([]);
 });
 
@@ -163,6 +163,9 @@ for (const [slug, fact, topic] of [
   ["oet", "0–500 for each sub-test", "profession-specific role-plays"],
   ["frm", "100 multiple-choice questions, 4 hours", "Operational Risk and Resilience"],
   ["cma", "100 multiple-choice questions (3 hours) and 2 essays", "Business Decision Analysis"],
+  ["mpje", "120 selected-response questions, delivered adaptively", "Regulatory Authority and Legal Obligations"],
+  ["nbdhe", "350 multiple-choice: 200 discipline-based and 150 case-based", "Research Principles and Community Health"],
+  ["inbde", "500 multiple-choice: 300 standalone and 200 in patient cases", "Oral Health Management"],
 ] as const) {
   test(`new guide ${slug}: facts, blueprint, unreviewed noindex, working practice`, async ({ page }) => {
     const errors = trackErrors(page);

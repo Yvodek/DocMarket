@@ -232,3 +232,18 @@ Strategy and the full deliverables list are in `STRATEGY.md`.
 - **Left out:** facts that couldn't be confirmed, including OET fees and sub-test timings (except Listening), FRM topic weights (in a gated GARP document), and CMA fees, score scale and passing score.
 - **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
 - **Tests:** 11 unit tests (24 banks) and 43 browser tests pass against the production build.
+
+## Guides batch 9 (2026-12-24)
+
+- **New guides and practice banks:**
+  - **MPJE:** 120 adaptive questions in 2.5 hours, reported as pass or fail. Covers attempt limits for the MPJE and the Uniform MPJE (launched 2026), results timing, the four-domain content outline that applies from March 1, 2027 (30/30/20/20, the same as the UMPJE), the extra fees and score transfer, and the Pre-MPJE practice exam. The 12 questions test **federal law only**: the bank and guide tell candidates to study their own state's law as well.
+  - **NBDHE:** 350 items (200 discipline-based, 150 case-based), the item counts per area, the session schedule, the 49–99 scale with 75 to pass, the retake rules (60-day wait and the 5 years/5 attempts rule), 2027 fees and Pearson VUE delivery. 12 questions.
+  - **INBDE:** 500 items over two days, the three clinical sections (36/42/22%), eligibility routes, scoring, the retake rules, 2027 fees and Prometric delivery. 12 questions.
+- **Sources:** the JCNDE 2027 candidate guides, the JCNDE updates PDF (October 2026) and NABP's MPJE and UMPJE content outlines, all read in full from the official PDFs.
+- **Left out:**
+  - The base MPJE application and exam fees (NABP points to the bulletin, which couldn't be read).
+  - The waiting period between MPJE attempts.
+  - The split between scored and unscored MPJE questions (only "about 100 scored" is used).
+- **Conflict noted:** the INBDE web page gives a $65 audit fee, but the 2027 guide says $105. The guide uses $105.
+- **Review status:** `draft`, noindex, out of the sitemap until the owner confirms the expert review.
+- **Tests:** 11 unit tests (27 banks) pass, and 46 browser tests pass against the production build (132 pages).

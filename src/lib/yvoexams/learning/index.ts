@@ -23,6 +23,9 @@ import { npte } from "./banks/npte";
 import { oet } from "./banks/oet";
 import { frm } from "./banks/frm";
 import { cma } from "./banks/cma";
+import { mpje } from "./banks/mpje";
+import { nbdhe } from "./banks/nbdhe";
+import { inbde } from "./banks/inbde";
 
 /** Exams with a live practice bank. Add a bank here to switch practice on for an exam. */
 export const banks: Record<string, QuestionBank> = {
@@ -50,6 +53,9 @@ export const banks: Record<string, QuestionBank> = {
   [oet.examSlug]: oet,
   [frm.examSlug]: frm,
   [cma.examSlug]: cma,
+  [mpje.examSlug]: mpje,
+  [nbdhe.examSlug]: nbdhe,
+  [inbde.examSlug]: inbde,
 };
 
 export const getBank = (slug: string): QuestionBank | undefined => banks[slug];
