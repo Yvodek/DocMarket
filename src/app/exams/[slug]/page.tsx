@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { examPath, exams, getCategory, getExam, serviceItems } from "@/lib/yvoexams/catalogue";
@@ -8,6 +9,7 @@ import { INTAKE, PROGRAMME, YVO_BRAND, clip, examKeywords } from "@/lib/yvoexams
 import { JsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo/jsonld";
 import { absoluteUrl } from "@/lib/config/site";
 import { categoryPath, guideTitle } from "@/lib/yvoexams/seo";
+import { examPhoto } from "@/lib/yvoexams/exam-photos";
 
 // Every exam page is pre-rendered at build time. Unknown slugs reach this page and
 // call notFound(), so they get the YvoExams 404 (exams/not-found.tsx). With
@@ -22,6 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/exams/[slug]">): 
   const exam = getExam(slug);
   if (!exam) return {};
   const guide = getGuide(exam);
+  const photo = examPhoto(exam.slug);
   const title = guide ? `${guideTitle(exam.name)} | ${YVO_BRAND.name}` : `${exam.name} Exam Preparation | ${YVO_BRAND.name}`;
   const description = clip(guide
     ? `Help preparing for the proctored ${exam.name} exam. ${guide.summary}`
@@ -33,7 +36,8 @@ export async function generateMetadata({ params }: PageProps<"/exams/[slug]">): 
     alternates: { canonical: examPath(exam) },
     // Kept out of search results until a named subject expert has reviewed the guide.
     robots: isIndexable(exam) ? undefined : { index: false, follow: true },
-    openGraph: { type: "website", title, description, url: examPath(exam) },
+    openGraph: { type: "website", title, description, url: examPath(exam), ...(photo ? { images: [{ url: photo.share, width: 1200, height: 630, alt: `${exam.name} exam guide` }] } : {}) },
+    ...(photo ? { twitter: { card: "summary_large_image", title, description, images: [photo.share] } } : {}),
   };
 }
 
@@ -130,6 +134,7 @@ export default async function ExamPage({ params }: PageProps<"/exams/[slug]">) {
   const related = exams.filter((e) => e.field === exam.field && e.slug !== exam.slug).slice(0, 6);
   const g = getGuide(exam);
   const bank = getBank(exam.slug);
+  const photo = examPhoto(exam.slug);
   // Students often search for free practice; answer that on every guide with a bank.
   const faqs = g ? [...g.faqs, ...(bank ? [{
     q: `Where can I practise ${exam.name} questions for free?`,
@@ -156,7 +161,12 @@ export default async function ExamPage({ params }: PageProps<"/exams/[slug]">) {
         about: { "@type": "Thing", name: exam.name, description: exam.note },
       }} /> : null}
 
-      <section className="exam-hero">
+      <section className={photo ? "exam-hero has-photo" : "exam-hero"}>
+        {photo ? (
+          <div className="exam-photo">
+            <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 760px) 100vw, 62vw" fetchPriority="high" />
+          </div>
+        ) : null}
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb">
             <ol>

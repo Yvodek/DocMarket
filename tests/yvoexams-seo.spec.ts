@@ -45,6 +45,20 @@ test("online proctored exams guide renders, links to exam guides and is indexabl
   await expect(page.locator(".footer-links a", { hasText: "Online proctored exams" })).toHaveCount(1);
 });
 
+test("exam guide shows its field photo and shares a photo card", async ({ page }) => {
+  await page.goto("/exams/cfa");
+  const hero = page.locator(".exam-photo img");
+  await expect(hero).toBeVisible();
+  expect(await hero.getAttribute("alt")).toMatch(/finance professional/i);
+  expect(await hero.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  const og = await page.locator('meta[property="og:image"]').getAttribute("content");
+  expect(og).toContain("/yvoexams/og/exams/cfa.jpg");
+  const img = await page.request.get(new URL(og!).pathname);
+  expect(img.status()).toBe(200);
+  expect(img.headers()["content-type"]).toContain("image/jpeg");
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+});
+
 test("category page lists every exam in the field with guide and practice links", async ({ page }) => {
   await page.goto("/exams/category/information-technology");
   await expect(page.locator("h1")).toContainText("Information Technology");

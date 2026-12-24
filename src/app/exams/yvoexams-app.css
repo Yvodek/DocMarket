@@ -26,6 +26,18 @@
 .yvo .exam-hero h1 span{color:var(--green)}
 .yvo .exam-hero .lead{max-width:720px;margin:0}
 .yvo .exam-hero .actions{margin-top:26px}
+.yvo .exam-hero.has-photo{overflow:hidden;padding:52px 0 58px;background:var(--bg)}
+.yvo .exam-photo{position:absolute;top:0;right:0;bottom:0;width:62%;pointer-events:none}
+.yvo .exam-photo img{object-fit:cover;object-position:62% 40%}
+.yvo .exam-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,#0a0d0ce6 22%,#0a0d0c66 52%,#0a0d0c00 78%),linear-gradient(0deg,#0a0d0c99,#0a0d0c00 35%)}
+.yvo .exam-hero.has-photo .wrap{position:relative;z-index:1}
+.yvo .exam-hero.has-photo h1,.yvo .exam-hero.has-photo .lead{max-width:600px}
+.yvo .exam-hero.has-photo .lead{color:#c9d5ce}
+@media(max-width:760px){
+ .yvo .exam-photo{width:100%}
+ .yvo .exam-photo img{object-position:70% 30%}
+ .yvo .exam-photo:after{background:linear-gradient(180deg,#0a0d0c99 0%,#0a0d0cd9 45%,var(--bg) 100%)}
+}
 .yvo .exam-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;align-items:start}
 .yvo .exam-layout .programme-card{margin:0;position:sticky;top:96px}
 .yvo .exam-layout .programme-card .btn{width:100%}

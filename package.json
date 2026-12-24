@@ -32,6 +32,7 @@
     "test:search:e2e": "playwright test tests/search.spec.ts",
     "yvo:css": "node scripts/build-yvoexams-css.mjs",
     "yvo:og": "tsx scripts/build-yvoexams-og.mts",
+    "yvo:photos": "tsx scripts/build-yvoexams-photos.mts",
     "test:yvoexams:e2e": "playwright test tests/yvoexams.spec.ts",
     "test:yvoexams:unit": "node --import tsx --test scripts/yvoexams-enquiry.test.ts scripts/yvoexams-learning.test.ts"
   },

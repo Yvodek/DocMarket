@@ -480,3 +480,11 @@ The owner asked for continued SEO work, approached as a student looking for help
 - **Share images:** `npm run yvo:og` renders a 1200 × 630 share image per category with sharp into `public/yvoexams/og/`. Category pages now set `og:image` and a large Twitter/X card, so links shared on WhatsApp, Facebook or X show a picture.
 - **21st.dev:** signed in on the free plan. It has 0 AI credits until 1 January 2027, so drafting designs from prompts isn't available without the paid plan.
 - **Checks:** unit tests 11/11, tsc and eslint clean, build green, Playwright 104 passed (the category test now checks the art and the share image).
+
+## Exam photos (2026-12-25)
+
+- 70 exams now have a field photo, made by the owner in the Gemini app from the prompts in Desktop\exam-photos\GEMINI_PROMPTS.md.
+- `npm run yvo:photos -- <folder>` (default `./images`) builds a hero photo (`public/yvoexams/exams/<slug>.webp`, 1344 × 756) and a 1200 × 630 share image (`public/yvoexams/og/exams/<slug>.jpg`). It also regenerates `src/lib/yvoexams/exam-photos.ts`. The source photos are not committed; `scripts/yvoexams-photo-sources.json` maps each exam to its source file and alt text.
+- Guide pages show the photo behind the hero, on the right, faded into the background. On mobile it sits behind the text with a dark overlay. Pages with a photo set `og:image` and a `summary_large_image` Twitter card.
+- Still to come: NCLEX-RN, NCLEX-PN, ATI TEAS, HESI A2, HESI Exit Exam, NMC CBT, USMLE Step 1 and Praxis Core. Canva ran out of AI credits, so their prompts are in Desktop\exam-photos\MORE_PROMPTS.md. These pages keep the plain hero until their photos are added.
+- Tests: the SEO spec checks the CFA hero photo, its alt text, the share image (200, image/jpeg) and the Twitter card.
