@@ -190,16 +190,7 @@
 .yvo .proof-avatars span.has-photo{width:36px;height:36px;overflow:hidden;margin-left:-9px;border:2px solid #0c1510;box-shadow:0 0 0 1px #35d17b55}
 .yvo .proof-avatars span.has-photo:first-child{margin-left:0}
 .yvo .proof-avatars span.has-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.yvo .hero-bubbles{position:absolute;inset:0;pointer-events:none;z-index:0}
-.yvo .hero-bubble{position:absolute;border-radius:50%;overflow:hidden;border:2px solid #35d17b55;box-shadow:0 0 0 7px #35d17b10,0 18px 40px #0009;animation:yvo-bob 7s ease-in-out infinite}
-.yvo .hero-bubble img{object-fit:cover;object-position:66% 38%}
-.yvo .hero-bubble.b1{width:92px;height:92px;top:10px;left:2%}
-.yvo .hero-bubble.b2{width:78px;height:78px;top:54px;right:0;animation-delay:-2.3s}
-.yvo .hero-bubble.b3{width:70px;height:70px;bottom:92px;left:4%;animation-delay:-4.6s}
-@keyframes yvo-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@media(prefers-reduced-motion:reduce){.yvo .hero-bubble{animation:none}}
-@media(max-width:900px){.yvo .orbit-marker .float-icon.has-photo{width:28px;height:28px;border-radius:9px}.yvo .hero-bubble.b1{width:70px;height:70px}.yvo .hero-bubble.b2{width:60px;height:60px}.yvo .hero-bubble.b3{display:none}}
-@media(max-width:650px){.yvo .hero-bubble.b1{width:58px;height:58px;top:26px;left:0}.yvo .hero-bubble.b2{width:52px;height:52px;top:40px}}
+@media(max-width:900px){.yvo .orbit-marker .float-icon.has-photo{width:28px;height:28px;border-radius:9px}}
 .yvo .hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .yvo .hero-slide{position:absolute;inset:0;opacity:0;animation:yvo-slide 42s linear infinite}
 .yvo .hero-slide img{object-fit:cover;object-position:70% 35%;filter:brightness(1.35) saturate(1.08)}
@@ -210,7 +201,7 @@
 .yvo .hero-v2 h1,.yvo .hero-v2 .lead,.yvo .hero-proof{text-shadow:0 2px 18px #000c}
 .yvo .hero-v2 .lead{color:#c8d4cd}
 .yvo .hero-v2 h1 span{text-shadow:none;filter:drop-shadow(0 2px 14px #000b)}
-.yvo .hero-bubble img,.yvo .float-icon.has-photo img,.yvo .proof-avatars span.has-photo img{filter:brightness(1.3) saturate(1.08)}
+.yvo .float-icon.has-photo img,.yvo .proof-avatars span.has-photo img{filter:brightness(1.3) saturate(1.08)}
 @media(max-width:650px){
  .yvo .hero-bg:after{background:linear-gradient(180deg,#0a0d0ca6 0%,#0a0d0cb8 42%,#0a0d0c73 62%,#0a0d0c99 85%,var(--bg) 100%)}
  .yvo .hero-slide img{object-position:72% 30%}
@@ -224,7 +215,6 @@
  .yvo .hero-v2 .hero-visual{height:450px}
  .yvo .orbit-marker b{font-size:11px}
 }
-.yvo .hero-v2 .orbit-hint{color:#c3cfc8;text-shadow:0 1px 10px #000,0 0 4px #000}
 
 /* ---------- DocMarket link in the header ---------- */
 .yvo .dm-link{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:6px 16px;border:1px solid #35d17b55;border-radius:999px;background:#35d17b0f;line-height:1.2;white-space:nowrap;transition:.2s}
@@ -409,3 +399,70 @@
 .yvo .t-card .stars .star-off{color:#ffffff2e}
 .yvo .t-card blockquote{flex:1;margin:10px 0 14px}
 .yvo .t-card .t-avatar{border:0;background:linear-gradient(135deg,#2a9c5c,#1f7a47);color:#fff;font-weight:700}
+
+/* Compact spacing (owner request 2026-12-25): minimal padding, margins, gaps and type */
+.yvo .section{padding:38px 0}
+.yvo .section-head{margin-bottom:16px;gap:20px}
+.yvo .section-head h2{font-size:clamp(22px,2.3vw,28px);letter-spacing:-.8px;margin:5px 0 0}
+.yvo .section-head p{font-size:12px;max-width:430px;line-height:1.55}
+.yvo .eyebrow{font-size:10px;letter-spacing:1.6px}
+.yvo .metrics{padding:26px 0}
+.yvo .trusted{padding:16px 0 18px}
+.yvo .three{gap:10px}
+.yvo .info{padding:15px;border-radius:14px}
+.yvo .info .ico{font-size:18px}
+.yvo .info h3{font-size:14px;margin:6px 0 4px}
+.yvo .info p{font-size:12px;line-height:1.55}
+.yvo .gp-feature{padding:24px;gap:22px;border-radius:18px}
+.yvo .gp-feature h2{font-size:clamp(22px,2.5vw,30px);letter-spacing:-.9px;margin:6px 0}
+.yvo .gp-feature .gp-lead{font-size:12.5px}
+.yvo .gp-benefits{margin:12px 0 14px;gap:6px 16px;font-size:12px}
+.yvo .gp-steps{margin-top:18px;gap:8px}
+.yvo .gp-steps li{padding:11px;border-radius:12px}
+.yvo .gp-steps b{font-size:12px;margin:6px 0 2px}
+.yvo .gp-terms{margin-top:10px}
+.yvo .gp-terms summary{padding:11px 14px;font-size:13px}
+.yvo .programme-card{padding:16px}
+.yvo .footer{padding:22px 0}
+.yvo .marquee-track{gap:10px}
+.yvo .t-card{width:250px;padding:13px;border-radius:14px}
+.yvo .t-card .stars{font-size:12px;letter-spacing:1px}
+.yvo .t-card blockquote{font-size:11.5px;line-height:1.5;margin:6px 0 9px}
+.yvo .t-card footer{padding-top:9px;gap:8px}
+.yvo .t-card .t-avatar{width:26px;height:26px;font-size:11px}
+.yvo .t-card footer b{font-size:11.5px}
+.yvo .gp-float{padding:8px 13px;font-size:13px}
+.yvo .whatsapp-float{padding:9px 13px;font-size:13px}
+@media(max-width:760px){.yvo .section{padding:28px 0}.yvo .gp-feature{padding:16px}}
+.yvo .practice-v2 .sample-q{padding:16px;border-radius:14px}
+.yvo .practice-v2 .sample-q .q-stem{font-size:13.5px;margin:8px 0 0}
+.yvo .practice-v2 .choices{margin:10px 0;gap:6px}
+.yvo .practice-v2 .choice{padding:8px 11px;font-size:12.5px;border-radius:10px;gap:9px}
+.yvo .practice-v2 .sample-q .btn{padding:8px 15px;font-size:12.5px}
+.yvo .practice-left{gap:10px}
+.yvo .practice-modes li{padding:8px 6px;border-radius:11px}
+.yvo .practice-modes li>span{font-size:14px}
+.yvo .practice-progress{padding:10px 12px;border-radius:12px;gap:10px}
+.yvo .practice-progress>span:first-child{width:30px;height:30px}
+.yvo .practice-progress b{font-size:13px}
+.yvo .pp{padding:14px;border-radius:16px}
+.yvo .pp-head b{font-size:15px}
+.yvo .pp-search input{height:34px;width:190px;font-size:12.5px}
+.yvo .pp-chips{padding:10px 0 8px}
+.yvo .pp-chips button{padding:5px 10px;font-size:11.5px}
+.yvo .gp-feature .programme-card{padding:16px}
+.yvo .programme-price{font-size:30px}
+.yvo .price-rows{gap:8px}
+.yvo .price-row{padding:10px 12px}
+.yvo .gp-feature .btn,.yvo .programme-card .btn{padding:10px 16px;font-size:13px}
+.yvo .pp-list{gap:6px}.yvo .pp-list a{padding:7px 10px;border-radius:11px;gap:8px}.yvo .price-rows{margin:10px 0}.yvo .price-row b{font-size:17px}
+/* Compact hero (owner request 2026-12-25) */
+.yvo .hero-v2{padding-top:38px;min-height:0}
+.yvo .hero-grid-v2{min-height:0;gap:20px}
+.yvo .hero-copy{padding:6px 0 26px}
+.yvo .hero-v2 h1{font-size:clamp(38px,4.7vw,58px);letter-spacing:-2.6px;margin:14px 0 12px}
+.yvo .hero-v2 .lead{font-size:14.5px;line-height:1.6;max-width:520px}
+.yvo .hero-v2 .actions{margin-top:18px}
+.yvo .hero-v2 .actions .btn{padding:11px 17px;font-size:13.5px}
+.yvo .hero-proof{margin-top:22px}
+.yvo .hero-bottom{padding:12px 0 13px;gap:14px}

@@ -18,7 +18,6 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
 export function HeroOrbit({ categories, thumbs = {}, decor }: { categories: Category[]; thumbs?: Record<string, string>; decor?: ReactNode }) {
   const [slots, setSlots] = useState<number[]>(() => Array.from({ length: SLOTS }, (_, i) => i));
   const [selected, setSelected] = useState<number | null>(null);
-  const [reduced, setReduced] = useState(false);
   const visualRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const measureRef = useRef<HTMLDivElement>(null);
@@ -99,7 +98,6 @@ export function HeroOrbit({ categories, thumbs = {}, decor }: { categories: Cate
     const start = () => {
       cancelAnimationFrame(s.raf);
       s.reduce = mq.matches;
-      setReduced(mq.matches);
       s.last = 0;
       measure();
       if (!s.reduce) s.raf = requestAnimationFrame(tick);
@@ -181,7 +179,6 @@ export function HeroOrbit({ categories, thumbs = {}, decor }: { categories: Cate
             );
           })}
         </div>
-        <p className="orbit-hint">{reduced ? "Select a discipline to explore it." : "Hover to pause. Select a discipline to explore it."}</p>
       </div>
       <a className="pass-stamp" href="#guaranteed-pass" data-goto-programme hidden={sel !== null}>
         <span aria-hidden="true">✦</span>

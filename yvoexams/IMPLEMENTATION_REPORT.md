@@ -552,3 +552,11 @@ The owner asked for continued SEO work, approached as a student looking for help
 
 - At the owner's request the Qualifications row was removed from the tutor cards. Experience now shows the years the owner supplied: Dr. Olivia Bennett 6 years, Prof. James Anderson 4 years, Dr. David Okafor 5 years.
 - The tutoring intro no longer says that qualifications and experience will be added later.
+
+## Compact spacing and testimonials slider (2026-12-25)
+
+- At the owner's request the Pause testimonials button was removed. The slider still pauses on hover and keyboard focus and stays still for visitors who prefer reduced motion.
+- Testimonial cards are narrower (250px) with smaller type.
+- A "Compact spacing" block in `yvoexams-app.css` reduces section padding (76px to 38px), heading sizes, card padding, gaps and font sizes across the practice, Guaranteed Pass, learning journey, tutoring, testimonials and resources sections, and shrinks the floating Guaranteed Pass and WhatsApp buttons. The hero was tightened too: top padding 76px to 38px, smaller headline and buttons; the orbit area keeps its 560px height and spacing so its markers never overlap the centre button or the $200 badge (hero 737px to 680px tall at 1366px).
+- At the owner's request the three floating photo bubbles in the hero (NCLEX-RN, LSAT, CompTIA Security+) and their styles were removed.
+- The "Hover to pause. Select a discipline to explore it." hint below the orbit was removed at the owner's request.

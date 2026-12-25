@@ -8,7 +8,7 @@ import Image from "next/image";
 // Photos that fade behind the homepage hero, one field each (7s apart, 42s loop).
 const HERO_SLIDES = ["usmle-step-2-ck", "pe-exam", "lsat", "cfa", "cisco-ccna", "ielts-academic"];
 import { CatalogueExplorer } from "@/components/yvoexams/catalogue-explorer";
-import { CountUp, MarqueeToggle } from "@/components/yvoexams/small-islands";
+import { CountUp } from "@/components/yvoexams/small-islands";
 import { SampleQuestion } from "@/components/yvoexams/practice-engine";
 import { PracticePicker } from "@/components/yvoexams/practice-picker";
 import { banks, practicePath } from "@/lib/yvoexams/learning";
@@ -129,14 +129,7 @@ export default function YvoExamsHome() {
               <div><b>One destination. Every discipline.</b><small>Healthcare · Business · Technology · Law · More</small></div>
             </div>
           </div>
-          <HeroOrbit categories={categories} thumbs={FIELD_THUMBS} decor={
-            <div className="hero-bubbles" aria-hidden="true">
-              {["nclex-rn", "lsat", "comptia-security-plus"].map((slug, i) => {
-                const p = examPhoto(slug);
-                return p ? <span key={slug} className={`hero-bubble b${i + 1}`}><Image src={p.src} alt="" fill sizes="120px" /></span> : null;
-              })}
-            </div>
-          } />
+          <HeroOrbit categories={categories} thumbs={FIELD_THUMBS} />
         </div>
         <div className="wrap hero-bottom">
           <div className="hero-bottom-item"><span>01</span><b>Find your exam</b><small>Across global disciplines</small></div>
@@ -314,7 +307,6 @@ export default function YvoExamsHome() {
               </article>
             ))}
           </Marquee>
-          <div className="marquee-controls"><MarqueeToggle target="testimonialMarquee" label="testimonials" /></div>
         </div>
       </section>
 
