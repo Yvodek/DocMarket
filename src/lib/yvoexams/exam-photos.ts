@@ -2,6 +2,13 @@
 // Exams with a hero photo (public/yvoexams/exams/<slug>.webp) and share image
 // (public/yvoexams/og/exams/<slug>.jpg), with the photo's alt text.
 export const EXAM_PHOTOS: Record<string, string> = {
+  "nclex-rn": "A nurse in navy scrubs checking an IV infusion pump beside a hospital bed, monitors glowing in a dim ward",
+  "nclex-pn": "A practical nurse preparing medication cups in a hospital medication room at night",
+  "ati-teas": "A student studying science textbooks and notes at a kitchen table under a pendant lamp, a molecular model nearby",
+  "hesi-a2": "A student revising with colour-coded notes and highlighters at a kitchen table",
+  "hesi-exit-exam": "Nursing students practising care on a patient simulation mannequin in a skills lab",
+  "nmc-cbt": "A nurse in blue scrubs thinking through a patient case in front of a large touchscreen",
+  "usmle-step-1": "A medical student studying at a wooden desk with notes, a laptop and a stethoscope by a window",
   "usmle-step-2-ck": "A young female doctor in a white coat studying a chest X-ray clipped to a glowing lightbox in a dim radiology reading room, thoughtful expression",
   "usmle-step-3": "A focused resident physician, a man in his early thirties with a beard and navy scrubs, reviewing patient information on a monitor at a hospital nurses' station late at night, coffee cup nearby, screen content blurred",
   "amc-mcq": "An overseas-trained doctor, a middle-aged Middle Eastern man with glasses, studying at home late in the evening with a laptop, a stethoscope and thick medical textbooks",
@@ -60,6 +67,7 @@ export const EXAM_PHOTOS: Record<string, string> = {
   "a-levels": "A sixth-form student revising with colour-coded notes and highlighters at a kitchen table, rainy window",
   "ib-diploma": "A diverse group of international students studying together around a table with a globe and laptops",
   "ged": "An adult learner, a man in his forties in work clothes, studying at a kitchen table at night after work, lunchbox beside his notes",
+  "praxis-core": "A future teacher reading and taking notes at a desk in a library with tall wooden shelves",
   "ielts-academic": "A young woman practising English speaking aloud with notes and headphones, a world map on the wall behind",
   "toefl-ibt": "An international student at a laptop with a headset in a quiet room, a packed suitcase in the corner",
   "pte-academic": "A student at a computer wearing a headset with a microphone, practising speaking, calm study room",
@@ -72,6 +80,19 @@ export const EXAM_PHOTOS: Record<string, string> = {
   "pmp": "A project manager leading a team stand-up meeting in front of a board covered in task cards, energetic office",
   "shrm-cp": "An HR professional interviewing a job candidate in a bright modern office, friendly handshake moment",
   "prince2-foundation": "A project team reviewing an abstract timeline of coloured bars on a large wall screen, meeting room at dusk",
+};
+
+// Round photo for each field, used on the homepage hero.
+export const FIELD_THUMBS: Record<string, string> = {
+  "Healthcare & Nursing": "/yvoexams/thumbs/healthcare-nursing.webp",
+  "Engineering": "/yvoexams/thumbs/engineering.webp",
+  "Law": "/yvoexams/thumbs/law.webp",
+  "Finance & Accounting": "/yvoexams/thumbs/finance-accounting.webp",
+  "Business & Management": "/yvoexams/thumbs/business-management.webp",
+  "Information Technology": "/yvoexams/thumbs/information-technology.webp",
+  "Academic": "/yvoexams/thumbs/academic.webp",
+  "Languages": "/yvoexams/thumbs/languages.webp",
+  "Professional Certifications": "/yvoexams/thumbs/professional-certifications.webp"
 };
 
 export const examPhoto = (slug: string) => {

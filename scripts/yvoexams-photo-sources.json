@@ -278,5 +278,87 @@
   "prince2-foundation": {
     "file": "Gemini_Generated_Image_d872608274f94fdc.jpeg",
     "alt": "a project team reviewing an abstract timeline of coloured bars on a large wall screen, meeting room at dusk"
+  },
+  "nclex-rn": {
+    "file": "Gemini_Generated_Image_dcebfb26bd0ffecd.jpeg",
+    "alt": "a nurse in navy scrubs checking an IV infusion pump beside a hospital bed, monitors glowing in a dim ward"
+  },
+  "nclex-pn": {
+    "file": "Gemini_Generated_Image_effb7f0452bdb802.jpeg",
+    "alt": "a practical nurse preparing medication cups in a hospital medication room at night",
+    "edit": {
+      "zoom": 0.82,
+      "x": 0.6,
+      "y": 0.38,
+      "hue": -8,
+      "saturation": 0.9,
+      "brightness": 1.04
+    }
+  },
+  "ati-teas": {
+    "file": "Gemini_Generated_Image_de3aa6e5b4e688ab.jpeg",
+    "alt": "a student studying science textbooks and notes at a kitchen table under a pendant lamp, a molecular model nearby",
+    "edit": {
+      "zoom": 0.8,
+      "x": 0.42,
+      "y": 0.55,
+      "hue": 10,
+      "saturation": 0.92
+    }
+  },
+  "hesi-a2": {
+    "file": "Gemini_Generated_Image_071f3b631b16fd82.jpeg",
+    "alt": "a student revising with colour-coded notes and highlighters at a kitchen table",
+    "edit": {
+      "zoom": 0.8,
+      "x": 0.6,
+      "y": 0.52,
+      "hue": -10,
+      "brightness": 1.03
+    }
+  },
+  "hesi-exit-exam": {
+    "file": "Gemini_Generated_Image_858031601a56d227.jpeg",
+    "alt": "nursing students practising care on a patient simulation mannequin in a skills lab",
+    "edit": {
+      "zoom": 0.82,
+      "x": 0.52,
+      "y": 0.5,
+      "hue": 6,
+      "saturation": 0.9
+    }
+  },
+  "nmc-cbt": {
+    "file": "Gemini_Generated_Image_770997949d7b5fd0.jpeg",
+    "alt": "a nurse in blue scrubs thinking through a patient case in front of a large touchscreen",
+    "edit": {
+      "zoom": 0.82,
+      "x": 0.55,
+      "y": 0.48,
+      "hue": -6,
+      "brightness": 1.03
+    }
+  },
+  "usmle-step-1": {
+    "file": "Gemini_Generated_Image_bdfcf374accd2a39.jpeg",
+    "alt": "a medical student studying at a wooden desk with notes, a laptop and a stethoscope by a window",
+    "edit": {
+      "zoom": 0.8,
+      "x": 0.62,
+      "y": 0.55,
+      "hue": -12,
+      "saturation": 0.9
+    }
+  },
+  "praxis-core": {
+    "file": "Gemini_Generated_Image_fdb1cba24c23c648.jpeg",
+    "alt": "a future teacher reading and taking notes at a desk in a library with tall wooden shelves",
+    "edit": {
+      "zoom": 0.8,
+      "x": 0.6,
+      "y": 0.55,
+      "hue": 8,
+      "brightness": 1.03
+    }
   }
 }

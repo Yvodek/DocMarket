@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Category } from "@/lib/yvoexams/catalogue";
 import { PROGRAMME } from "@/lib/yvoexams/config";
 
@@ -14,7 +15,7 @@ import { PROGRAMME } from "@/lib/yvoexams/config";
 const TAU = Math.PI * 2, SLOTS = 6, STEP = TAU / SLOTS, SWAP = Math.PI * 1.5, FADE = 0.38, SPEED = TAU / 54;
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
-export function HeroOrbit({ categories }: { categories: Category[] }) {
+export function HeroOrbit({ categories, thumbs = {}, decor }: { categories: Category[]; thumbs?: Record<string, string>; decor?: ReactNode }) {
   const [slots, setSlots] = useState<number[]>(() => Array.from({ length: SLOTS }, (_, i) => i));
   const [selected, setSelected] = useState<number | null>(null);
   const [reduced, setReduced] = useState(false);
@@ -136,6 +137,7 @@ export function HeroOrbit({ categories }: { categories: Category[] }) {
 
   return (
     <div className="hero-visual-col">
+      {decor}
       <div className="hero-visual" ref={visualRef} aria-label="Exam disciplines orbiting the Guaranteed Pass Programme">
         <div className="visual-orbit orbit-one" />
         <div className="visual-orbit orbit-two" />
@@ -143,7 +145,7 @@ export function HeroOrbit({ categories }: { categories: Category[] }) {
         <div className="orbit-measure" ref={measureRef} aria-hidden="true">
           {categories.map((c) => (
             <span key={c.name} className="orbit-marker">
-              <span className="float-icon">{c.icon}</span>
+              <span className={thumbs[c.name] ? "float-icon has-photo" : "float-icon"}>{thumbs[c.name] ? null : c.icon}</span>
               <span><b>{c.short}</b><small>{c.exams.split(" · ").slice(0, 3).join(" · ")}</small></span>
             </span>
           ))}
@@ -171,7 +173,9 @@ export function HeroOrbit({ categories }: { categories: Category[] }) {
                 onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) st.current.focus = true; }}
                 onBlur={() => { st.current.focus = false; }}
               >
-                <span className="float-icon" aria-hidden="true">{c.icon}</span>
+                <span className={thumbs[c.name] ? "float-icon has-photo" : "float-icon"} aria-hidden="true">
+                  {thumbs[c.name] ? <Image src={thumbs[c.name]} alt="" width={34} height={34} /> : c.icon}
+                </span>
                 <span><b>{c.short}</b><small>{c.exams.split(" · ").slice(0, 3).join(" · ")}</small></span>
               </button>
             );

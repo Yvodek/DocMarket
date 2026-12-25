@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import { categories, exams } from "@/lib/yvoexams/catalogue";
 import { INSTITUTIONS, INSTITUTIONS_NOTICE, PROGRAMME, SEO_KEYWORDS, YVO_BRAND } from "@/lib/yvoexams/config";
 import { HeroOrbit } from "@/components/yvoexams/hero-orbit";
+import { FIELD_THUMBS, examPhoto } from "@/lib/yvoexams/exam-photos";
+import Image from "next/image";
+
+// Photos that fade behind the homepage hero, one field each (7s apart, 42s loop).
+const HERO_SLIDES = ["usmle-step-2-ck", "pe-exam", "lsat", "cfa", "cisco-ccna", "ielts-academic"];
 import { CatalogueExplorer } from "@/components/yvoexams/catalogue-explorer";
 import { CountUp, MarqueeToggle } from "@/components/yvoexams/small-islands";
 import { SampleQuestion } from "@/components/yvoexams/practice-engine";
@@ -78,6 +83,12 @@ export default function YvoExamsHome() {
         itemListElement: exams.map((e, i) => ({ "@type": "ListItem", position: i + 1, name: `${e.name} exam guide`, url: absoluteUrl(`/exams/${e.slug}`) })),
       }} />
       <section className="hero hero-v2">
+        <div className="hero-bg" aria-hidden="true">
+          {HERO_SLIDES.map((slug, i) => {
+            const p = examPhoto(slug);
+            return p ? <span key={slug} className="hero-slide" style={{ animationDelay: `${i * 7}s` }}><Image src={p.src} alt="" fill sizes="100vw" fetchPriority={i === 0 ? "high" : "low"} /></span> : null;
+          })}
+        </div>
         <div className="hero-glow" />
         <div className="wrap hero-grid hero-grid-v2">
           <div className="hero-copy">
@@ -89,11 +100,22 @@ export default function YvoExamsHome() {
               <a className="btn secondary" href="#exams">Explore all exams</a>
             </div>
             <div className="hero-proof">
-              <div className="proof-avatars" aria-hidden="true"><span>✚</span><span>⚙</span><span>§</span><span>⌘</span></div>
+              <div className="proof-avatars" aria-hidden="true">
+                {["Healthcare & Nursing", "Engineering", "Law", "Information Technology"].map((n) => (
+                  <span key={n} className="has-photo">{FIELD_THUMBS[n] ? <Image src={FIELD_THUMBS[n]} alt="" width={36} height={36} /> : null}</span>
+                ))}
+              </div>
               <div><b>One destination. Every discipline.</b><small>Healthcare · Business · Technology · Law · More</small></div>
             </div>
           </div>
-          <HeroOrbit categories={categories} />
+          <HeroOrbit categories={categories} thumbs={FIELD_THUMBS} decor={
+            <div className="hero-bubbles" aria-hidden="true">
+              {["nclex-rn", "lsat", "comptia-security-plus"].map((slug, i) => {
+                const p = examPhoto(slug);
+                return p ? <span key={slug} className={`hero-bubble b${i + 1}`}><Image src={p.src} alt="" fill sizes="120px" /></span> : null;
+              })}
+            </div>
+          } />
         </div>
         <div className="wrap hero-bottom">
           <div className="hero-bottom-item"><span>01</span><b>Find your exam</b><small>Across global disciplines</small></div>

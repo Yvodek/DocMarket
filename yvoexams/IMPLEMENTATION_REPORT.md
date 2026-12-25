@@ -483,8 +483,18 @@ The owner asked for continued SEO work, approached as a student looking for help
 
 ## Exam photos (2026-12-25)
 
-- 70 exams now have a field photo, made by the owner in the Gemini app from the prompts in Desktop\exam-photos\GEMINI_PROMPTS.md.
+- Every exam has a field photo, made by the owner in the Gemini app from the prompts in Desktop\exam-photos\GEMINI_PROMPTS.md.
 - `npm run yvo:photos -- <folder>` (default `./images`) builds a hero photo (`public/yvoexams/exams/<slug>.webp`, 1344 × 756) and a 1200 × 630 share image (`public/yvoexams/og/exams/<slug>.jpg`). It also regenerates `src/lib/yvoexams/exam-photos.ts`. The source photos are not committed; `scripts/yvoexams-photo-sources.json` maps each exam to its source file and alt text.
 - Guide pages show the photo behind the hero, on the right, faded into the background. On mobile it sits behind the text with a dark overlay. Pages with a photo set `og:image` and a `summary_large_image` Twitter card.
-- Still to come: NCLEX-RN, NCLEX-PN, ATI TEAS, HESI A2, HESI Exit Exam, NMC CBT, USMLE Step 1 and Praxis Core. Canva ran out of AI credits, so their prompts are in Desktop\exam-photos\MORE_PROMPTS.md. These pages keep the plain hero until their photos are added.
+- All 78 exams now have a photo. NCLEX-RN uses the spare CCRN photo. NCLEX-PN, ATI TEAS, HESI A2, HESI Exit Exam, NMC CBT, USMLE Step 1 and Praxis Core reuse a related photo with a different crop and colour shift (the `edit` field in the sources file). They can be swapped for their own photos later (prompts in Desktop\exam-photos\MORE_PROMPTS.md).
 - Tests: the SEO spec checks the CFA hero photo, its alt text, the share image (200, image/jpeg) and the Twitter card.
+
+## Homepage hero photos (2026-12-25)
+
+- Each field card on the orbit now shows a small photo from that field (`public/yvoexams/thumbs/<category>.webp`, built by `npm run yvo:photos`) instead of its symbol. The symbol is still used if a thumbnail is missing.
+- The four icons under the hero buttons are now four field photos: Healthcare, Engineering, Law and Technology.
+- Three round photos (nursing, law, cybersecurity) float in the empty corners around the orbit. They are decorative and hidden from screen readers, and they don't move when the visitor prefers reduced motion. On phones there are two, smaller.
+- The orbit is measured with the photo cards, so the no-overlap test still passes. The V4 layout, orbit and Guaranteed Pass core are unchanged.
+- Background: six field photos (medicine, engineering, law, finance, networking, English) fade one into the next behind the hero. Each shows for 7 seconds with a slow zoom, and the cycle takes 42 seconds. A dark overlay keeps the text and orbit readable, and on phones the overlay is stronger. Visitors who prefer reduced motion see one still photo. There's no video because none was available without paying for one.
+- Brightened (2026-12-25): the background photos are brighter and show at 90% opacity. The overlay stays dark only behind the headline, and the text has a soft shadow. On phones the photos also show through.
+- Mobile type: on phones the headline, intro and eyebrow are smaller, and the two hero buttons fit on one line. The orbit cards show their exam names, as they do on desktop.
