@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- standalone Node QA script */
 const { chromium } = require('playwright'); // run from the DocMarket root: node yvoexams/qa-homepage.cjs
 const path = require('path');
 const FILE = 'file:///' + path.join(__dirname, 'YvoExams_Homepage_V4_Enhanced.html').replace(/\\/g, '/');

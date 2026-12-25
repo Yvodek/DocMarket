@@ -14,7 +14,8 @@ import { absoluteUrl } from "@/lib/config/site";
 // guide. It answers "which exams do you cover in my field?" and links every exam's
 // guide and free practice.
 
-export const dynamicParams = false;
+// No dynamicParams = false: with it, Next 16 answers segment prefetches for these
+// prebuilt pages with 404. Unknown categories still 404 through notFound() below.
 
 export function generateStaticParams() {
   return categories.map((c) => ({ category: categorySlug(c.name) }));
