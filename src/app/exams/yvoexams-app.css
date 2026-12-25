@@ -245,3 +245,167 @@
  .yvo .mobile-links a{padding:7px;color:var(--muted)}
 }
 @media(max-width:650px){.yvo .dm-link{display:none}}
+
+/* ---------- Free practice (v2) ---------- */
+.yvo .practice-v2 .practice-home{grid-template-columns:1fr 1fr;gap:22px}
+.yvo .practice-left{display:grid;gap:14px;min-width:0}
+.yvo .practice-v2 .sample-q{margin:0;border-color:#2a9c5c66;background:linear-gradient(160deg,#14271c,#101714 60%)}
+.yvo .practice-modes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.yvo .practice-modes li{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:12px 10px;display:grid;gap:3px;text-align:center}
+.yvo .practice-modes li>span{font-size:18px;color:var(--green);line-height:1}
+.yvo .practice-modes b{font-size:12px}
+.yvo .practice-modes small{font-size:10px;color:var(--muted);line-height:1.35}
+.yvo .practice-progress{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:14px 16px;transition:.2s}
+.yvo .practice-progress>span:first-child{width:38px;height:38px;flex:none;border-radius:12px;background:var(--soft);color:var(--green);display:grid;place-items:center;font-size:18px}
+.yvo .practice-progress b,.yvo .practice-progress small{display:block}
+.yvo .practice-progress b{font-size:14px}
+.yvo .practice-progress small{font-size:11px;color:var(--muted);margin-top:2px}
+.yvo .practice-progress:hover{border-color:#2a9c5c;transform:translateY(-1px)}
+.yvo .pp-go{margin-left:auto;color:var(--green);font-weight:900}
+.yvo .pp{border:1px solid var(--line);border-radius:22px;background:var(--surface);padding:20px;min-width:0}
+.yvo .pp-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.yvo .pp-head b{display:block;font-size:17px}
+.yvo .pp-head small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.yvo .pp-search input{width:210px;height:40px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--text);padding:0 16px;outline:none}
+.yvo .pp-search input:focus{border-color:var(--green)}
+.yvo .pp-chips{display:flex;gap:7px;overflow-x:auto;padding:14px 0 12px;margin:0 -4px;scrollbar-width:none}
+.yvo .pp-chips::-webkit-scrollbar{display:none}
+.yvo .pp-chips button{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.15s}
+.yvo .pp-chips button span{color:var(--green)}
+.yvo .pp-chips button:hover{border-color:#2a9c5c;color:var(--text)}
+.yvo .pp-chips button.on{background:var(--green);border-color:var(--green);color:#06130b}
+.yvo .pp-chips button.on span{color:#06130b}
+.yvo .pp-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.yvo .pp-list li[hidden]{display:none}
+.yvo .pp-list a{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:13px;background:#0c1210;padding:10px 12px;transition:.15s;height:100%}
+.yvo .pp-list a:hover{border-color:#2a9c5c;background:#12211a}
+.yvo .pp-list a:hover .pp-go{transform:translateX(2px)}
+.yvo .pp-ico{width:30px;height:30px;flex:none;border-radius:9px;background:var(--soft);color:var(--green);display:grid;place-items:center;font-size:14px}
+.yvo .pp-name{min-width:0}
+.yvo .pp-name b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yvo .pp-name small{display:block;font-size:10px;color:var(--subtle);margin-top:1px}
+.yvo .pp-go{transition:transform .15s}
+.yvo .pp-more{width:100%;margin-top:12px}
+.yvo .pp-empty{color:var(--muted);font-size:13px;margin:10px 2px 0}
+.yvo .pp-empty a{color:var(--green)}
+@media(max-width:900px){.yvo .practice-v2 .practice-home{grid-template-columns:1fr}}
+@media(max-width:650px){
+ .yvo .practice-modes{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -15px;padding:0 15px}
+ .yvo .practice-modes li{flex:0 0 118px}
+ .yvo .pp{padding:16px}
+ .yvo .pp-search,.yvo .pp-search input{width:100%}
+ .yvo .pp-list{grid-template-columns:1fr}
+}
+
+/* ---------- Compact cards (2026-12-25) ---------- */
+/* Figures: one band with four cells */
+.yvo .metrics{padding:36px 0}
+.yvo .metric-grid{gap:0;border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow:hidden}
+.yvo .metric{background:none;border:0;border-radius:0;padding:18px 22px}
+.yvo .metric+.metric{border-left:1px solid var(--line)}
+.yvo .metric .metric-value{font-size:32px;letter-spacing:-1px}
+.yvo .metric b{margin-top:8px;font-size:13px}
+.yvo .metric p{font-size:11px;line-height:1.45}
+@media(max-width:650px){
+ .yvo .metrics{padding:26px 0}
+ .yvo .metric-grid{grid-template-columns:1fr 1fr}
+ .yvo .metric{padding:14px 14px}
+ .yvo .metric+.metric{border-left:0}
+ .yvo .metric:nth-child(even){border-left:1px solid var(--line)}
+ .yvo .metric:nth-child(n+3){border-top:1px solid var(--line)}
+ .yvo .metric .metric-value{font-size:26px}
+ .yvo .metric b{font-size:12px;margin-top:6px}
+ .yvo .metric p{display:none}
+}
+
+/* Fields: icon beside the title */
+.yvo .category{min-height:0;padding:14px 16px;display:grid;grid-template-columns:38px 1fr;column-gap:12px;align-items:start;border-radius:15px}
+.yvo .category .ico{width:38px;height:38px;border-radius:11px;font-size:17px}
+.yvo .category .cat-text{display:block;min-width:0}
+.yvo .category h3{font-size:14.5px;margin:1px 0 3px}
+.yvo .category p{min-height:0;font-size:12px;line-height:1.45}
+.yvo .category small{grid-column:1/-1;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:10.5px}
+.yvo .category:hover,.yvo .category.selected{transform:translateY(-2px)}
+@media(max-width:650px){
+ .yvo .category-grid{grid-template-columns:1fr 1fr;gap:8px}
+ .yvo .category{min-height:0;padding:12px;grid-template-columns:1fr;row-gap:8px}
+ .yvo .category .ico{width:32px;height:32px;font-size:15px;border-radius:9px}
+ .yvo .category h3{font-size:13px;margin:0}
+ .yvo .category p{display:none}
+ .yvo .category small{margin-top:0;padding-top:7px;font-size:10px;line-height:1.4}
+}
+
+/* Exam catalogue and related exams: compact tiles */
+.yvo .exam-tile[hidden]{display:none}
+.yvo .exam{position:relative;padding:14px 16px;border-radius:14px}
+.yvo .exam h3{font-size:15.5px;margin:8px 28px 2px 0}
+.yvo .exam p{font-size:11.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yvo .exam-go{position:absolute;right:16px;top:50%;margin-top:-4px;color:var(--green);font-weight:900;transition:transform .15s}
+.yvo .exam:hover .exam-go{transform:translateX(3px)}
+.yvo .exam .exam-foot{margin-top:10px;padding-top:9px}
+@media(min-width:1100px){.yvo #catalogue .exam-grid{grid-template-columns:repeat(4,1fr)}}
+.yvo .exam-grid{gap:10px}
+@media(max-width:650px){
+ .yvo #catalogue .exam-grid{grid-template-columns:1fr 1fr;gap:8px}
+ .yvo .exam{padding:12px}
+ .yvo .exam .field{display:none}
+ .yvo .exam h3{font-size:14px;margin:6px 18px 2px 0}
+ .yvo .exam p{font-size:11px}
+ .yvo .exam-go{right:10px}
+}
+
+/* Tutors: photo beside the details */
+.yvo .expert{display:grid;grid-template-columns:132px 1fr;padding:0;overflow:hidden;border-radius:18px}
+.yvo .expert-photo{position:relative;background:#13201a;min-height:100%}
+.yvo .expert-photo img{object-fit:cover;object-position:50% 25%}
+.yvo .expert-body{padding:16px 16px 16px 16px;display:flex;flex-direction:column;min-width:0}
+.yvo .expert-name h3{font-size:16.5px;margin:0 0 3px;letter-spacing:-.2px}
+.yvo .expert-name p{margin:0;color:var(--green);font-size:11px;font-weight:700;line-height:1.35}
+.yvo .expert dl{grid-template-columns:1fr 1fr;gap:8px 12px;margin:12px 0 14px}
+.yvo .expert dl .wide{grid-column:1/-1}
+.yvo .expert dt{font-size:9px;letter-spacing:1px}
+.yvo .expert dd{font-size:12px;margin-top:2px}
+.yvo .expert .btn{padding:9px 14px;font-size:12.5px}
+@media(max-width:1100px) and (min-width:901px){.yvo .expert{grid-template-columns:104px 1fr}}
+@media(max-width:900px){.yvo .expert-grid{grid-template-columns:1fr;gap:10px}.yvo .expert{grid-template-columns:150px 1fr}}
+@media(max-width:650px){.yvo .expert{grid-template-columns:112px 1fr}.yvo .expert-body{padding:13px}.yvo .expert .btn{align-self:stretch}}
+.yvo .exam p{padding-right:24px}
+.yvo .category-grid>.category:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:901px){.yvo .category-grid>.category:last-child:nth-child(odd){grid-column:auto}}
+.yvo .expert-photo img{object-position:62% 22%}
+@media(max-width:650px){.yvo .exam p{padding-right:16px}}
+
+/* Tutors: always three in a row, smaller (2026-12-25) */
+.yvo .expert-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.yvo .expert{grid-template-columns:112px 1fr;border-radius:16px}
+.yvo .expert-body{padding:13px 14px}
+.yvo .expert-name h3{font-size:15px}
+.yvo .expert-name p{font-size:10.5px}
+.yvo .expert dl{gap:6px 10px;margin:9px 0 11px}
+.yvo .expert dt{font-size:8.5px}
+.yvo .expert dd{font-size:11.5px}
+.yvo .expert .btn{padding:7px 12px;font-size:11.5px;align-self:flex-start}
+@media(max-width:1100px){.yvo .expert{grid-template-columns:92px 1fr}}
+@media(max-width:900px){.yvo .expert-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+@media(max-width:1000px){
+ .yvo .expert{grid-template-columns:1fr}
+ .yvo .expert-photo{aspect-ratio:16/10;min-height:0}
+ .yvo .expert dl{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+ .yvo .expert-photo{aspect-ratio:1}
+ .yvo .expert-body{padding:10px}
+ .yvo .expert-name h3{font-size:12.5px}
+ .yvo .expert-name p{font-size:9.5px}
+ .yvo .expert dl{grid-template-columns:1fr;gap:5px;margin:8px 0 9px}
+ .yvo .expert dt{font-size:8px}
+ .yvo .expert dd{font-size:10px}
+ .yvo .expert .btn{align-self:stretch;padding:7px 6px;font-size:10px}
+}
+
+/* Testimonials: real reviews (owner-confirmed 2026-12-25) */
+.yvo .t-card{display:flex;flex-direction:column;width:330px}
+.yvo .t-card .stars{color:#e0a526;letter-spacing:2px;font-size:15px}
+.yvo .t-card .stars .star-off{color:#ffffff2e}
+.yvo .t-card blockquote{flex:1;margin:10px 0 14px}
+.yvo .t-card .t-avatar{border:0;background:linear-gradient(135deg,#2a9c5c,#1f7a47);color:#fff;font-weight:700}

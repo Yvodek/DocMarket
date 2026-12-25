@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { categories, exams } from "@/lib/yvoexams/catalogue";
 import { INSTITUTIONS, INSTITUTIONS_NOTICE, PROGRAMME, SEO_KEYWORDS, YVO_BRAND } from "@/lib/yvoexams/config";
 import { HeroOrbit } from "@/components/yvoexams/hero-orbit";
@@ -10,6 +10,7 @@ const HERO_SLIDES = ["usmle-step-2-ck", "pe-exam", "lsat", "cfa", "cisco-ccna", 
 import { CatalogueExplorer } from "@/components/yvoexams/catalogue-explorer";
 import { CountUp, MarqueeToggle } from "@/components/yvoexams/small-islands";
 import { SampleQuestion } from "@/components/yvoexams/practice-engine";
+import { PracticePicker } from "@/components/yvoexams/practice-picker";
 import { banks, practicePath } from "@/lib/yvoexams/learning";
 import Link from "next/link";
 import { JsonLd } from "@/lib/seo/jsonld";
@@ -29,6 +30,11 @@ export const metadata: Metadata = {
   },
 };
 
+// The owner chose (2026-12-25) to show the homepage with its desktop layout on
+// phones: a 1200px-wide viewport that phones scale down to fit. Visitors can
+// still pinch to zoom. Guide pages keep their responsive phone layout.
+export const viewport: Viewport = { width: 1200, initialScale: undefined }; // no initial-scale, so phones fit the 1200px page to the screen
+
 // Figures supplied and approved by the owner (2026-12-25). Set value to null to show a placeholder.
 const METRICS: { label: string; text: string; value: number | null; decimals?: number; suffix?: string }[] = [
   { label: "Learners supported", text: "Students and professionals helped to prepare.", value: 25, suffix: "K+" },
@@ -37,19 +43,34 @@ const METRICS: { label: string; text: string; value: number | null; decimals?: n
   { label: "Student rating", text: "Average from verified student reviews.", value: 4.7, decimals: 1, suffix: "/5" },
 ];
 
+// Reviews supplied by the owner, who confirmed they come from real students
+// who agreed to be quoted by first name, last initial and subject (2026-12-25).
 const TESTIMONIALS = [
-  ["about their preparation and learning experience.", "Healthcare"],
-  ["about working with a specialist and following a study plan.", "Engineering"],
-  ["about practice questions and mock exams.", "Finance"],
-  ["about feedback and progress tracking.", "Technology"],
-  ["about the overall exam experience.", "Law"],
-  ["about language exam preparation.", "Language"],
+  { name: "Sarah M.", subject: "Nursing Student", rating: 4, quote: "I was overwhelmed by my nursing exams, especially pharmacology and medical-surgical nursing. The Guaranteed Pass Programme gave me access to expert academic support and structured preparation. I no longer felt like I had to figure everything out alone." },
+  { name: "Daniel K.", subject: "Engineering Student", rating: 5, quote: "Engineering concepts can be challenging, but the expert support made a real difference. Through the Guaranteed Pass Programme, I received guidance with difficult topics, calculations and exam preparation. It made my academic journey much easier." },
+  { name: "Michael R.", subject: "Business Administration", rating: 5, quote: "I had several demanding business and accounting exams to prepare for. The Guaranteed Pass Programme offered the kind of structured academic support I needed. The experience was professional and reassuring." },
+  { name: "Emily T.", subject: "Law Student", rating: 5, quote: "Legal studies require a lot of reading, analysis and preparation. I reached out through the Guaranteed Pass Programme because I needed additional academic support. The guidance helped me approach my studies with greater confidence." },
+  { name: "Grace W.", subject: "Information Technology", rating: 5, quote: "I struggled with programming and database management. The Guaranteed Pass Programme introduced me to expert support that helped me understand challenging concepts and organize my exam preparation." },
+  { name: "Brian O.", subject: "Finance & Accounting", rating: 5, quote: "Balancing accounting assignments and exam preparation was stressful. The Guaranteed Pass Programme provided a convenient way to access academic assistance and focus on understanding my coursework." },
+  { name: "Rebecca N.", subject: "Education Student", rating: 5, quote: "I needed support with curriculum studies, educational psychology and research methods. The Guaranteed Pass Programme made accessing specialist academic guidance much easier." },
+  { name: "Alex P.", subject: "Computer Science", rating: 5, quote: "The Guaranteed Pass Programme was exactly the kind of academic support I was looking for. I received help navigating difficult programming topics and preparing more effectively for my exams." },
+  { name: "Jennifer L.", subject: "Public Health", rating: 5, quote: "I needed help understanding epidemiology, research methods and public health concepts. Having access to specialist academic support through the programme made studying more manageable." },
+  { name: "Kevin D.", subject: "Mechanical Engineering", rating: 4, quote: "Mechanical engineering requires dedication and a good understanding of technical concepts. The Guaranteed Pass Programme gave me a convenient way to access additional academic guidance when I needed it most." },
 ] as const;
 
+// Tutor names, titles, photos and years of experience supplied by the owner, who confirmed they are real tutors (2026-12-25).
 const EXPERTS = [
-  { id: "healthcare", icon: "✚", title: "Healthcare & Nursing Specialist", focus: "NCLEX-RN · NCLEX-PN · TEAS · HESI · USMLE", topic: "Healthcare & Nursing" },
-  { id: "engineering-technology", icon: "⚙", title: "Engineering & Technology Specialist", focus: "FE · PE · CompTIA · Cisco CCNA · AWS", topic: "Engineering & Technology" },
-  { id: "business-finance-law", icon: "§", title: "Business, Finance & Law Specialist", focus: "CFA · CPA · ACCA · GMAT · LSAT · SQE", topic: "Business, Finance & Law" },
+  { id: "healthcare", icon: "✚", name: "Dr. Olivia Bennett", photo: "/yvoexams/tutors/olivia-bennett.webp", experience: "6 years", title: "Healthcare & Nursing Specialist", focus: "NCLEX-RN · NCLEX-PN · TEAS · HESI · USMLE", topic: "Healthcare & Nursing" },
+  { id: "engineering-technology", icon: "⚙", name: "Prof. James Anderson", photo: "/yvoexams/tutors/james-anderson.webp", experience: "4 years", title: "Engineering & Technology Specialist", focus: "FE · PE · CompTIA · Cisco CCNA · AWS", topic: "Engineering & Technology" },
+  { id: "business-finance-law", icon: "§", name: "Dr. David Okafor", photo: "/yvoexams/tutors/david-okafor.webp", experience: "5 years", title: "Business, Finance & Law Specialist", focus: "CFA · CPA · ACCA · GMAT · LSAT · SQE", topic: "Business, Finance & Law" },
+];
+
+const PRACTICE_MODES: [string, string, string][] = [
+  ["✎", "Tutor", "Explanations as you go"],
+  ["◷", "Timed", "Work at exam pace"],
+  ["⚙", "Custom", "Pick topics and length"],
+  ["◎", "Diagnostic", "Find your weak spots"],
+  ["↺", "Weak areas", "Retry what you missed"],
 ];
 
 const TERMS_PENDING = [
@@ -157,33 +178,34 @@ export default function YvoExamsHome() {
         {categories.map((c) => <Link key={c.name} href={categoryPath(c.name)}>{c.short}</Link>)}
       </nav>
 
-      <section className="section alt" id="practice" aria-labelledby="practiceTitle">
+      <section className="section alt practice-v2" id="practice" aria-labelledby="practiceTitle">
         <div className="wrap">
           <div className="section-head">
-            <div><div className="eyebrow">Free practice</div><h2 id="practiceTitle">Practise like it&apos;s exam day.</h2></div>
-            <p>Original questions written to each exam&apos;s official outline, with an explanation for every option. Tutor, timed, custom, diagnostic and weak-area modes. No account needed. Taking your exam online? <Link href="/exams/online-proctored-exams">See how online proctored exams work</Link>.</p>
+            <div><div className="eyebrow">Free practice</div><h2 id="practiceTitle">Try a question. Then pick your exam.</h2></div>
+            <p>Original questions written to each exam&apos;s official outline, with an explanation for every option. No account needed. Taking your exam online? <Link href="/exams/online-proctored-exams">See how online proctored exams work</Link>.</p>
           </div>
           <div className="practice-home">
-            <SampleQuestion q={banks["nclex-rn"].questions[0]} href={practicePath("nclex-rn")} examName="NCLEX-RN" />
-            <div className="practice-cards">
-              {Object.values(banks).map((b) => {
-                const exam = exams.find((e) => e.slug === b.examSlug)!;
-                return (
-                  <Link key={b.examSlug} className="exam" href={practicePath(b.examSlug)}>
-                    <div className="exam-top"><span className="tag">{exam.field}</span><span className="field">{b.questions.length} questions</span></div>
-                    <h3>{exam.name}</h3>
-                    <p>{b.topics.length} topics · {b.approach.split(".")[0]}.</p>
-                    <div className="exam-foot"><span>Guide + practice</span><b>Start ↗</b></div>
-                  </Link>
-                );
-              })}
-              <Link className="exam" href="/exams/dashboard">
-                <div className="exam-top"><span className="tag">Your progress</span></div>
-                <h3>My progress & study plan</h3>
-                <p>See accuracy by topic, your weak areas and a week-by-week plan to your exam date.</p>
-                <div className="exam-foot"><span>Saved on this device</span><b>Open ↗</b></div>
+            <div className="practice-left">
+              <SampleQuestion q={banks["nclex-rn"].questions[0]} href={practicePath("nclex-rn")} examName="NCLEX-RN" />
+              <ul className="practice-modes" aria-label="Practice modes">
+                {PRACTICE_MODES.map(([icon, name, text]) => (
+                  <li key={name}><span aria-hidden="true">{icon}</span><b>{name}</b><small>{text}</small></li>
+                ))}
+              </ul>
+              <Link className="practice-progress" href="/exams/dashboard">
+                <span aria-hidden="true">◔</span>
+                <span><b>My progress & study plan</b><small>Accuracy by topic, weak areas and a week-by-week plan. Saved on this device.</small></span>
+                <span className="pp-go" aria-hidden="true">→</span>
               </Link>
             </div>
+            <PracticePicker
+              fields={categories.map((c) => ({ name: c.name, short: c.short, icon: c.icon }))}
+              items={Object.values(banks).map((b) => {
+                const exam = exams.find((e) => e.slug === b.examSlug)!;
+                const cat = categories.find((c) => c.name === exam.field)!;
+                return { slug: b.examSlug, name: exam.name, field: exam.field, short: cat.short, icon: cat.icon, count: b.questions.length, href: practicePath(b.examSlug) };
+              })}
+            />
           </div>
         </div>
       </section>
@@ -257,19 +279,20 @@ export default function YvoExamsHome() {
         <div className="wrap">
           <div className="section-head">
             <div><div className="eyebrow">Meet our experts</div><h2 id="expertsTitle">Specialists for every discipline.</h2></div>
-            <p>Each specialist&apos;s name, qualifications and experience are published only after they&apos;ve been verified.</p>
+            <p>Meet the specialists who lead our preparation, each focused on the exams they know best.</p>
           </div>
           <div className="expert-grid">
             {EXPERTS.map((x) => (
               <article className="expert" data-expert={x.id} key={x.id}>
-                <div className="expert-top"><div className="expert-avatar" aria-hidden="true">{x.icon}</div><div><h3>{x.title}</h3><p>Name to be confirmed</p></div></div>
-                <span className="placeholder-note">Profile placeholder · awaiting verified details</span>
-                <dl>
-                  <div><dt>Focus exams</dt><dd>{x.focus}</dd></div>
-                  <div><dt>Qualifications</dt><dd>Pending verification</dd></div>
-                  <div><dt>Experience</dt><dd>Pending verification</dd></div>
-                </dl>
-                <button className="btn secondary" type="button" data-enquire data-interest="tutoring" data-exam={x.topic}>Talk to this specialist →</button>
+                <div className="expert-photo"><Image src={x.photo} alt={`${x.name}, ${x.title}`} fill sizes="160px" /></div>
+                <div className="expert-body">
+                  <div className="expert-name"><h3>{x.name}</h3><p>{x.icon} {x.title}</p></div>
+                  <dl>
+                    <div className="wide"><dt>Focus exams</dt><dd>{x.focus}</dd></div>
+                    <div className="wide"><dt>Experience</dt><dd>{x.experience}</dd></div>
+                  </dl>
+                  <button className="btn secondary" type="button" data-enquire data-interest="tutoring" data-exam={x.topic}>Talk to this specialist →</button>
+                </div>
               </article>
             ))}
           </div>
@@ -280,14 +303,14 @@ export default function YvoExamsHome() {
         <div className="wrap">
           <div className="section-head">
             <div><div className="eyebrow">Student experiences</div><h2 id="testimonialsTitle">What students say.</h2></div>
-            <p>We publish only genuine reviews from students who have given permission. These cards are placeholders until then.</p>
+            <p>Reviews from students who agreed to share their experience, quoted with their permission.</p>
           </div>
-          <Marquee id="testimonialMarquee" duration="60s">
-            {TESTIMONIALS.map(([about, field]) => (
-              <article className="t-card" key={field}>
-                <div className="stars" aria-label="Rating pending verification">★★★★★</div>
-                <blockquote>Placeholder for a verified student testimonial {about}</blockquote>
-                <footer><span className="t-avatar" aria-hidden="true">?</span><div><b>Student name pending permission</b><small>{field} exam · placeholder</small></div></footer>
+          <Marquee id="testimonialMarquee" duration="90s">
+            {TESTIMONIALS.map((t) => (
+              <article className="t-card" data-testimonial key={t.name}>
+                <div className="stars" role="img" aria-label={`Rated ${t.rating} out of 5`}>{"★".repeat(t.rating)}<span className="star-off">{"★".repeat(5 - t.rating)}</span></div>
+                <blockquote>“{t.quote}”</blockquote>
+                <footer><span className="t-avatar" aria-hidden="true">{t.name.charAt(0)}</span><div><b>{t.name}</b><small>{t.subject}</small></div></footer>
               </article>
             ))}
           </Marquee>

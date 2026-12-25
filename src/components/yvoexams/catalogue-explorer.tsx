@@ -6,6 +6,9 @@ import { examPath, type Category, type Exam } from "@/lib/yvoexams/catalogue";
 
 type ExamCard = Pick<Exam, "slug" | "name" | "field" | "note" | "tag">;
 
+// Exams shown before "Show all".
+const FIRST = 12;
+
 function scrollToCatalogue() {
   const el = document.getElementById("catalogue");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -20,6 +23,8 @@ function scrollToCatalogue() {
 export function CatalogueExplorer({ categories, exams }: { categories: Category[]; exams: ExamCard[] }) {
   const [activeField, setActiveField] = useState<string>("All");
   const [query, setQuery] = useState("");
+  const [all, setAll] = useState(false);
+  const short = useMemo(() => Object.fromEntries(categories.map((c) => [c.name, c.short])), [categories]);
 
   useEffect(() => {
     const onFilter = (e: Event) => {
@@ -37,6 +42,7 @@ export function CatalogueExplorer({ categories, exams }: { categories: Category[
       (e) => (activeField === "All" || e.field === activeField) && (!q || `${e.name} ${e.field} ${e.note}`.toLowerCase().includes(q)),
     );
   }, [exams, activeField, query]);
+  const filtering = activeField !== "All" || query.trim() !== "";
 
   return (
     <>
@@ -56,8 +62,7 @@ export function CatalogueExplorer({ categories, exams }: { categories: Category[
                 onClick={() => { setActiveField(activeField === c.name ? "All" : c.name); scrollToCatalogue(); }}
               >
                 <span className="ico" aria-hidden="true">{c.icon}</span>
-                <h3>{c.name}</h3>
-                <p>{c.desc}</p>
+                <span className="cat-text"><h3>{c.name}</h3><p>{c.desc}</p></span>
                 <small>{c.exams}</small>
               </button>
             ))}
@@ -80,12 +85,13 @@ export function CatalogueExplorer({ categories, exams }: { categories: Category[
           </div>
           <div className="exam-grid" aria-live="polite">
             {list.length ? (
-              list.map((e) => (
-                <Link key={e.slug} href={examPath(e)} className="exam">
-                  <div className="exam-top"><span className="tag">{e.tag}</span><span className="field">{e.field}</span></div>
+              list.map((e, i) => (
+                // Rows past the first few are only hidden, so every exam page stays linked in the HTML.
+                <Link key={e.slug} href={examPath(e)} className="exam exam-tile" hidden={!filtering && !all && i >= FIRST}>
+                  <div className="exam-top"><span className="tag">{e.tag}</span><span className="field">{short[e.field] ?? e.field}</span></div>
                   <h3>{e.name}</h3>
                   <p>{e.note}</p>
-                  <div className="exam-foot"><span>View all services</span><b>Explore ↗</b></div>
+                  <span className="exam-go" aria-hidden="true">→</span>
                 </Link>
               ))
             ) : (
@@ -95,6 +101,11 @@ export function CatalogueExplorer({ categories, exams }: { categories: Category[
               </div>
             )}
           </div>
+          {!filtering && exams.length > FIRST ? (
+            <button type="button" className="btn secondary pp-more" aria-expanded={all} onClick={() => setAll((a) => !a)}>
+              {all ? "Show fewer" : `Show all ${exams.length} exams`}
+            </button>
+          ) : null}
         </div>
       </section>
     </>

@@ -45,6 +45,41 @@ test("online proctored exams guide renders, links to exam guides and is indexabl
   await expect(page.locator(".footer-links a", { hasText: "Online proctored exams" })).toHaveCount(1);
 });
 
+test("homepage keeps its desktop layout on phones; guides stay responsive", async ({ page }) => {
+  await page.goto("/exams");
+  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute("content", "width=1200");
+  await page.goto("/exams/cfa");
+  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute("content", /width=device-width/);
+});
+
+test("homepage tutor cards show each specialist's photo and name", async ({ page }) => {
+  await page.goto("/exams");
+  const cards = page.locator("#tutoring .expert");
+  await expect(cards).toHaveCount(3);
+  for (const name of ["Dr. Olivia Bennett", "Prof. James Anderson", "Dr. David Okafor"]) {
+    await expect(page.locator("#tutoring .expert-name h3", { hasText: name })).toHaveCount(1);
+  }
+  const img = cards.first().locator(".expert-photo img");
+  await img.scrollIntoViewIfNeeded();
+  await expect(img).toHaveAttribute("alt", /Dr\. Olivia Bennett/);
+  await expect(page.locator("#tutoring")).not.toContainText("Name to be confirmed");
+  await expect(page.locator("#tutoring")).not.toContainText(/Qualifications|To be added/);
+  await expect(cards.first()).toContainText("6 years");
+  await expect(cards.nth(1)).toContainText("4 years");
+  await expect(cards.nth(2)).toContainText("5 years");
+});
+
+test("homepage shows the 10 student reviews with ratings, no placeholders", async ({ page }) => {
+  await page.goto("/exams");
+  const section = page.locator("#testimonials");
+  const cards = section.locator(".marquee-track > .t-card");
+  await expect(cards).toHaveCount(10);
+  await expect(cards.first()).toContainText("Sarah M.");
+  await expect(cards.first().locator(".stars")).toHaveAttribute("aria-label", "Rated 4 out of 5");
+  await expect(section.locator(".marquee-track > .t-card", { hasText: "Kevin D." })).toContainText("Mechanical Engineering");
+  await expect(section).not.toContainText(/placeholder|pending permission/i);
+});
+
 test("header links to DocMarket's remote work hub", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 800 });
   await page.goto("/exams/cfa");

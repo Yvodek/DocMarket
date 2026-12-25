@@ -509,3 +509,46 @@ The owner asked for continued SEO work, approached as a student looking for help
 - Every YvoExams page now has an outlined button in the header with a small "DocMarket" label and "Explore Remote Work with Confidence →". It links to DocMarket's remote-work hub (`/remote-work`). The link is also the last item in the phone menu.
 - To make room, the green "Explore Exams" header button now hides below 1240px wide; the "Explore Exams" nav link is still there. Below 1000px the nav links move into the menu button, as they already do on phones.
 - Test: the SEO spec checks the link's text and href.
+
+## Tutor profiles (2026-12-25)
+
+- The three specialist cards now show the owner's tutors with photos: Dr. Olivia Bennett (Healthcare & Nursing), Prof. James Anderson (Engineering & Technology) and Dr. David Okafor (Business, Finance & Law). The owner confirmed they are real tutors who hold these titles and agreed to appear.
+- Photos are cropped from the owner's images to the tutor alone, without the baked-in banner text (`public/yvoexams/tutors/`).
+- Qualifications and Experience read "To be added" until the owner sends them. The placeholder labels and "Name to be confirmed" are gone.
+- Test: the SEO spec checks the three names, the photo alt text and that no placeholder name remains.
+
+## Free practice section redesign (2026-12-25)
+
+- The homepage practice section listed all 78 practice banks as tall cards, about 16,000px of scrolling. It is now about 1,000px on desktop.
+- New layout: heading "Try a question. Then pick your exam." The left column has the NCLEX-RN sample question, the five practice modes (Tutor, Timed, Custom, Diagnostic, Weak areas) and a "My progress & study plan" link. The right column has a "Choose your exam" panel with a search box, field chips and a two-column list. Each row shows the exam name, field and question count. The list shows 12 exams with a "Show all 78 exams" button.
+- All 78 practice links are still rendered in the HTML (extra rows are only hidden), so search engines reach every practice page. New component: `src/components/yvoexams/practice-picker.tsx`.
+- The section deliberately shows no total question count, so it doesn't clash with the 7K+ homepage figure.
+- Test: the learning spec checks the 78 links, 12 visible at first, Show all, the Law filter (3 exams), search and the progress link.
+
+## Compact homepage cards (2026-12-25)
+
+- Figures: one band with four cells. On phones it is a 2 × 2 grid without the descriptions.
+- Fields ("What are you preparing for?"): the icon sits beside the title and the cards are much shorter. On phones they are two per row without the description, and the ninth card spans the row.
+- Catalogue: compact tiles, four per row on wide screens and two on phones. It shows 12 with "Show all 78 exams"; filtering or searching shows every match. All 78 links stay in the HTML. The same compact tile style applies to "related exams" on guide pages.
+- Tutors: the photo sits beside the details, and Qualifications and Experience share a row. On tablets and phones the cards stack one per row in the same side-by-side layout.
+- Section heights at 1366px went from very tall to: figures 191px, fields 651px, catalogue 749px, tutors 499px.
+
+## Desktop layout on phones (homepage, 2026-12-25)
+
+- The owner chose to show the homepage with its desktop layout on phones. `/exams` sets `<meta name="viewport" content="width=1200">` (no initial-scale), so phones render the 1200px desktop page and scale it to fit. Visitors can pinch to zoom.
+- Trade-off the owner accepted: on a phone most text renders about 4–6px tall until zoomed, and Google's mobile-friendly checks may flag small text and tap targets on the homepage.
+- Exam guides, categories, practice and the other YvoExams pages keep `width=device-width` and their responsive phone layout.
+- Test: the SEO spec checks both viewport tags.
+- Tutor cards (update): always three in a row at every width, and smaller. Above 1000px each card has the photo beside the details. Below 1000px the photo sits on top so the three still fit side by side. On phones the homepage uses the desktop layout, so phones get the side-by-side version.
+
+## Student testimonials (2026-12-25)
+
+- The homepage "What students say" slider now shows 10 student reviews supplied by the owner. The owner confirmed they come from real students who agreed to be quoted by first name, last initial and subject.
+- Each card shows a star rating (Sarah M. and Kevin D. 4/5, the others 5/5, exposed as "Rated N out of 5"), the quote, an initial avatar, the name and the subject.
+- The placeholder cards and the "placeholders until then" note were removed. The intro now reads "Reviews from students who agreed to share their experience, quoted with their permission."
+- Test: `tests/yvoexams-seo.spec.ts` checks for 10 cards, Sarah M.'s 4-star label, Kevin D.'s subject and that no placeholder text remains.
+
+## Tutor experience (2026-12-25)
+
+- At the owner's request the Qualifications row was removed from the tutor cards. Experience now shows the years the owner supplied: Dr. Olivia Bennett 6 years, Prof. James Anderson 4 years, Dr. David Okafor 5 years.
+- The tutoring intro no longer says that qualifications and experience will be added later.

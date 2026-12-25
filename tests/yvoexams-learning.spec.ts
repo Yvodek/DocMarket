@@ -124,7 +124,17 @@ test("homepage sample question and practice links", async ({ page }) => {
   await sample.getByRole("button", { name: "Check answer" }).click();
   await expect(sample.locator(".feedback")).toContainText("Correct");
   await expect(sample.getByRole("link", { name: "Keep practising →" })).toHaveAttribute("href", "/exams/nclex-rn/practice");
-  await expect(page.locator("#practice .practice-cards a")).toHaveCount(79); // 78 practice banks + dashboard
+  // Every practice link is in the page (78 banks), 12 shown until "Show all".
+  const rows = page.locator("#practice .pp-list a");
+  await expect(rows).toHaveCount(78);
+  await expect(page.locator("#practice .pp-list li:not([hidden])")).toHaveCount(12);
+  await page.locator("#practice").getByRole("button", { name: "Show all 78 exams" }).click();
+  await expect(page.locator("#practice .pp-list li:not([hidden])")).toHaveCount(78);
+  await page.getByRole("group", { name: "Filter by field" }).getByRole("button", { name: /Law/ }).click();
+  await expect(page.locator("#practice .pp-list li:not([hidden])")).toHaveCount(3);
+  await page.getByLabel("Search practice exams").fill("lsat");
+  await expect(page.locator("#practice .pp-list li:not([hidden]) a")).toHaveAttribute("href", "/exams/lsat/practice");
+  await expect(page.locator("#practice .practice-progress")).toHaveAttribute("href", "/exams/dashboard");
   expect(errors).toEqual([]);
 });
 
