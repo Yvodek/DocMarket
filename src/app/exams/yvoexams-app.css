@@ -225,3 +225,23 @@
  .yvo .orbit-marker b{font-size:11px}
 }
 .yvo .hero-v2 .orbit-hint{color:#c3cfc8;text-shadow:0 1px 10px #000,0 0 4px #000}
+
+/* ---------- DocMarket link in the header ---------- */
+.yvo .dm-link{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:6px 16px;border:1px solid #35d17b55;border-radius:999px;background:#35d17b0f;line-height:1.2;white-space:nowrap;transition:.2s}
+.yvo .dm-link small{font-size:9px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--green)}
+.yvo .dm-link>span{font-size:11.5px;font-weight:700;color:var(--text)}
+.yvo .dm-link:hover{border-color:var(--green);background:#35d17b1f;transform:translateY(-1px)}
+.yvo .dm-link:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.yvo .nav{gap:18px}
+.yvo .brand,.yvo .brand small,.yvo .nav>.btn{white-space:nowrap}
+.yvo .links{gap:21px}
+@media(max-width:1240px){.yvo .nav>.btn{display:none}}
+@media(max-width:1000px){
+ .yvo .links{display:none}
+ .yvo .dm-link{margin-left:auto}
+ .yvo .menu{display:block}
+ .yvo .mobile-links{position:absolute;top:73px;left:0;right:0;background:#101713;border-bottom:1px solid var(--line);padding:15px 20px}
+ .yvo .mobile-links.open{display:grid;gap:13px}
+ .yvo .mobile-links a{padding:7px;color:var(--muted)}
+}
+@media(max-width:650px){.yvo .dm-link{display:none}}

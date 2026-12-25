@@ -45,6 +45,16 @@ test("online proctored exams guide renders, links to exam guides and is indexabl
   await expect(page.locator(".footer-links a", { hasText: "Online proctored exams" })).toHaveCount(1);
 });
 
+test("header links to DocMarket's remote work hub", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 800 });
+  await page.goto("/exams/cfa");
+  const link = page.locator(".topbar .dm-link");
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute("href", "/remote-work");
+  await expect(link).toContainText("Explore Remote Work with Confidence");
+  await expect(link).toContainText("DocMarket");
+});
+
 test("exam guide shows its field photo and shares a photo card", async ({ page }) => {
   await page.goto("/exams/cfa");
   const hero = page.locator(".exam-photo img");

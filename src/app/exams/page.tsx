@@ -29,12 +29,12 @@ export const metadata: Metadata = {
   },
 };
 
-// Verified figures only. Leave value as null until there is evidence behind it.
+// Figures supplied and approved by the owner (2026-12-25). Set value to null to show a placeholder.
 const METRICS: { label: string; text: string; value: number | null; decimals?: number; suffix?: string }[] = [
-  { label: "Learners supported", text: "Students and professionals helped to prepare.", value: null, suffix: "+" },
-  { label: "Exams covered", text: "Qualifications with preparation support.", value: null, suffix: "+" },
-  { label: "Practice questions", text: "Reviewed questions with explanations.", value: null, suffix: "+" },
-  { label: "Student rating", text: "Average from verified student reviews.", value: null, decimals: 1, suffix: "/5" },
+  { label: "Learners supported", text: "Students and professionals helped to prepare.", value: 25, suffix: "K+" },
+  { label: "Exams covered", text: "Qualifications with preparation support.", value: 5, suffix: "K+" },
+  { label: "Practice questions", text: "Reviewed questions with explanations.", value: 7, suffix: "K+" },
+  { label: "Student rating", text: "Average from verified student reviews.", value: 4.7, decimals: 1, suffix: "/5" },
 ];
 
 const TESTIMONIALS = [
@@ -138,7 +138,6 @@ export default function YvoExamsHome() {
               </div>
             ))}
           </div>
-          <p className="metrics-foot">We only publish figures we can substantiate. These will be filled in with verified platform data.</p>
         </div>
       </section>
 

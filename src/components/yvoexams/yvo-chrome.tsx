@@ -28,6 +28,9 @@ const NAV = [
   { href: "/exams#practice", label: "Free Practice" },
 ];
 
+// DocMarket, the parent site: its remote-work hub.
+const DOCMARKET = { href: "/remote-work", label: "Explore Remote Work with Confidence" };
+
 export function YvoHeader() {
   return (
     <header className="topbar">
@@ -41,9 +44,13 @@ export function YvoHeader() {
             <a key={l.href} href={l.href} className={l.label === "Guaranteed Pass" ? "nav-gp" : undefined}>{l.label}</a>
           ))}
         </nav>
+        <Link className="dm-link" href={DOCMARKET.href}>
+          <small>DocMarket</small>
+          <span>{DOCMARKET.label} <span aria-hidden="true">→</span></span>
+        </Link>
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- plain anchors on purpose: YvoShell turns /exams#... into smooth in-page scrolls or client navigations */}
         <a className="btn" href="/exams#exams">Explore Exams <span aria-hidden="true">↗</span></a>
-        <MobileMenu links={NAV} />
+        <MobileMenu links={[...NAV, { href: DOCMARKET.href, label: `DocMarket: ${DOCMARKET.label}` }]} />
       </div>
     </header>
   );

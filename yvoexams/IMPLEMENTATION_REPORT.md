@@ -498,3 +498,14 @@ The owner asked for continued SEO work, approached as a student looking for help
 - Background: six field photos (medicine, engineering, law, finance, networking, English) fade one into the next behind the hero. Each shows for 7 seconds with a slow zoom, and the cycle takes 42 seconds. A dark overlay keeps the text and orbit readable, and on phones the overlay is stronger. Visitors who prefer reduced motion see one still photo. There's no video because none was available without paying for one.
 - Brightened (2026-12-25): the background photos are brighter and show at 90% opacity. The overlay stays dark only behind the headline, and the text has a soft shadow. On phones the photos also show through.
 - Mobile type: on phones the headline, intro and eyebrow are smaller, and the two hero buttons fit on one line. The orbit cards show their exam names, as they do on desktop.
+
+## Homepage figures (2026-12-25)
+
+- The owner supplied and approved the homepage figures: Learners supported 25K+, Exams covered 5K+, Practice questions 7K+, Student rating 4.7/5. The "placeholder · verified figure pending" labels and the "We only publish figures we can substantiate" note are removed.
+- Note for the owner: the catalogue lists 78 exam guides and the free practice has 928 questions. The owner chose to publish 5K+ and 7K+ under the current labels anyway. Keep evidence for all four figures (learner records, review source for 4.7/5) in case a visitor, partner or regulator asks.
+
+## DocMarket link in the header (2026-12-25)
+
+- Every YvoExams page now has an outlined button in the header with a small "DocMarket" label and "Explore Remote Work with Confidence →". It links to DocMarket's remote-work hub (`/remote-work`). The link is also the last item in the phone menu.
+- To make room, the green "Explore Exams" header button now hides below 1240px wide; the "Explore Exams" nav link is still there. Below 1000px the nav links move into the menu button, as they already do on phones.
+- Test: the SEO spec checks the link's text and href.
