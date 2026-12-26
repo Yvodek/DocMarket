@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { YVO_BRAND } from "@/lib/yvoexams/config";
 import { MobileMenu } from "./small-islands";
@@ -36,7 +37,7 @@ export function YvoHeader() {
     <header className="topbar">
       <div className="wrap nav">
         <Link className="brand" href="/exams">
-          <span className="brandmark">P</span>
+          <Image className="brandmark brandmark-logo" src="/brand/yd-logo.png" alt="" width={38} height={38} />
           <span>{YVO_BRAND.short}<small>{YVO_BRAND.sub}</small></span>
         </Link>
         <nav className="links" aria-label="Main">
@@ -45,12 +46,12 @@ export function YvoHeader() {
           ))}
         </nav>
         <Link className="dm-link" href={DOCMARKET.href}>
-          <small>DocMarket</small>
+          <small>Remote Works</small>
           <span>{DOCMARKET.label} <span aria-hidden="true">→</span></span>
         </Link>
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- plain anchors on purpose: YvoShell turns /exams#... into smooth in-page scrolls or client navigations */}
         <a className="btn" href="/exams#exams">Explore Exams <span aria-hidden="true">↗</span></a>
-        <MobileMenu links={[...NAV, { href: DOCMARKET.href, label: `DocMarket: ${DOCMARKET.label}` }]} />
+        <MobileMenu links={[...NAV, { href: DOCMARKET.href, label: `Remote Works: ${DOCMARKET.label}` }]} />
       </div>
     </header>
   );

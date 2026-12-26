@@ -87,7 +87,7 @@ test("header links to DocMarket's remote work hub", async ({ page }) => {
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute("href", "/remote-work");
   await expect(link).toContainText("Explore Remote Work with Confidence");
-  await expect(link).toContainText("DocMarket");
+  await expect(link).toContainText("Remote Works");
 });
 
 test("exam guide shows its field photo and shares a photo card", async ({ page }) => {
@@ -136,4 +136,15 @@ test("study plans and retake pages render with real retake rules", async ({ page
   const xml = await (await page.request.get("/exams/sitemap.xml")).text();
   expect(xml).toContain("/exams/category/healthcare-nursing</loc>");
   expect(xml).toContain("/exams/failed-exam-retake-plan</loc>");
+});
+
+test("YD logo in the header and as the site icon", async ({ page, request }) => {
+  await page.goto("/exams");
+  await expect(page.locator(".topbar .brand img.brandmark-logo")).toBeVisible();
+  await expect(page.locator(".topbar .brandmark", { hasText: "P" })).toHaveCount(0);
+  await expect(page.locator('head link[rel="icon"][href*="icon.png"]')).toHaveCount(1);
+  await expect(page.locator('head link[rel="apple-touch-icon"]')).toHaveCount(1);
+  for (const path of ["/favicon.ico", "/icon.png", "/apple-icon.png", "/brand/yd-logo.png"]) {
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
 });
